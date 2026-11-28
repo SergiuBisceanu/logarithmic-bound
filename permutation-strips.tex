@@ -44,7 +44,7 @@ their union is of order $\frac1{\log n}$, as conjectured by Kaczynski.
 \widowpenalty=10000
 \clubpenalty=10000
 
-Divide the bottom edge of the unit square into $n$ equal intervals and join each to an interval of the same length on the top edge by a parallelogram. Their areas add to one. How small can their union be? Kaczynski let the top intervals slide independently and asked whether the minimum area $\beta_n$ is of order $1/\log n$. In his letter of 8 October 1998 he reported a proof of the lower bound and recalled a possible upper bound of order $(\log\log n)^2/\log n$ \cite[pp.~27--29]{Letter}. If the top intervals also partition their edge, the matching is a permutation. For this minimum $\alpha_n$, Kuklinski proved $\alpha_n\lesssim(\log n)^{-p}$ for some $p>0$ \cite[Conjecture~2 and Theorem~4]{Kuklinski}.
+Join each of the $n$ equal bottom intervals of the unit square to a top interval of the same width by a parallelogram. The areas sum to one. How small can their union be? Kaczynski allowed the top intervals to slide independently and asked whether the minimum $\beta_n$ is of order $1/\log n$. His letter of 8 October 1998 reports a proof of the lower bound and recalls a possible upper bound of order $(\log\log n)^2/\log n$ \cite[pp.~27--29]{Letter}. When the top intervals partition their edge, write $\alpha_n$ for the minimum. Kuklinski proved $\alpha_n\lesssim(\log n)^{-p}$ for some $p>0$ \cite[Conjecture~2 and Theorem~4]{Kuklinski}.
 
 \begin{theorem}[Kaczynski's second conjecture]\label{thm:area}
 For $n\ge2$, $\beta_n\asymp\alpha_n\asymp1/\log n$. The lower bounds give
@@ -56,7 +56,7 @@ For $n\ge2$, $\beta_n\asymp\alpha_n\asymp1/\log n$. The lower bounds give
 
 The two minima already differ at $n=2$. The signed separation of the left endpoints is $d(t)=1/2+vt$, so the covered length is $1/2+|d(t)|$. Put $c=1/\sqrt2$. Since $\int_0^c t\,dt=\int_c^1t\,dt$, the $v$-terms cancel in $\int_0^c d-\int_c^1d=c-1/2$. This bounds $\int_0^1|d|$ from below, with equality at $v=-c$ (top left endpoints $1/2,1-c$). Hence $\beta_2=1/\sqrt2$. The two permutations give $v=0,-1$ and areas $1,3/4$, so $\alpha_2=3/4$.
 
-Now draw the strip joining $I$ to $J$ as a square $I\times J$. Its projection under $\pi_t(x,y)=(1-t)x+ty$ is exactly the strip's section at height $t$. A permutation $\sigma$ gives a union $P_\sigma$ of $n$ squares. Both coordinate projections are $[0,1]$. How small can the oblique projections be?
+Record the strip joining $I$ to $J$ by the square $I\times J$. At height $t$ the strip occupies $(1-t)I+tJ=\pi_t(I\times J)$, where $\pi_t(x,y)=(1-t)x+ty$. The $n$ squares of a permutation form a set $P_\sigma$ with both coordinate projections equal to $[0,1]$. How small can its oblique projections be? Near either axis their lengths tend to one, so we allow a weight depending on the direction.
 
 Write $p_\theta(x,y)=x\cos\theta+y\sin\theta$, $s_\theta=|\cos\theta|+|\sin\theta|$, and $\rho_\theta=\min(|\cos\theta|,|\sin\theta|)/s_\theta$. For compact $K$ put $K_\delta=K+[-\delta,\delta]^2$. Given a nondecreasing $b:(0,1/2]\to[0,1]$, define
 \[
@@ -80,9 +80,9 @@ One set $S=S_b$ attains the upper bound up to an absolute constant for all $\del
 The upper bound in \eqref{eq:gridlaw} can likewise be attained with $\Fav(P_\sigma)\lesssim1/\log n$. All comparison constants are absolute.
 \end{theorem}
 
-Thus the rate is $1/\log n$ uniformly with weight $b$ precisely when $\int_0^{1/2}b(r)\,dr/r<\infty$. Take, for instance, $b(r)=1/(1+\log(1/r))$. Here $I_b(1/n)=\log[(1+\log n)/(1+\log2)]$, and even $M_b$ alone has minimum of order $(\log\log n)/\log n$. For the limiting set $S$, every oblique projection has length zero.
+For fixed $b$, the joint minimum is $O_b(1/\log n)$ precisely when $\int_0^{1/2}b(r)\,dr/r<\infty$. For $b(r)=1/(1+\log(1/r))$ we get $I_b(1/n)=\log[(1+\log n)/(1+\log2)]$. Even $M_b$ alone then has minimum of order $(\log\log n)/\log n$. Both coordinate projections of $S$ are $[0,1]$, and every oblique projection has length zero.
 
-Mattila obtained the logarithmic lower bound from positive one-dimensional Hausdorff content \cite{Mattila,CSS}. Chang, Shmerkin and Suomala attained this order with Ahlfors regular random sets and proved a $(\log j)/j$ lower bound at level $j$ for nested fixed-radix patterns with one square per column at every level \cite[Theorem~A.1]{CSS}. For prescribed projection directions and individual projected measures see \cite{Visibility,CS}. Our subdivision ratios vary.
+Mattila obtained the logarithmic lower bound from positive one-dimensional Hausdorff content \cite{Mattila,CSS}. Chang, Shmerkin and Suomala attained this order with Ahlfors regular random sets and proved a $(\log j)/j$ lower bound at level $j$ for nested fixed-radix patterns with one square per column at every level \cite[Theorem~A.1]{CSS}. Our construction uses varying subdivision ratios. For prescribed directions and individual projected measures see \cite{Visibility,CS}.
 
 \section{What a crossing counts}\label{sec:cross}
 
@@ -109,17 +109,17 @@ At each height $\int Z_Q\,dx=1$. Cauchy--Schwarz on its support gives $\int Z_Q^
 \begin{equation}\label{eq:budget}
  \sum_{Q=P,RP}\int_0^1 W(t)(\ell_Q(t)^{-1}-1)\,dt\le h(P).
 \end{equation}
-Put $V=W$ for a permutation and $V(t)=1/(2t)$ for freely placed tops. In either case $h(P)=\log n$ on the equal bottom grid, so $\int V(1/\ell-1)\le\log n$. On any closed interval $J\subset(0,1)$, Cauchy--Schwarz gives
+On the equal bottom grid $h(P)=\log n$. Write $\ell=\ell_P$. Then $\int V(1/\ell-1)\le\log n$ with $V=W$ for a permutation and $V(t)=1/(2t)$ for freely placed tops. On a closed interval $J\subset(0,1)$, Cauchy--Schwarz gives
 \begin{equation}\label{eq:cs}
  \int_J g\ell\,dt\ge
  \frac{\bigl(\int_J\sqrt{gV}\,dt\bigr)^2}{\log n+\int_J V\,dt}
  \qquad(g\ge0).
 \end{equation}
-Take $g=1$, multiply by $\log n$, let $n\to\infty$, then exhaust $(0,1)$ by such $J$. The integrals of $\sqrt V$ are $\pi/2$ and $\sqrt2$, giving the lower constants in Theorem~\ref{thm:area}. Keeping $J$ fixed in \eqref{eq:cs} gives a lower bound of order $1/\log n$ on every interval of positive length.
+Take $g=1$, multiply by $\log n$ and let $n\to\infty$. As $J$ exhausts $(0,1)$, the integrals of $\sqrt V$ tend to $\pi/2$ and $\sqrt2$, giving the constants in Theorem~\ref{thm:area}. Each fixed $J$ of positive length already gives a lower bound of order $1/\log n$.
 
 On the equal grid a crossing pair with index gaps $d,e$ has overlap area $1/[n(d+e)]$ by the same Jacobian. Since $1/(d+e)\le(1/d+1/e)/4$ and each edge has $n-d$ pairs of gap $d$, the second moments of $P,RP$ sum to at most $2+n^{-1}\sum_{d=1}^{n-1}(n-d)/d=H_n+1$, where $H_n=\sum_{d=1}^n1/d$. Each moment is at least one, so $\alpha_n\ge1/H_n$. For freely placed tops the overlap length in grid units is $(1-|d-vt|)_+$. For $v\ge d$, substituting $s=d-vt$ and using $\int_{\R}(1-|s|)_+\,ds=1$ gives area at most $1/(nv)\le1/(nd)$. If $v<d$, bound the tent by $(1-d(1-t))_+$ to obtain the same estimate. Summing gives $\beta_n\ge1/(2H_n-1)$. For the tube-overlap method see \cite{Cordoba}.
 
-Put $t=|\sin\theta|/s_\theta$, so $\tau(t)=\min(t,1-t)=\rho_\theta$. In the two quadrants $p_\theta$ agrees up to sign and translation with $s_\theta\pi_t$ on $P$ and $RP$, respectively. Since $|d\theta/dt|=s_\theta^2$,
+Put $t=|\sin\theta|/s_\theta$, so $\tau(t)=\min(t,1-t)=\rho_\theta$. In the first quadrant $p_\theta=s_\theta\pi_t$. In the second, reflecting the top gives the same lengths using $RP$. Since $|d\theta/dt|=s_\theta^2$,
 \[
  \Fav(P)=\sum_{Q=P,RP}\int_0^1g(t)\ell_Q(t)\,dt,\qquad
  g(t)=[t^2+(1-t)^2]^{-3/2}.
@@ -135,21 +135,21 @@ For $0<t\le1/2$ we have $b(t)\ell_{P_\sigma}(t)\le M_b(P_\sigma)$ and $1/(4t)\le
 \end{equation}
 This proves the lower half of \eqref{eq:gridlaw}.
 
-Suppose the horizontal projection of $K$ has length $m>0$. For $n=\lceil1/\delta\rceil$, choose in each occupied column of width $1/n$ a square of that side meeting $K$ and spanning the column. All lie in $K_\delta$. If $d$ columns are occupied, their strips have total width $m_n=d/n\ge m$ at every height. Closing gaps between columns decreases $a'-a$, so the bottom pair integral is largest for $d$ adjacent intervals, where scaling the entropy calculation gives $m_n\log d$. Since $\int Z^2\,dx\ge m_n^2/\ell(t)$ for their covered length $\ell(t)$,
+Suppose the horizontal projection of $K$ has length $m>0$. Put $n=\lceil1/\delta\rceil$. In each occupied grid column choose a square of side $1/n$ meeting $K$. These squares lie in $K_\delta$, and their $d$ strips have total width $m_n=d/n\ge m$. Closing gaps between columns increases the kernel $1/(a'-a)$, so the bottom pair integral is at most $m_n\log d$, its value for adjacent columns. For the covered length $\ell(t)$, Cauchy--Schwarz gives $\int Z^2\,dx\ge m_n^2/\ell(t)$, hence
 \[
  \int_0^1\!\left(\frac{m_n}{\ell(t)}-1\right)\frac{dt}{2t}\le\log d .
 \]
 On $[\delta,1/2]$ use $b(t)\ell(t)\le M_b(K_\delta)$ to get $mI_b(\delta)\lesssim M_b(K_\delta)\log n$. On $[1/4,1/2]$, Cauchy--Schwarz as in \eqref{eq:cs} gives $m\lesssim\Fav(K_\delta)\log n$. A vertical projection gives the same bounds by transposition. This proves the lower half of \eqref{eq:law}, with a factor $m$ for partial visibility.
 
-Finally, if $K$ carries a probability $\nu$ with uniform marginals, the matrix $n\nu(I_i\times I_j)$ has row and column sums one on the half-open $n$-grid (close the last interval at $1$). Any $k$ rows have total mass $k$ and hence positive entries in at least $k$ columns. Hall's theorem \cite{Hall} selects a permutation of positive cells. Their closures lie in $K_{1/n}$, so $n=\lceil1/\delta\rceil$ transfers the asymptotic Favard lower constant to $K_\delta$.
+Suppose $K$ carries a probability $\nu$ with uniform marginals. On the half-open $n$-grid (close the last interval at $1$) the matrix $n\nu(I_i\times I_j)$ has all row and column sums one. Any $k$ rows meet at least $k$ columns in positive entries, so Hall's theorem \cite{Hall} selects a permutation of positive cells. Their closures lie in $K_{1/n}$, so $n=\lceil1/\delta\rceil$ transfers the asymptotic Favard lower constant to $K_\delta$.
 
 \section{A shuffle that saves area}
 
-Insert a copy of $Q$ in each square $v_i+w_i[0,1]^2$ of $P$, writing $P\star Q=\bigcup_i(v_i+w_iQ)$. For any linear projection $p$,
+Insert a copy of $Q$ in each square $v_i+w_i[0,1]^2$ of $P$, writing $P\star Q=\bigcup_i(v_i+w_iQ)$. For every linear projection $p$,
 \begin{equation}\label{eq:insert}
  |p(P\star Q)|\le\min(|pP|,|pQ|).
 \end{equation}
-Indeed $P\star Q\subset P$, and the projected copies of $Q$ have lengths adding to $|pQ|\sum_iw_i=|pQ|$.
+Indeed $P\star Q\subset P$ and the projected copies of $Q$ have total length $\sum_iw_i|pQ|=|pQ|$.
 
 Partition $[0,u]$, $u\ge4$, into $m=\lfloor u\rfloor$ pieces, the first $m-1$ of length one. Make two copies, red and blue. On two edges of length $2u$ arrange them in the orders
 \[
@@ -158,9 +158,9 @@ Partition $[0,u]$, $u\ge4$, into $m=\lfloor u\rfloor$ pieces, the first $m-1$ of
  \text{top}&B_1,\ldots,B_m,R_1,\ldots,R_m .
  \end{array}
 \]
-Match equal labels and rescale to obtain $D_u$. Put $F=\pi_t(P)$. In $D_u\star P$ each color keeps its order on both edges, so its projected copies have disjoint interiors and total length $|F|/2$. The saving is exactly the red--blue overlap (Figure~\ref{fig:shuffle}).
+Match equal labels and rescale to obtain $D_u$. In $D_u\star P$ each color keeps its order. Its copies of $F=\pi_t(P)$ thus have disjoint interiors and total length $|F|/2$. The saving is the red--blue overlap (Figure~\ref{fig:shuffle}).
 
-Pair $R_i$ with $B_{i+h}$ for $1\le i\le m-h-1$. In units of their common width the displacement from red to blue is $2h+1$ at the bottom and $h-u$ at the top. At height $t$ it is $d_h=(2-t)h+1-(u+1)t$. Summing these disjoint overlaps gives
+Pair $R_i$ with $B_{i+h}$, $1\le i\le m-h-1$. In cell widths the displacement is $2h+1$ at the bottom and $h-u$ at the top, hence $d_h=(2-t)h+1-(u+1)t$ at height $t$. Summing the disjoint overlaps gives
 \begin{equation}\label{eq:save}
  |F|-|\pi_t(D_u\star P)|\ge
  \frac{m-h-1}{2u}\,|F\cap(F+d_h)|.
@@ -218,10 +218,7 @@ Pair $R_i$ with $B_{i+h}$ for $1\le i\le m-h-1$. In units of their common width 
     \node[below,font=\small,inner sep=1pt] at (\xx,.23) {$\lab$};}
 \end{scope}
 \end{tikzpicture}
-\caption{In $D_4$ insert the three-square pattern with top order $1,3,2$.
-At $t=1/2$ the copies in $R_1$ and $B_2$ have the same section.
-The right panel rescales their common outer interval $[1/4,3/8]$ to $[0,1]$.
-The overlap retains both gaps.}
+\caption{Insert the pattern with top order $1,3,2$ in $D_4$. The sections in $R_1$ and $B_2$ coincide at $t=1/2$. At right their outer interval $[1/4,3/8]$ is rescaled to $[0,1]$.}
 \label{fig:shuffle}
 \end{figure}
 
@@ -233,18 +230,20 @@ Let $d_h=-s$. As $s$ runs from zero to one, $u=((2-t)h+1+s)/t-1$ stays in $[U,2U
 \[
  \frac{(U+1)t-1}{2-t}\le h\le\frac{(2U+1)t-2}{2-t}.
 \]
-This gives at least $(Ut-1)/(2-t)-1\ge Ut/4$ positive integers $h$, with disjoint sweeps in $u$. On each, $h\le u/3$, so the coefficient in \eqref{eq:save} is at least $1/8$. Since $du=ds/t$, the mean saving is at least
+There are at least $(Ut-1)/(2-t)-1\ge Ut/4$ such positive integers. Their sweeps are disjoint, and $h\le u/3$ gives a coefficient of at least $1/8$ in \eqref{eq:save}. With $du=ds/t$ the mean saving is at least
 \[
  \frac{Ut}{4}\,\frac{1}{8Ut}\int_0^1|F\cap(F-s)|\,ds=\frac{|F|^2}{64}.
 \]
 The integral counts pairs $a<a'$ in $F$ by their difference $s$.
 \end{proof}
 
-Write $A=\int_0^1\ell_P$. Transpose if necessary so that $\int_0^{1/2}\ell_P\ge A/2$. Put $r_j=4^{-j}/2$ and $J_j=[r_{j+1},r_j]$. Since $\sum_{j\ge0}(j+1)2^{-j}=4$, some $J_j$ carries mass at least $A(j+1)2^{-j}/16$. By Cauchy--Schwarz, $\int_{J_j}\ell_P^2\gtrsim A^2(j+1)^2$. Integrate Lemma~\ref{lem:scale} over $J_j$ with $U=8/r_{j+1}$. Some shuffle gives a new area $A'$ with $A-A'\gtrsim A^2(j+1)^2$.
+For the area bound it suffices to save on one interval of heights. Write $A=\int_0^1\ell_P$ and transpose if necessary so that $\int_0^{1/2}\ell_P\ge A/2$. Put $r_j=4^{-j}/2$ and $J_j=[r_{j+1},r_j]$. Since $\sum_{j\ge0}(j+1)2^{-j}=4$, some $J_j$ carries mass at least $A(j+1)2^{-j}/16$. By Cauchy--Schwarz, $\int_{J_j}\ell_P^2\gtrsim A^2(j+1)^2$. Integrate Lemma~\ref{lem:scale} over $J_j$ with $U=8/r_{j+1}$. Some shuffle gives a new area $A'$ with $A-A'\gtrsim A^2(j+1)^2$.
 
-This shuffle adds $O(j+1)$ to the logarithm of the square count, while $1/A'-1/A\ge(A-A')/A^2\gtrsim(j+1)^2$. Stop when $A\le1/k$. Before the last shuffle the reciprocal stays below $k$, so the preceding costs sum to $O(k)$. The last shuffle also costs $O(k)$ since $(j+1)^2\lesssim 1/A<k$. Thus $N\le e^{Ck}$ squares suffice. Lebesgue measure on the bottom edge, transported along the matched diagonals, gives uniform marginals. Hall's matching in the $1/n$-thickening adds at most $2N/n$ to the area. Taking $k=(\log n)/(2C)$ gives $\beta_n\le\alpha_n\lesssim1/\log n$ for large $n$.
+The log square count grows by $O(j+1)$, while $1/A'-1/A\ge(A-A')/A^2\gtrsim(j+1)^2$. Stop when $A\le1/k$. The earlier costs sum to $O(k)$ by telescoping. The last step costs $O(k)$ since $(j+1)^2\lesssim1/A<k$ at its start. Thus $N\le e^{Ck}$ squares suffice. Transporting Lebesgue measure along the matched diagonals gives uniform marginals. Hall's matching lies in the $1/n$-thickening. The matched strips cover area at most $A+2N/n$, since each section interval grows by $1/n$ at either end. Taking $k=(\log n)/(2C)$ gives $\beta_n\le\alpha_n\lesssim1/\log n$ for large $n$.
 
 \section{From one scale to all scales}
+
+For Theorem~\ref{thm:profile} we need blocks with small weighted projections and diameter close to one. Their scaled copies will cover the limit.
 
 \begin{lemma}\label{lem:block}
 Let $v:(0,1/2]\to[0,1]$ be nondecreasing with $\int_0^{1/2}v(r)\,dr/r\le1$, and set $w(r)=\max(v(r),\sqrt r)$. For each integer $k\ge2$, $128k$ paths of $k$ shuffles suffice to form a pattern $Q$ of $N(Q)$ squares with
@@ -254,13 +253,13 @@ Let $v:(0,1/2]\to[0,1]$ be nondecreasing with $\int_0^{1/2}v(r)\,dr/r\le1$, and 
 In the half-shift packing below the diameter bound requires at least $k/6$ path slots per half, counting repetitions.
 \end{lemma}
 \begin{proof}
-At radius $r$ use the first $c(r)=\lfloor kw(r)\rfloor$ stages. Put $Y_i=\int_{\{c>i\}}dr/r$ and $U_i=16e^{Y_i}$. If $i<c(r)$ then $[r,1/2]$ is active, hence $U_ir\ge8$. Also $\sum_{i<k}Y_i=\int_0^{1/2}c(r)\,dr/r\le(1+\sqrt2)k$. Starting from the unit square, insert the preceding pattern in $D_u$ or $D_u^\top$ at stage $i$, with $U_i\le u\le2U_i$. A path has at most $\prod_{i<k}4U_i\le e^{8k}=:B$ squares.
+At radius $r$ use the first $c(r)=\lfloor kw(r)\rfloor$ stages. Put $Y_i=\int_{\{c>i\}}dr/r$ and $U_i=16e^{Y_i}$. If $i<c(r)$ then $[r,1/2]$ is active, hence $U_ir\ge8$. Also $\sum_{i<k}Y_i=\int_0^{1/2}c(r)\,dr/r\le(1+\sqrt2)k$. At stage $i$ insert the current pattern in $D_u$ or $D_u^\top$, $U_i\le u\le2U_i$. Starting from the unit square gives at most $\prod_{i<k}4U_i\le e^{8k}=:B$ squares.
 
 Fix $J$ heights $t_j\in(0,1)$ and write $c_j=c(\tau(t_j))$, $T_m(x)=e^{mx/256}$. For any weights $a_j\ge0$ and $0\le i\le k$ we can choose a path $P$ of $i$ shuffles with
 \begin{equation}\label{eq:test}
  \sum_j a_j\bigl(T_{1+\min(i,c_j)}(\ell_P(t_j))-2\bigr)\le0 .
 \end{equation}
-At $i=0$ this follows from $T_1(1)<2$. At stage $i$ let $x,y$ be the old and new lengths at $t_j$. Always $y\le x$ by \eqref{eq:insert}. If $i<c_j$, one orientation puts $t_j$ in the lower half (transpose the picture if $t_j>1/2$). Lemma~\ref{lem:scale} gives mean saving at least $x^2/64$ for that orientation, hence $\mathbb E(x-y)\ge x^2/128$ over both. Put $m=i+1$, $q=x/256$ and $\lambda=(\log2)/m$. For $x>0$ the chord bound $T_{m+1}(y)\le1+(y/x)(T_{m+1}(x)-1)$ gives
+At $i=0$ use $T_1(1)<2$. At stage $i$ the new length $y$ is at most the old length $x$ by \eqref{eq:insert}. Transposing the outer shuffle replaces $t_j$ by $1-t_j$ in its displacements and keeps the same inserted section. For $i<c_j$, Lemma~\ref{lem:scale} gives $\mathbb E(x-y)\ge x^2/128$ on averaging uniformly over $[U_i,2U_i]$ and both orientations. Put $m=i+1$, $q=x/256$ and $\lambda=(\log2)/m$. For $x>0$ the chord bound $T_{m+1}(y)\le1+(y/x)(T_{m+1}(x)-1)$ gives
 \[
  \mathbb E[T_{m+1}(y)-2]
  \le (1-2q)e^qT_m(x)+2q-2
@@ -269,21 +268,21 @@ At $i=0$ this follows from $T_1(1)<2$. At stage $i$ let $x,y$ be the old and new
 \]
 Here $(1-2q)e^q\le1-q$, and $T_m(x)=e^{mq}$ crosses $2$ at $q=\lambda$. At $x=0$ the bound follows from $y=0$. Apply induction with weights $(1-\lambda)a_j$ at active heights and $a_j$ elsewhere, where the old moment can only decrease. The next sum in \eqref{eq:test} has nonpositive mean, so some shuffle works.
 
-Start each height with weight one. Choosing $P$ multiplies the weight at $t_j$ by $e^{L_j(P)}$, where $L_j(P)=(1+c_j)\ell_P(t_j)/256$. By \eqref{eq:test} we can choose each depth-$k$ path so the total weight at most doubles. After $M$ choices every weight is at most $J2^M$. Taking logarithms gives, for $H(t)=M^{-1}\sum_P\ell_P(t)$,
+Start each height with weight one. Each chosen path $P$ multiplies the weight at $t_j$ by $\exp((1+c_j)\ell_P(t_j)/256)$. By \eqref{eq:test} some depth-$k$ path at most doubles the total. After $M$ choices the total is at most $J2^M$. For a list of paths write $H=M^{-1}\sum_i\ell_{P_i}$. Taking logarithms of each weight gives
 \[
  (1+c_j)H(t_j)\le256\bigl(\log2+(\log J)/M\bigr).
 \]
 Since $kw(\tau(t_j))<1+c_j$, taking $M=\max(1,\lceil16\log J\rceil)$ gives $wH\le194/k$ at these heights.
 
-For all heights use $t_j=h/(2n),1-h/(2n)$, $1\le h\le n=\lceil kB\rceil$. Now $J=2n\le e^{10k}$, so $M=128k$ gives $wH\le198/k$ on the mesh. Round $t$ towards $1/2$, where the weight can only increase. Each endpoint moves at speed at most one, so $H$ is $2B$-Lipschitz. Rounding by at most $1/(2n)$ gives $w(\tau(t))H(t)\le198/k+B/n\le199/k$.
+Use the mesh $t_j=h/(2n),1-h/(2n)$, $1\le h\le n=\lceil kB\rceil$. Since $J=2n\le e^{10k}$, $M=128k$ gives $wH\le198/k$ there. Round $t$ towards $1/2$ so the weight can only increase. Each endpoint moves at speed at most one, so $H$ is $2B$-Lipschitz. Rounding costs at most $B/n$, giving $w(\tau(t))H(t)\le199/k$.
 
-For any $M$, at most a fraction $e^{-M/16}$ of the mesh weights exceed $2^Me^{M/16}$, since their sum is at most $J2^M$. The same rounding gives $wH\le195/k$ outside a set of length at most $2e^{-M/16}$. With $M=1+\lceil32\log(k+1)\rceil$ these lengths are summable, so the estimate holds eventually at almost every height.
+At most a fraction $e^{-M/16}$ of weights exceed $2^Me^{M/16}$. Thus $wH\le195/k$ off a set of length $\le2e^{-M/16}$ after rounding. For $M=1+\lceil32\log(k+1)\rceil$ the exceptions have summable lengths, giving the estimate eventually at almost every height.
 
-Take $M=128k$ again. Match column $h$ to row $(h+M)\bmod 2M$ on the $2M$-grid and insert the paths in the same order in each half (Figure~\ref{fig:packing}). Each appears twice at scale $1/(2M)$, hence $\ell_V\le H$ for the resulting pattern $V$. Its outer squares lie in $|x-1/2|+|y-1/2|\le1/2+1/(2M)$. Thus the absolute coordinate differences $a,b\le1$ of two points satisfy $a+b\le1+1/M$. If $a+b\le1$ their distance is at most one. Otherwise $a^2+b^2\le1+(a+b-1)^2\le1+M^{-2}$. Hence $\diam V\le1+1/(2M^2)$.
+For $M=128k$, match column $h$ to row $(h+M)\bmod 2M$ on the $2M$-grid. Insert the same list of paths in each half (Figure~\ref{fig:packing}). Each occurs twice at scale $1/(2M)$, so the packed pattern $V$ has $\ell_V\le H$. Its outer squares lie in $|x-1/2|+|y-1/2|\le1/2+1/(2M)$. The absolute coordinate differences $a,b\le1$ thus satisfy $a+b\le1+1/M$. If $a+b\le1$ the distance is at most one, and otherwise $a^2+b^2\le1+(a+b-1)^2\le1+M^{-2}$. Hence $\diam V\le1+1/(2M^2)$.
 
 Put $Q=V\star RV$. In either quadrant \eqref{eq:insert} gives $|p_\theta Q|\le s_\theta H(t)$, hence $M_w(Q)\le398/k$. Integrating with $w(r)\ge\sqrt r$ and $|d\theta/dt|=s_\theta^2\le2$ gives $\Fav(Q)\lesssim1/k$. Also $Q\subset V$ and $N(Q)\le(2MB)^2\le e^{24k}$.
 
-If the first path has outer shuffle $D_u$, its first bottom interval is red, so $y\ge1/2$ at $x=0$. The packing has $y\ge1/2+1/(4M)$ on its left edge and $y\le1/2$ on its right. Since $Q$ meets both, $(\diam Q)^2\ge1+(4M)^{-2}$. For $D_u^\top$ exchange the coordinates, using the other copy. Now $(1+k^{-2})^2\le1+9/(4k^2)$ gives $M\ge k/6$. Uniformity over the angular profiles also requires linearly many paths (Theorem~\ref{thm:paths}).
+If $D_u$ is the first path's outer shuffle, its first bottom interval is red, so $x=0$ forces $y\ge1/2$. In the packing $Q$ meets the left edge at $y\ge1/2+1/(4M)$ and the right at $y\le1/2$. For $D_u^\top$ exchange coordinates using the other copy. Thus $(\diam Q)^2\ge1+(4M)^{-2}$, and $(1+k^{-2})^2\le1+9/(4k^2)$ forces $M\ge k/6$ under the diameter bound. Theorem~\ref{thm:paths} gives the lower bound for the angular estimate.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -333,33 +332,26 @@ If the first path has outer shuffle $D_u$, its first bottom interval is red, so 
   \draw[stripred!90!black,line width=.75pt] (0,0) rectangle (1,1);
 \end{scope}
 \end{tikzpicture}
-\caption{Each half contains $D_4$ and its transpose. The shaded diamond has
-$\ell^1$-radius $1/2+1/(2M)$. The marked boundary points of $V$ differ by
-$1$ horizontally and $5/32$ vertically. In $V\star RV$ the marked square
-contains a reflected copy of $V$, enlarged at right.}
+\caption{Half-shift packing of $D_4$ and $D_4^\top$. The shaded diamond has $\ell^1$-radius $1/2+1/(2M)$. The displacement between the marked points of $V$, from left to right, is $(1,-5/32)$. At right is the copy of $RV$ inserted in the marked square.}
 \label{fig:packing}
 \end{figure}
 
-For $k=2^j$, $j\ge1$, put $A_k=1+I_b(e^{-k})$. The weight $v_k=b\,\mathbf1_{[e^{-k},1/2]}/A_k$ has integral at most one against $dr/r$. For $r<e^{-k}$, monotonicity gives $(k-\log2)b(r)\le I_b(e^{-k})$. Lemma~\ref{lem:block} and boundedness of projections thus give a block $Q_j$ with
+Fix $b$. At depth $k=2^j$, $j\ge1$, put $A_k=1+I_b(e^{-k})$. Apply Lemma~\ref{lem:block} with $v_k=b\,\mathbf1_{[e^{-k},1/2]}/A_k$, whose logarithmic integral is $1-1/A_k$, and call the block $Q_j$. We have $\Fav(Q_j)\lesssim1/k$. Above the cutoff $b=A_kv_k$. Below it $(k-\log2)b(r)\le I_b(e^{-k})$ by monotonicity and $|p_\theta Q_j|\le\sqrt2$. Hence $M_b(Q_j)\lesssim A_k/k$.
+
+Put $T_0=[0,1]^2$, $T_j=T_{j-1}\star Q_j$ and $S=\bigcap_j T_j$. Nested compactness on each coordinate fiber gives both full projections. Square counts multiply, so $\log N(T_j)=\sum_{i=1}^j\log N(Q_i)\le C_1k$ since $\sum_{i=1}^j2^i<2k$. The last block alone bounds the projection by \eqref{eq:insert}. Thickening each square adds $s_\theta\delta$ at either end, giving
 \[
- \log N(Q_j)\lesssim k,\quad \diam Q_j\le1+C/k,\quad
- \Fav(Q_j)\lesssim1/k,\quad M_b(Q_j)\lesssim A_k/k .
+ |p_\theta(S_\delta)|\le |p_\theta T_j|+2s_\theta\delta N(T_j)
+ \le |p_\theta Q_j|+2s_\theta\delta e^{C_1k}.
 \]
+For small $\delta$ choose the largest dyadic $k$ with $2\max(C_1,1)k\le\log(1/\delta)$. Then $k\asymp\log(1/\delta)$, $A_k\le1+I_b(\delta)$ and the error is $O(\sqrt\delta)$. Integration gives $\Fav(S_\delta)\lesssim1/k$, and the weighted supremum gives $M_b(S_\delta)\lesssim A_k/k$. This proves the upper bound in \eqref{eq:law}, using $S\subset[0,1]^2$ at the remaining scales. For $S$ itself, $\sqrt{\rho_\theta}|p_\theta S|\lesssim1/k$ for every $j$ by Lemma~\ref{lem:block}. Thus every oblique projection is null.
 
-Put $T_0=[0,1]^2$, $T_j=T_{j-1}\star Q_j$ and $S=\bigcap_jT_j$. Each coordinate fiber meets $S$ by nested compactness. In a level-$j$ square of side $d$, the descendants lie in a copy of $Q_{j+1}$ of diameter at most $d(1+C2^{-j-1})$. Since $\sum d=1$ and $\max d\le2^{-j}$, these covers give $\mathcal H^1(S)\le1$. Each coordinate projection is 1-Lipschitz and onto $[0,1]$, so each marginal of $\mathcal H^1|_S$ dominates Lebesgue measure. Thus $\mathcal H^1(S)=1$ and both marginals equal Lebesgue measure. Off the countable subdivision endpoints each fiber is a singleton.
+In each level-$j$ square of side $d$, a copy of $Q_{j+1}$ covers its descendants with diameter $\le d(1+C2^{-j-1})$. Since $\sum d=1$ and $\max d\le2^{-j}$, we get $\mathcal H^1(S)\le1$. Both coordinate projections are 1-Lipschitz and onto, so each marginal of $\mathcal H^1|_S$ dominates Lebesgue measure. Hence $\mathcal H^1(S)=1$ and both marginals are uniform. Each fiber is a singleton off the countable subdivision endpoints. The null oblique projections give pure unrectifiability \cite[\S1.1]{CSS}.
 
-For $k=2^j$, $\log N(T_j)\le C_1k$ by summing the costs. Thickening one square by $\delta$ adds $2s_\theta\delta$ to its projected length. Using \eqref{eq:insert} and summing over the squares gives
-\[
- \Fav(S_\delta)\lesssim k^{-1}+\delta e^{C_1k},\qquad
- M_b(S_\delta)\lesssim A_k/k+\delta e^{C_1k}.
-\]
-For small $\delta$ choose the largest dyadic $k$ with $2\max(C_1,1)k\le\log(1/\delta)$. Then $A_k\le1+I_b(\delta)$ and the error is at most $\sqrt\delta$. Boundedness covers the remaining scales. The extra $\sqrt r$ bound of Lemma~\ref{lem:block} gives $|p_\theta S|=0$ for every $\rho_\theta>0$. In particular $S$ is purely unrectifiable by the Besicovitch projection theorem \cite[\S1.1]{CSS}.
+For the ball estimate unfold the blocks into individual shuffles and half-shifts. Each square has mass equal to its side by the horizontal marginal. In a parent of side $L$ the children form two ordered families, each of total side $L/2$. Their sides lie in $[h,2h]$ and successive centers are at most $5h$ apart. For a shuffle $h=L/(2u)$ and the coordinate steps are at most $4h$ and $2h$. For a half-shift $h=L/(2M)$. Reflection and transposition preserve these distances.
 
-Every elementary square of side $d$ has mass $d$ by its horizontal marginal. A parent of side $L$ has two ordered families of children, each of total side $L/2$, with sides in $[h,2h]$ and successive centers at distance at most $5h$. For a shuffle $h=L/(2u)$, with horizontal and vertical steps at most $4h$ and $2h$. For the half-shift $h=L/(2M)$. Both bounds survive reflection and transposition.
+Given $z\in S$ and $0<r\le\diam S$, follow $z$ to the first child of side at most $r/8$. Its parent has $L>r/8$, so its family contains at least $L/(4h)>r/(32h)$ children. Choose $1+\lfloor r/(32h)\rfloor$ consecutive ones including this child. They lie in $B(z,r)$ since $5r/32+2\sqrt2h<r$, and carry mass at least $r/32$. The horizontal marginal gives the upper bound $2r$.
 
-Given $z\in S$ and $0<r\le\diam S$, follow $z$ to the first child of side at most $r/8$. Its parent has $L>r/8$ and $h\le r/8$. The family has at least $L/(4h)>r/(32h)$ children. Take $1+\lfloor r/(32h)\rfloor$ consecutive ones including this child. They lie in $B(z,r)$ since $5r/32+2\sqrt2h<r$, and carry mass at least $r/32$. The horizontal marginal gives the upper bound $2r$.
-
-Hall's matching for $S$ at $\delta=1/n$ gives \eqref{eq:gridlaw} and the Favard bound (adjust constants at $n=2$). The leading constants and Kaczynski's monotonicity question remain open.
+Hall's matching puts some $P_\sigma$ inside $S_{1/n}$, giving \eqref{eq:gridlaw} and the Favard bound (adjust constants for $n=2$). The leading constants and Kaczynski's monotonicity question remain open.
 
 \section{How many shuffle paths?}
 
@@ -367,18 +359,18 @@ Hall's matching for $S$ at $\delta=1/n$ gives \eqref{eq:gridlaw} and the Favard 
 Fix $C>0$. For all sufficiently large $k$ there is a profile $v$ as in Lemma~\ref{lem:block} with the following property. If $M$ paths of $k$ shuffles, each with at most $e^{8k}$ squares, satisfy $w(\tau(t))H(t)\le C/k$ at every interior height, then $M>c_C k$. Here $c_C>0$ depends only on $C$. The scales and orientations may be chosen freely.
 \end{theorem}
 \begin{proof}
-Take an integer $m>2C$, $B=e^{k/(4m)}$, $T=B^{-4}$ and $v=(m/k)\mathbf1_{[T,1/2]}$. Then $\int v(r)\,dr/r\le(m/k)\log(1/T)=1$. We need one $t\in[T,B^{-2}]$ where every path has section length at least $1/2$. Each $u\ge B$ multiplies the square count by $2\lfloor u\rfloor\ge B$, so it costs at least $\log B$. There are at most $8k/\log B=32m$ such stages per path. List their scales as $u_1,\ldots,u_d$, $d\le32mM$.
+Take an integer $m>2C$, $B=e^{k/(4m)}$, $T=B^{-4}$ and $v=(m/k)\mathbf1_{[T,1/2]}$. Its logarithmic integral is at most $(m/k)\log(1/T)=1$. We seek one $t\in[T,B^{-2}]$ with $\ell_P(t)\ge1/2$ for every path. A stage of scale $u\ge B$ multiplies the square count by $2\lfloor u\rfloor\ge B$, so a path has at most $8k/\log B=32m$ such stages. List the large scales as $u_1,\ldots,u_d$, $d\le32mM$.
 
-Take $L=4096m$. Two of the $L^d+1$ points $jT(u_i+1)_{i=1}^d$ modulo one, $0\le j\le L^d$, lie in the same box of side $1/L$. Their difference gives $s=qT$, $1\le q\le L^d$, with each $(u_i+1)s$ within $1/L$ of an integer. For $M\le k/(128m^2\log L)$ we have $L^d\le B$, hence $T\le s\le B^{-3}$. Then $t=2s/(1+s)\in[T,B^{-2}]$ for large $k$.
+Take $L=4096m$. Two of the points $jT(u_i+1)_{i=1}^d$ modulo one, $0\le j\le L^d$, share a box of side $1/L$. With $s=qT$ for their positive index difference $q$, every $(u_i+1)s$ lies within $1/L$ of an integer and $q\le L^d$. For $M\le k/(128m^2\log L)$ we have $L^d\le B$, hence $T\le s\le B^{-3}$. Then $t=2s/(1+s)\in[T,B^{-2}]$ for large $k$.
 
-Write $\Delta=\ell_P(t)-\ell_{D\star P}(t)$. Inserting $P$ removes gaps of total length $1-\ell_P(t)$ counted with multiplicity, so $\Delta\le1-\ell_D(t)$. The $2\lfloor u\rfloor$ outer intervals each move at most $t$ from height zero, giving $\Delta\le4ut$.
+For one shuffle $D$ write $\Delta=\ell_P(t)-\ell_{D\star P}(t)$. The inserted gaps have total length $1-\ell_P(t)$ with multiplicity, so $\Delta\le1-\ell_D(t)$. Each of the $2\lfloor u\rfloor$ outer intervals moves at most $t$ from height zero, hence $\Delta\le4ut$.
 
-For $u\ge B$ we have $\Delta\le8(t+L^{-1}+u^{-1})$. Indeed, in regular cell widths, same-color starts are at least one apart. Opposite-color starts differ by $1+(2-t)(h-(u+1)s)$, $h\in\mathbb Z$. For $z$ nearest to $(u+1)s$, the values at $h=z,z-1$ are within $2/L$ of $1$ and $-(1-t)$, respectively. Thus shortening the regular intervals to $1-t-2/L$ gives disjoint interiors. The two end cells cost at most $2/u$. For the transpose keep the first $n=\lfloor(1-2t)u\rfloor-1$ regular cells of each color at height $1-t$. The last blue ends at $(1+t)n\le(1-t)u$, where red begins, leaving length $n/u\ge1-2t-2/u$.
+For $u\ge B$ we claim $\Delta\le8(t+L^{-1}+u^{-1})$. In regular cell widths, same-color starts are at least one apart. Opposite-color starts differ by $1+(2-t)(h-(u+1)s)$, $h\in\mathbb Z$. For $z$ nearest to $(u+1)s$, the gaps at $h=z,z-1$ are within $2/L$ of $1$ and $-(1-t)$. Shorten the regular intervals to $1-t-2/L$ and their interiors are disjoint. Discarding the two end cells costs at most $2/u$. For the transpose keep the first $n=\lfloor(1-2t)u\rfloor-1$ regular cells of each color at height $1-t$. The last blue ends at $(1+t)n\le(1-t)u$, where red begins, leaving length $n/u\ge1-2t-2/u$.
 
-Small shuffles lose at most $4k/B$ in total. For large ones sum $8(t+u^{-1})$ over at most $k$ stages and $8/L$ over at most $32m$. Each path loses at most $20k/B+256m/L<1/2$ for large $k$. Hence $w(\tau(t))H(t)\ge m/(2k)>C/k$.
+Small shuffles lose at most $4k/B$ in total. For the others sum $8(t+u^{-1})$ over at most $k$ stages and $8/L$ over at most $32m$. The total loss per path is $\le20k/B+256m/L<1/2$ for large $k$, so $w(\tau(t))H(t)\ge m/(2k)>C/k$.
 \end{proof}
 
-Given $M(k)=o(k)$, we can even fix the profile. Put $a_j=2^{-j}$, $j\ge1$. For $C=j/a_j$ choose increasing $k_j$ with $M(k_j)\le c_Ck_j$ and take $v_j$ from Theorem~\ref{thm:paths}. Then $v=\sum_j a_jv_j$ is admissible and $w=\max(v,\sqrt r)\ge a_j\max(v_j,\sqrt r)$. At depth $k_j$ any list of at most $M(k_j)$ paths with the same square budget therefore has $wH>j/k_j$ somewhere.
+For a prescribed $M(k)=o(k)$ one profile suffices. Put $a_j=2^{-j}$, $j\ge1$. For $C=j/a_j$ choose increasing $k_j$ with $M(k_j)\le c_Ck_j$ and take $v_j$ from Theorem~\ref{thm:paths}. Then $v=\sum_j a_jv_j$ is admissible and $w=\max(v,\sqrt r)\ge a_j\max(v_j,\sqrt r)$. Thus every list of at most $M(k_j)$ paths at depth $k_j$ with the same square budget has $wH>j/k_j$ somewhere.
 
 \medskip
 \noindent\textit{Acknowledgment.}
