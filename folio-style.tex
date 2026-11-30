@@ -66,31 +66,13 @@
 \@ifundefined{deferred@thm@head}{}{%
   \let\folio@theoremhead\deferred@thm@head
   \def\deferred@thm@head#1{\folio@theoremhead{\folio@principalmark#1}}}
-% On the opening page only the folio is printed. Thereafter a fine rule
-% carries the short article title or byline, with the folio at the outer edge.
-\AtBeginDocument{%
-  \let\folio@savedtitle\@title
-  \@ifundefined{shorttitle}{}{%
-    \ifx\shorttitle\@empty\else\let\folio@savedtitle\shorttitle\fi}%
-  \let\folio@savedauthor\@empty
-  \@ifundefined{authors}{\let\folio@savedauthor\@author}{%
-    \let\folio@savedauthor\authors
-    \ifx\shortauthors\@empty\else\let\folio@savedauthor\shortauthors\fi
-    \andify\folio@savedauthor}}
-\newcommand{\folio@shorttitle}{\folio@savedtitle}
-\newcommand{\folio@oddtitle}{\ifx\folio@savedauthor\@empty
-    \folio@savedtitle\else\folio@savedauthor\fi}
-\newcommand{\folio@head}[2]{\vbox{\hbox to\textwidth{%
-  \normalfont\footnotesize #1\hfil #2}\vskip2pt\hrule height.42pt}}
-\def\ps@folio{\let\@oddfoot\@empty\let\@evenfoot\@empty
-  \def\@oddhead{\folio@head{\itshape\folio@oddtitle}{\upshape\thepage}}%
-  \def\@evenhead{\folio@head{\thepage}{\itshape\folio@shorttitle}}}
-\def\ps@folioopening{\let\@oddhead\@empty\let\@evenhead\@empty
+% A short paper needs only a folio, centered below the text on every page.
+\def\ps@folio{\let\@oddhead\@empty\let\@evenhead\@empty
   \def\@oddfoot{\hfil\normalfont\footnotesize\thepage\hfil}%
   \let\@evenfoot\@oddfoot}
 \let\ps@plain\ps@folio
 \AtBeginDocument{\pagestyle{folio}}
-\AddToHook{cmd/maketitle/after}{\thispagestyle{folioopening}}
+\AddToHook{cmd/maketitle/after}{\thispagestyle{folio}}
 \providecommand{\qedsymbol}{}
 \renewcommand{\qedsymbol}{\ensuremath{\square}}
 \setlength{\emergencystretch}{1.6em}
