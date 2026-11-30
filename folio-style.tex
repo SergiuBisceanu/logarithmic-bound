@@ -1,5 +1,6 @@
 % Short mathematical papers. Interior typography follows the public M390C
-% notes of Arun Debray (Spring 2016). Drawings and layout code are original.
+% notes of Arun Debray (Spring 2016); marginal numerals recall the short
+% passages in Vakil's 2017 notes. Drawings and layout code are original.
 % Load after the document's font, theorem, geometry and link declarations.
 \RequirePackage[T1]{fontenc}
 \RequirePackage[sc]{mathpazo}
@@ -7,7 +8,6 @@
 \geometry{letterpaper,left=1in,right=1in,top=1in,bottom=.92in,
           headheight=14pt,headsep=10pt,footskip=23pt}
 \RequirePackage{tikz}
-\RequirePackage{titlesec}
 \RequirePackage{etoolbox}
 \definecolor{foliored}{RGB}{164,49,48}
 \definecolor{folioteal}{RGB}{0,101,113}
@@ -15,25 +15,37 @@
 \@ifpackageloaded{hyperref}{%
   \hypersetup{colorlinks=true,linkcolor=foliored,citecolor=foliored,urlcolor=folioteal}%
 }{}
-% A framed section with its number inset into the upper rule.
-\newcommand{\folio@frame}[2]{%
-  \begin{tikzpicture}[baseline=(heading.base)]
-    \node[anchor=north west,draw,line width=.45pt,
-      minimum width=\dimexpr\linewidth-.55pt\relax,
-      text width=\dimexpr\linewidth-20pt\relax,align=center,
-      inner xsep=9pt,inner ysep=6.5pt,font=\normalfont\large\bfseries]
-      (heading) at (0,0) {#2};
-    \ifstrempty{#1}{}{%
-      \node[overlay,anchor=west,fill=white,inner xsep=3pt,inner ysep=0pt,
-        font=\normalfont\footnotesize] at ([xshift=8pt]heading.north west)
-        {Section #1.};}%
-  \end{tikzpicture}%
+% Keep section destinations, names and counters. On paper the first line of
+% a numbered passage carries a small locator in the far margin. The nearer
+% margin remains available for the principal-result mark.
+\let\folio@originalsection\section
+\newcommand{\folio@passagestart}{%
+  \par\addpenalty{\@secpenalty}\addvspace{1.5ex plus .35ex minus .25ex}}
+\newcommand{\folio@passagenumber}{%
+  \nointerlineskip\vbox to 0pt{%
+    \kern.12\baselineskip
+    \hbox{\llap{\normalfont\small\bfseries\color{black!72}\thesection.
+      \kern2.1em}}\vss}\nointerlineskip}
+\newcommand{\folio@passageend}{\nobreak\@afterindentfalse\@afterheading}
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}{%
+    \ifboolexpr{test {\ifstrequal{#3}{References}}
+      or test {\ifstrequal{#3}{Bibliography}}
+      or test {\ifstrequal{#3}{\refname}}
+      or test {\ifstrequal{#3}{\bibname}}}
+      {\folio@originalsection*{#3}}
+      {\folio@passagestart
+       \@ifpackageloaded{hyperref}{\phantomsection}{}%
+       \addcontentsline{toc}{section}{#3}%
+       \def\@currentlabelname{#3}\folio@passageend}%
+  }{%
+    \folio@passagestart
+    \refstepcounter{section}%
+    \def\@currentlabelname{#3}%
+    \IfNoValueTF{#2}{\def\folio@tocname{#3}}{\def\folio@tocname{#2}}%
+    \addcontentsline{toc}{section}{\protect\numberline{\thesection}\folio@tocname}%
+    \folio@passagenumber\folio@passageend}%
 }
-\newcommand{\folio@section}[1]{\folio@frame{\thesection}{#1}}
-\titleformat{\section}[block]{\normalfont\centering}{}{0pt}{\folio@section}
-\titleformat{name=\section,numberless}[block]
-  {\normalfont\centering\scshape}{}{0pt}{}
-\titlespacing*{\section}{0pt}{2.6ex plus .5ex minus .3ex}{1.2ex plus .2ex}
 % Bourbaki's traditional bare curved Z (Unicode U+2621, caution sign).
 % Here the author assigns it to a small number of principal results.
 \DeclareRobustCommand{\BourbakiBend}{%
