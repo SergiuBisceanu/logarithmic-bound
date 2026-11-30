@@ -32,6 +32,7 @@
 \date{}
 
 
+\input{folio-style.tex}
 \begin{document}
 \begin{abstract}
 For the $n$ parallelograms obtained by matching the equal subintervals of the
@@ -46,6 +47,7 @@ their union is of order $\frac1{\log n}$, as conjectured by Kaczynski.
 
 Join each of the $n$ equal bottom intervals of the unit square to a top interval of the same width by a parallelogram. The areas sum to one. How small can their union be? Kaczynski allowed the top intervals to slide independently and asked whether the minimum $\beta_n$ is of order $1/\log n$. His letter of 8 October 1998 reports a proof of the lower bound and recalls a possible upper bound of order $(\log\log n)^2/\log n$ \cite[pp.~27--29]{Letter}. When the top intervals partition their edge, write $\alpha_n$ for the minimum. Kuklinski proved $\alpha_n\lesssim(\log n)^{-p}$ for some $p>0$ \cite[Conjecture~2 and Theorem~4]{Kuklinski}.
 
+\principalresult
 \begin{theorem}[Kaczynski's second conjecture]\label{thm:area}
 For $n\ge2$, $\beta_n\asymp\alpha_n\asymp1/\log n$. The lower bounds give
 \[
@@ -66,6 +68,7 @@ Write $p_\theta(x,y)=x\cos\theta+y\sin\theta$, $s_\theta=|\cos\theta|+|\sin\thet
 \]
 Here $|\cdot|$ denotes Lebesgue length. Logarithms are natural.
 
+\principalresult
 \begin{theorem}\label{thm:profile}
 Among compact $K\subset[0,1]^2$ with at least one full coordinate projection, the optimal joint bound at scale $0<\delta<1/2$ is
 \begin{equation}\label{eq:law}

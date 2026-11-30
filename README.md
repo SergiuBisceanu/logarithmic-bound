@@ -8,6 +8,8 @@ For the $n$ parallelograms obtained by matching the equal subintervals of the tw
 
 [Read the paper](permutation-strips.pdf) · [LaTeX source](permutation-strips.tex)
 
+The curved mark in the margin identifies the two principal results, Theorems 1 and 2.
+
 ## Lean certificate
 
 Lean verifies the strip-area bounds in Theorem 1 and the compact construction and sharp angular bounds in Theorem 2. [Read the Lean certificate](PermutationStrips.lean).
