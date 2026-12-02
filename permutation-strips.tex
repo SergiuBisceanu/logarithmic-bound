@@ -90,9 +90,9 @@ More precisely,
 \]
 \end{theorem}
 
-Already the two-strip minima differ. If $d(t)=\frac{1}{2}+vt$ is the signed gap between left endpoints, the covered length is $\frac{1}{2}+|d(t)|$. Take $c=\frac{1}{\sqrt2}$, so $\int_0^c t\,dt=\int_c^1t\,dt$. Then $\int_0^1|d|\ge\int_0^c d-\int_c^1 d=c-\frac{1}{2}$, with equality at $v=-c$ (top starts $\frac{1}{2}$ and $1-c$). Thus $\alpha(2)=\frac{1}{\sqrt2}$. The permutations give $v=0,-1$ and areas $1,\frac{3}{4}$, so $\alpha_{\mathrm{perm}}(2)=\frac{3}{4}$.
+The two minima differ even for two strips. If $d(t)=\frac{1}{2}+vt$ is the signed gap between left endpoints, the covered length is $\frac{1}{2}+|d(t)|$. Take $c=\frac{1}{\sqrt2}$, so $\int_0^c t\,dt=\int_c^1t\,dt$. Then $\int_0^1|d|\ge\int_0^c d-\int_c^1 d=c-\frac{1}{2}$, with equality at $v=-c$ (top starts $\frac{1}{2}$ and $1-c$). Thus $\alpha(2)=\frac{1}{\sqrt2}$. The permutations give $v=0,-1$ and areas $1,\frac{3}{4}$, so $\alpha_{\mathrm{perm}}(2)=\frac{3}{4}$.
 
-A strip has another useful description. A point $(a,b)\in I\times J$ records the segment from $(a,0)$ to $(b,1)$. At height $t$ it passes through $\pi_t(a,b)=(1-t)a+tb$. Thus the section of the strip is the projection $\pi_t(I\times J)$. A permutation $\sigma$ gives the set $P_\sigma=\bigcup_{i=1}^{n} I_i\times I_{\sigma(i)}$, one square in each row and column. Its two coordinate projections fill $[0,1]$. How short can its other projections be? In the compact limit we shall keep both full coordinate projections while every oblique projection has length zero.
+We can also describe a strip by its endpoints. A point $(a,b)\in I\times J$ records the segment from $(a,0)$ to $(b,1)$. At height $t$ it passes through $\pi_t(a,b)=(1-t)a+tb$. Thus the section of the strip is the projection $\pi_t(I\times J)$. A permutation $\sigma$ gives the set $P_\sigma=\bigcup_{i=1}^{n} I_i\times I_{\sigma(i)}$, one square in each row and column. Its two coordinate projections fill $[0,1]$. How short can its other projections be? In the compact limit we shall keep both full coordinate projections while every oblique projection has length zero.
 
 Write $p_\theta(x,y)=x\cos\theta+y\sin\theta$. To measure how close this direction is to an axis put $s_\theta=|\cos\theta|+|\sin\theta|$ and $\rho_\theta=\frac{\min(|\cos\theta|,|\sin\theta|)}{s_\theta}$. For a compact set $K$ we measure both the integral of the shadow lengths and the largest weighted shadow,
 \[
@@ -190,13 +190,11 @@ Subdivide the two ends of a strip and match the pieces according to a pattern $Q
 \end{equation}
 Indeed $P\star Q\subset P$ and the projected copies of $Q$ have total length $\sum_iw_i|pQ|=|pQ|$.
 
-The estimate we shall use at every scale is an identity on the line. Let $F\subset[0,1]$ be a section and put $H_F(s)=|F\cap(F+s)|$. A pair $x<y$ in $F$ meets at just one shift, $s=y-x$. Integrating first over pairs gives
+Slide a copy of the section $F\subset[0,1]$ to the right, and write $H_F(s)=|F\cap(F+s)|$ for the overlap after a shift of $s$. Each pair $x<y$ in $F$ contributes at the shift $s=y-x$. Integrating over the pairs gives
 \[
                    \int_0^1 H_F(s)\,ds=\frac{|F|^2}{2}.
 \]
-We need a matching in which this slide actually takes place.
-
-Take $u$ larger than a fixed absolute constant. Put $r=\frac{1}{4u}$ and $m=\lfloor u\rfloor-1$. In each half of the unit interval lay down $m$ consecutive pairs of intervals of width $r$. Match the first interval of each pair to its mate half a unit away. Fix the second intervals and the remainder in each half. Call the pattern $D_u$.
+To realize the slide, we let alternate intervals travel half a unit. Take $u$ larger than a fixed absolute constant. Put $r=\frac{1}{4u}$ and $m=\lfloor u\rfloor-1$. In each half of the unit interval lay down $m$ consecutive pairs of intervals of width $r$. Match the first interval of each pair to its mate half a unit away. Fix the second intervals and the remainder in each half. Call the pattern $D_u$.
 
 \begin{lemma}\label{lem:scale}
 Let $F=\pi_t P$ and $\tau=\min(t,1-t)$. If $\tau U$ is sufficiently large, the mean of $|F|-\ell_{D_u\star P}(t)$ over $U\le u\le2U$ is at least $a|F|^2$ for an absolute $a>0$.
@@ -214,7 +212,7 @@ During a full period of $\tau u$ the shift runs from $-1$ to $1$. Its positive h
 
 \section{One block for every height}
 
-Call a sequence of $k$ insertions of these matches a path. One height may see a good slide at a width that does little for another height. We first choose a short list of paths whose mean section is small at every height. All the paths on the list will go into the same block.
+A path consists of $k$ successive insertions. A width that gives a large overlap at one height may give very little at another. We put several paths into one block so that the mean section length is small at every height.
 
 \begin{lemma}\label{lem:block}
 Let $v:(0,\frac{1}{2}]\to[0,1]$ be nondecreasing with $\int_0^{\frac{1}{2}} v(r)\,\frac{dr}{r}\le1$, and put $w(r)=\max(v(r),\sqrt r)$. For every $k\ge2$ there is a list of $k^2$ paths of $k$ slides, each with at most $e^{C_0k}$ squares, for which the mean section length $\bar\ell$ satisfies $w(\tau(t))\bar\ell(t)\lesssim\frac{1}{k}$ at every interior height. The paths can be packed into one pattern $Q$ with
@@ -235,13 +233,11 @@ Average each scale over its interval. At a fixed height $t$ let $X_i$ be the sec
                   \mathbb E\,[w(\tau(t))\ell_P(t)]\lesssim\frac{1}{k} .
 \]
 
-How can one list serve all heights? First prescribe $J$ of them. At each height write $x=w(\tau)\ell_P$ for the contribution of the next path. Since $0\le x\le1$, convexity gives $e^x\le1+(e-1)x$. Start with weight one at each height and choose a path so that multiplying the weights by $e^x$ increases their sum by a factor at most $1+\frac{C}{k}$. Such a choice exists by the preceding average. After $M$ paths, each weight is at most $J(1+\frac{C}{k})^M$. Taking logarithms gives
+Give each of $J$ prescribed heights an initial weight of one. A path $P$ multiplies the weight at each height by $e^x$, where $x=w(\tau)\ell_P$ there. Since $0\le x\le1$, we have $e^x\le1+(e-1)x$. The preceding mean bound shows that the sum of the weights grows on average by a factor at most $1+\frac{C}{k}$. Choose a path for which it grows by at most this factor, and repeat. After $M$ choices each individual weight is bounded by the sum of all the weights, hence by $J(1+\frac{C}{k})^M$. Taking logarithms gives
 \[
                    w(\tau)\bar\ell\le\frac{C}{k}+\frac{\log J}{M}.
 \]
-This is the only selection estimate needed for the compact set.
-
-Use a uniform mesh containing the midpoint, of spacing at most $\frac{1}{kB}$ and with $J=O(kB)$. Each path has at most $B$ section intervals whose endpoints move at speed at most one. Round each height towards the midpoint. The weight $w$ can only increase and $\bar\ell$ changes by at most $\frac{2}{k}$. Since $\log J=O(k)$, $M=k^2$ suffices.
+Take the prescribed heights on a uniform mesh containing the midpoint, with spacing at most $\frac{1}{kB}$ and with $J=O(kB)$. Each path has at most $B$ section intervals whose endpoints move at speed at most one. Round each height towards the midpoint. The weight $w$ can only increase and $\bar\ell$ changes by at most $\frac{2}{k}$. Since $\log J=O(k)$, $M=k^2$ suffices.
 
 To pack the list, match column $j$ to row $j+M$ modulo $2M$ on the $2M$-grid, and put the same list in each half. Every path occurs twice at scale $\frac{1}{2M}$, so the resulting pattern $V$ has $\ell_V\le\bar\ell$. Its outer squares lie in $|x-\frac{1}{2}|+|y-\frac{1}{2}|\le\frac{1}{2}+\frac{1}{2M}$. The coordinate differences $d,e$ of any two points in absolute value thus satisfy $d,e\le1$ and $d+e\le1+\frac{1}{M}$. This gives $d^2+e^2\le1+\frac{1}{M^2}$. For $d+e>1$ use $(1-d)(1-e)\ge0$.
 
@@ -250,16 +246,16 @@ Put $Q=V\star RV$. In the first quadrant use the outer copy of $V$ and in the se
 
 \section{The compact set}
 
-Fix the weight $b$. Lemma~\ref{lem:block} gives a block for every depth. We now nest these blocks so that one set works at every scale. At depth $k=2^j$, $j\ge1$, put $A_k=1+I_b(e^{-k})$. Apply Lemma~\ref{lem:block} with $v_k=\frac{b}{A_k}\,\mathbf{1}_{[e^{-k},\frac{1}{2}]}$, whose logarithmic integral is $1-\frac{1}{A_k}$, and call the block $Q_j$. We have $\Fav(Q_j)\lesssim\frac{1}{k}$. Above the cutoff $b=A_kv_k$. Below it $(k-\log2)b(r)\le I_b(e^{-k})$ by monotonicity and $|p_\theta Q_j|\le\sqrt2$. Hence $M_b(Q_j)\lesssim \frac{A_k}{k}$.
+Fix $b$. At depth $k=2^j$, $j\ge1$, we only need the weight down to $e^{-k}$. Put $A_k=1+I_b(e^{-k})$. Apply Lemma~\ref{lem:block} with $v_k=\frac{b}{A_k}\,\mathbf{1}_{[e^{-k},\frac{1}{2}]}$, whose logarithmic integral is $1-\frac{1}{A_k}$, and call the block $Q_j$. We have $\Fav(Q_j)\lesssim\frac{1}{k}$. Above the cutoff $b=A_kv_k$. Below it $(k-\log2)b(r)\le I_b(e^{-k})$ by monotonicity and $|p_\theta Q_j|\le\sqrt2$. Hence $M_b(Q_j)\lesssim \frac{A_k}{k}$.
 
-Start with $T_0=[0,1]^2$. Put $Q_j$ inside every square of $T_{j-1}$, call the result $T_j$, and take $S=\bigcap_j T_j$. Every vertical or horizontal line through the unit square meets each stage. The intersections are nested and compact, so the line meets $S$. Counted separately, the projections of the copies of $Q_j$ have lengths summing to $|p_\theta Q_j|$, since the parent side lengths sum to one. The number of squares in $T_j$ is at most $e^{C_1k}$ because $\sum_{i=1}^j2^i<2k$. Thickening each projected square adds $s_\theta\delta$ at either end, giving
+Start with $T_0=[0,1]^2$. To form $T_j$, put a copy of $Q_j$ in every square of $T_{j-1}$. Let $S=\bigcap_j T_j$. Every vertical or horizontal line through the unit square meets each stage. The intersections are nested and compact, so the line meets $S$. Counted separately, the projections of the copies of $Q_j$ have lengths summing to $|p_\theta Q_j|$, since the parent side lengths sum to one. The number of squares in $T_j$ is at most $e^{C_1k}$ because $\sum_{i=1}^j2^i<2k$. Thickening each projected square adds $s_\theta\delta$ at either end, giving
 \[
  |p_\theta(S_\delta)|\le |p_\theta T_j|+2s_\theta\delta N(T_j)
  \le |p_\theta Q_j|+2s_\theta\delta e^{C_1k}.
 \]
 For small $\delta$, take $k$ dyadic and comparable to a sufficiently small multiple of $\log\frac{1}{\delta}$. Then $e^{-k}\ge\delta$, so $A_k\le1+I_b(\delta)$, while $\delta e^{C_1k}\le\sqrt\delta$. Integration gives $\Fav(S_\delta)\lesssim\frac{1}{k}$, and the weighted supremum gives $M_b(S_\delta)\lesssim \frac{A_k}{k}$. This proves the upper bound in \eqref{eq:law}, using $S\subset[0,1]^2$ at the remaining scales. For $S$ itself, $\sqrt{\rho_\theta}|p_\theta S|\lesssim\frac{1}{k}$ for every $j$ by Lemma~\ref{lem:block}. Thus every oblique projection is null.
 
-In a level-$j$ square of side $d$, the next block covers all descendants with diameter at most $(1+o(1))d$, uniformly in the square. Their total cost tends to one, since $\sum d=1$ and the largest side tends to zero. Thus \mbox{$\mathcal H^1(S)\le1$}. Both coordinate projections are 1-Lipschitz and onto, so each marginal of $\mathcal H^1|_S$ dominates Lebesgue measure. Hence $\mathcal H^1(S)=1$ and both marginals are uniform. Each fiber is a singleton off the countable subdivision endpoints. The null oblique projections give pure unrectifiability \cite[\S1.1]{CSS}.
+In each level-$j$ square of side $d$, the copy of the next block has diameter at most $(1+o(1))d$ and contains every descendant. These copies cover $S$. Their diameters sum to at most $1+o(1)$, since $\sum d=1$, and the largest tends to zero. Thus \mbox{$\mathcal H^1(S)\le1$}. Both coordinate projections are 1-Lipschitz and onto, so each marginal of $\mathcal H^1|_S$ dominates Lebesgue measure. Hence $\mathcal H^1(S)=1$ and both marginals are uniform. Each fiber is a singleton off the countable subdivision endpoints. The null oblique projections give pure unrectifiability \cite[\S1.1]{CSS}.
 
 It remains to see how much length a ball catches. Each surviving square has mass equal to its side, by the horizontal marginal. Unfold the insertions and follow $z\in S$ to the first child of side at most $\eta_0R$ for a small absolute $\eta_0>0$, where $0<R\le\diam S$. Its parent has side $L>\eta_0R$. In a sliding step put $h=Lr$. Every child belongs to a row of $m$ squares of side between $h$ and $4h$, with $mh\gtrsim L$. For a moving child take the moving row in its own half, and for a fixed child take the fixed row. At a remainder count backwards along the fixed intervals. Consecutive starts differ by at most $2h$ in either coordinate. The equal slots of a packing have the same property in each half, and reflection preserves distances.
 
@@ -288,7 +284,7 @@ Write $\|ut\|$ for the distance to the nearest integer $z$. Near height zero, co
 \]
 This also bounds the loss in $D_u\star P$. Indeed the gaps cut from the outer intervals have total length $1-\ell_P(t)$ with multiplicity, so $\ell_P(t)-\ell_{D_u\star P}(t)\le1-\ell_{D_u}(t)$.
 
-Choose an integer $m>2C$, put $B=\exp\!\bigl(\frac{k}{4m}\bigr)$, $T=B^{-4}$, and take $v=\frac{m}{k}\mathbf{1}_{[T,\frac{1}{2}]}$. Its logarithmic integral is at most one. Each scale $u\ge B$ costs at least $\log B$ in log count. A path has at most $\frac{C_0k}{\log B}=4C_0m$ such scales. List them over all $M$ paths as $u_1,\ldots,u_d$, with $d\le4C_0mM$.
+Choose an integer $m>2C$, put $B=\exp\!\bigl(\frac{k}{4m}\bigr)$, $T=B^{-4}$, and take $v=\frac{m}{k}\mathbf{1}_{[T,\frac{1}{2}]}$. Its logarithmic integral is at most one. Each slide with $u\ge B$ multiplies the number of squares by at least $B$. A path has at most $\frac{C_0k}{\log B}=4C_0m$ such scales. List them over all $M$ paths as $u_1,\ldots,u_d$, with $d\le4C_0mM$.
 
 We seek a single small height at which all these intervals return close to their original positions. Choose an integer $L$ large compared with $C_0m$. Two of the $L^d+1$ points $jT(u_1,\ldots,u_d)$ modulo one share a box of side $\frac{1}{L}$. For their positive index difference $q$, the height $t=qT$ satisfies $\operatorname{dist}(tu_i,\mathbb Z)\le\frac{1}{L}$ for all $i$. If $M\le c_Ck$ with $c_C$ sufficiently small, then $q\le L^d\le B$, so $T\le t\le B^{-3}$.
 
