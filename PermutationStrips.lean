@@ -1,5 +1,6 @@
 import PermutationStrips.Conjecture
 import PermutationStrips.TheoremTwo
+import PermutationStrips.HalfSwapUpper
 import PermutationStrips.Schedule
 import PermutationStrips.Sampling
 import PermutationStrips.AngularFiniteTests
@@ -8,34 +9,40 @@ import PermutationStrips.HalfShiftBoundary
 import PermutationStrips.AngularPathDiagonal
 import PermutationStrips.HalfSwapAngular
 import PermutationStrips.AngularContinuum
+import PermutationStrips.AngularFiniteBlock
+import PermutationStrips.HalfSwapAlmostEverywhere
+import PermutationStrips.HalfSwapPathLower
+import PermutationStrips.HalfSwapBoundary
 import Lean.Util.CollectAxioms
 
 /-!
-# Certification of the strip conjecture and the sharp angular profile
+# Permutation strips and sharp Favard decay
 
-`PermutationStrips.Conjecture.kaczynski_second_conjecture` gives the order of
-both attained minima using the stationary-blue half-swap for the upper bound.
-The angular grid witness gives another proof in
-`PermutationStrips.Angular.permutation_upper_from_profile`. The lower leading
-constants are in `PermutationStrips.Conjecture.lower_leading_constants`.
-`PermutationStrips.Angular.sharp_angular_profile` constructs the Euclidean
-length-one compact witness and gives both extremal laws. The half-swap's
-successive neighbours are covered by `PermutationStrips.HalfSwap.shell_saving`
-and `PermutationStrips.HalfSwap.phase_shell_average`. One choice for all
-weighted test heights is `PermutationStrips.HalfSwap.weighted_shell`. The continuum estimate
-is `PermutationStrips.AngularBlock.inward_moment_bound`.
-`PermutationStrips.Angular.critical_grid_rate` gives the critical log-log loss.
-`PermutationStrips.AngularBlock.exists_linear_ensemble` gives 128k paths of
-exactly k shuffles and the weighted section bound 199/k at every interior height.
-`PermutationStrips.AngularBlock.exists_hard_profile` gives the matching worst-case
-linear lower bound for the angular mean under the same square budget.
-`PermutationStrips.AngularBlock.fixed_profile_obstruction` assigns to each prescribed
-sublinear sample count a fixed profile defeating it along unbounded depths.
-`PermutationStrips.AngularBlock.profile_eventually_ae` gives the bound 195/k
-eventually at almost every height with a logarithmic number of paths.
-`PermutationStrips.AngularBlock.halfShift_slots_ge` proves the k/6 lower bound
-for the number of slots per half under the finite block's diameter constraint.
+`PermutationStrips.Angular.sharp_angular_profile_elementary` constructs the
+compact witness of Theorem 2 from sliding strips. Each block contains a list
+of k² paths, their half-shift packing, and its reflection. The estimate uses
+the mean section length. `PermutationStrips.Angular.sharp_angular_profile_sliding`
+gives the same conclusions with a list of linear size.
 
+`PermutationStrips.Angular.permutation_upper_from_profile` deduces the
+strip-area upper bound by taking the angular weight zero.
+`PermutationStrips.Conjecture.kaczynski_second_conjecture` uses that deduction
+for both minima. `PermutationStrips.Conjecture.kaczynski_letter_bounds` states
+the inequalities for every n ≥ 2. In Lean, `Conjecture.beta` denotes the
+letter’s free-top minimum and `Conjecture.alpha` the permutation minimum.
+`PermutationStrips.HalfSwap.permutation_upper` gives the
+independent direct area bound. The lower leading constants are in
+`PermutationStrips.Conjecture.lower_leading_constants`.
+
+For the path count, `PermutationStrips.HalfSwap.exists_linear_ensemble` and
+`PermutationStrips.HalfSwap.exists_hard_profile` give the matching orders.
+`PermutationStrips.HalfSwap.fixed_profile_obstruction` deals with a fixed
+sublinear budget, and `PermutationStrips.HalfSwap.profile_eventually_ae` gives
+the almost-everywhere bound for a logarithmic list. The packing obstruction is
+`PermutationStrips.HalfSwap.halfShift_slots_ge`. The corresponding results
+for the original two-colour shuffles are in `PermutationStrips.AngularBlock`.
+
+Run `lake build` from the repository root to check the certificate.
 The default build checks the transitive dependencies of every public declaration
 in the project namespace against Lean's three standard axioms.
 -/

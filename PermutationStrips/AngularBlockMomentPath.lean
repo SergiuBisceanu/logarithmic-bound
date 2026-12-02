@@ -58,42 +58,34 @@ private theorem drift (i c : ℕ) {x y : ℝ} (hy : 0 ≤ y) (hyx : y ≤ x) :
         simp [tilt,min_eq_right (by omega : c ≤ i+1),min_eq_right (by omega : c ≤ i)]
       rw [if_neg hi,next]; change _ ≤ x*tilt i c x - envelope i m + _; ring_nf; rfl
 
-private theorem exists_drift_path {J : Type*} [Fintype J] (t : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1)
+private theorem exists_drift_path {J : Type*} [Fintype J] (F : PathFamily) (chooseStep : F.HasStep J) (t : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1)
     (cut : J → ℕ) (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
     (hc : ∀ i j, i < cut j → 8 ≤ U i*radius (t j)) (n : ℕ)
     (a : J → ℝ) (ha : ∀ j, 0 ≤ a j) :
-    ∃ p : Path, p.depth=n ∧ (Fintype.card p.Index : ℝ) ≤ ∏ i ∈ Finset.range n, 4*U i ∧
-      ∑ j, a j*test n (cut j) (len p.pattern (t j)) ≤ 0 := by
+    ∃ p : F.Path, F.depth p=n ∧ (Fintype.card (F.Index p) : ℝ) ≤ ∏ i ∈ Finset.range n, F.factor*U i ∧
+      ∑ j, a j*test n (cut j) (len (F.pattern p) (t j)) ≤ 0 := by
   classical
   induction n generalizing a with
   | zero =>
-    refine ⟨.seed,rfl,by simp [Path.Index],?_⟩
+    refine ⟨F.seed,F.seed_depth,by simp [F.seed_card],?_⟩
     apply Finset.sum_nonpos; intro j _
     apply mul_nonpos_of_nonneg_of_nonpos (ha j)
-    simpa [test,tilt,envelope] using sub_nonpos.mpr (Path.seed.pattern.section_length_le_one (ht j))
+    simpa [test,tilt,envelope] using sub_nonpos.mpr ((F.pattern F.seed).section_length_le_one (ht j))
   | succ n ih =>
     let b := fun j => damping n (cut j)
     have hb (j) : 0≤b j := by
       dsimp [b,damping]; split_ifs <;> linarith [(envelope_bounds n (halfway (cut j))).2]
     obtain ⟨p,hd,hcount,hprev⟩ := ih (fun j => a j*b j) (fun j => mul_nonneg (ha j) (hb j))
-    let x := fun j => len p.pattern (t j)
+    let x := fun j => len (F.pattern p) (t j)
     let s := fun j => tilt (n+1) (cut j) (x j)
     have hs (j) : 0≤s j := (Real.exp_pos _).le
-    obtain ⟨rev,u,hu,hgain⟩ := weighted_shell p.pattern t (fun j => a j*s j) ht
+    obtain ⟨p',hd',hcount',hyx,hgain⟩ := chooseStep p t (fun j => a j*s j) ht
       (fun j => mul_nonneg (ha j) (hs j)) (fun j => n<cut j) (hU n) (hc n)
-    have hu4 : 4≤u := by linarith [hU n,hu.1]
-    let p' := Path.step u hu4 rev p
-    let y := fun j => len p'.pattern (t j)
-    have hyx (j) : y j ≤ x j := by
-      have hl := Shuffle.insertion_saving p.pattern u hu4 rev (ht j)
-      have h0 : 0≤Shuffle.regularSaving (p.pattern.sectionAt (t j)) (Shuffle.orientedHeight rev (t j)) u :=
-        div_nonneg ENNReal.toReal_nonneg (by linarith)
-      exact sub_nonneg.mp (h0.trans hl)
-    refine ⟨p',by simp [p',Path.depth,hd],?_,?_⟩
-    · change (Fintype.card ((Bool × Fin ⌊u⌋₊) × p.Index):ℝ) ≤ _
-      rw [Fintype.card_prod,Nat.cast_mul,Finset.prod_range_succ,mul_comm (∏ i ∈ Finset.range n, _)]
-      exact mul_le_mul (Shuffle.card_children_le (by linarith) hu.2) hcount (Nat.cast_nonneg _)
-        (by linarith [hU n])
+    let y := fun j => len (F.pattern p') (t j)
+    refine ⟨p',hd'.trans (congrArg (· + 1) hd),?_,?_⟩
+    · rw [Finset.prod_range_succ]
+      exact hcount'.trans (mul_le_mul_of_nonneg_right hcount
+        (mul_nonneg F.factor_nonneg (by linarith [hU n])))
     · let g := fun j => if n<cut j then (x j)^2/128 else 0
       change ∑ j, (a j*s j)*g j ≤ ∑ j, (a j*s j)*(x j-y j) at hgain
       change ∑ j, (a j*b j)*test n (cut j) (x j) ≤ 0 at hprev
@@ -132,21 +124,30 @@ private theorem terminal (n c : ℕ) (hc : c ≤ n) {x : ℝ} (hx : x ∈ Icc 0 
 
 /-- The first half of each active clock lowers its mean length. The remaining
 steps pay for its exponential tilt, for arbitrary terminal weights. -/
+theorem exists_moment_path_for {J : Type*} [Fintype J] (F : PathFamily) (chooseStep : F.HasStep J) (t : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1)
+    (cut : J → ℕ) (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
+    (hc : ∀ i j, i < cut j → 8 ≤ U i*radius (t j)) (n : ℕ)
+    (a : J → ℝ) (ha : ∀ j, 0 ≤ a j) :
+    ∃ p : F.Path, F.depth p=n ∧ (Fintype.card (F.Index p) : ℝ) ≤ ∏ i ∈ Finset.range n, F.factor*U i ∧
+      ∑ j, a j*(moment (1+min n (cut j)) (len (F.pattern p) (t j))-2) ≤ 0 := by
+  classical
+  let c := fun j => min n (cut j)
+  have hrate (j) : 0 ≤ rate (c j) := by unfold rate; positivity
+  obtain ⟨p,hd,hcount,hs⟩ := exists_drift_path F chooseStep t ht c U hU
+    (fun i j h => hc i j (lt_of_lt_of_le h (min_le_right ..))) n (fun j => a j * rate (c j))
+    (fun j => mul_nonneg (ha j) (hrate j))
+  refine ⟨p,hd,hcount,le_trans (Finset.sum_le_sum (fun j _ => ?_)) hs⟩
+  have bound := terminal n (c j) (min_le_left ..) ⟨measureReal_nonneg,(F.pattern p).section_length_le_one (ht j)⟩
+  simpa only [mul_assoc] using mul_le_mul_of_nonneg_left bound (ha j)
+
+/-- The moment estimate for the original two-colour shuffles. -/
 theorem exists_moment_path {J : Type*} [Fintype J] (t : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1)
     (cut : J → ℕ) (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
     (hc : ∀ i j, i < cut j → 8 ≤ U i*radius (t j)) (n : ℕ)
     (a : J → ℝ) (ha : ∀ j, 0 ≤ a j) :
     ∃ p : Path, p.depth=n ∧ (Fintype.card p.Index : ℝ) ≤ ∏ i ∈ Finset.range n, 4*U i ∧
-      ∑ j, a j*(moment (1+min n (cut j)) (len p.pattern (t j))-2) ≤ 0 := by
-  classical
-  let c := fun j => min n (cut j)
-  have hrate (j) : 0 ≤ rate (c j) := by unfold rate; positivity
-  obtain ⟨p,hd,hcount,hs⟩ := exists_drift_path t ht c U hU
-    (fun i j h => hc i j (lt_of_lt_of_le h (min_le_right ..))) n (fun j => a j * rate (c j))
-    (fun j => mul_nonneg (ha j) (hrate j))
-  refine ⟨p,hd,hcount,le_trans (Finset.sum_le_sum (fun j _ => ?_)) hs⟩
-  have bound := terminal n (c j) (min_le_left ..) ⟨measureReal_nonneg,p.pattern.section_length_le_one (ht j)⟩
-  simpa only [mul_assoc] using mul_le_mul_of_nonneg_left bound (ha j)
+      ∑ j, a j*(moment (1+min n (cut j)) (len p.pattern (t j))-2) ≤ 0 :=
+  exists_moment_path_for shuffleFamily (shuffle_hasStep J) t ht cut U hU hc n a ha
 
 end
 end PermutationStrips.AngularBlock

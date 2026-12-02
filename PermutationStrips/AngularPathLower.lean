@@ -102,12 +102,16 @@ theorem common_plateau_height {m k M : ℕ} (hm : 0 < m) (hk : 32768*m^2 ≤ k)
   refine ⟨t,ht,plateauWeight_ge hT,fun j => ?_⟩
   exact (p j).length_at_resonance kp mp (hp j).1 (hp j).2 hB ht.1 htB (hphase j)
 
-/-- For every fixed angular constant, a positive linear fraction of k paths is
-necessary in the worst case over admissible profiles, before they are packed. -/
-theorem exists_hard_profile (C : ℝ) :
+/-- The common-height obstruction implies the worst-case lower bound for any family. -/
+theorem hard_profile_of_plateau {X : Type*}
+    (budget : {M : ℕ} → ℕ → (Fin M → X) → Prop) (length : X → ℝ → ℝ)
+    (plateau : ∀ {m k M : ℕ}, 0 < m → 32768*m^2 ≤ k → ∀ p : Fin M → X,
+      budget k p → 128*(m:ℝ)^2*Real.log (4096*(m:ℝ))*M ≤ k →
+      ∃ t ∈ Ioo (0:ℝ) 1, (m:ℝ)/k ≤ plateauWeight m k (radius t) ∧
+        ∀ j, 1/2 ≤ length (p j) t) (C : ℝ) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ k : ℕ in atTop, ∃ v, AdmissibleProfile v ∧
-      ∀ (M : ℕ), 0 < M → (M:ℝ) ≤ c*k → ∀ p : Fin M → Path, PathBudget k p →
-        ∃ t ∈ Ioo (0:ℝ) 1, C/k < weightedMean v p t := by
+      ∀ (M : ℕ), 0 < M → (M:ℝ) ≤ c*k → ∀ p : Fin M → X, budget k p →
+        ∃ t ∈ Ioo (0:ℝ) 1, C/k < max (v (radius t)) (Real.sqrt (radius t)) * ((∑ j, length (p j) t)/M) := by
   let m := ⌈2*max C 0⌉₊+1
   have hm : 0 < m := Nat.succ_pos _
   have mp : (1:ℝ) ≤ m := by exact_mod_cast hm
@@ -125,9 +129,9 @@ theorem exists_hard_profile (C : ℝ) :
   have small : D*(M:ℝ) ≤ k := calc
     _ ≤ D*(D⁻¹*(k:ℝ)) := mul_le_mul_of_nonneg_left hlim dpos.le
     _ = _ := by field_simp
-  obtain ⟨t,ht,hw,hl⟩ := common_plateau_height hm hk p hp small
+  obtain ⟨t,ht,hw,hl⟩ := plateau hm hk p hp small
   have Mp : 0 < (M:ℝ) := by exact_mod_cast hM
-  have av : 1/2 ≤ (∑ i, len (p i).pattern t)/(M:ℝ) := by
+  have av : 1/2 ≤ (∑ i, length (p i) t)/(M:ℝ) := by
     apply (le_div_iff₀ Mp).mpr
     exact (by simp [mul_comm] : (1/2:ℝ)*M = ∑ _i : Fin M, (1/2:ℝ)).le.trans
       (Finset.sum_le_sum (s:=Finset.univ) fun i _ => hl i)
@@ -135,8 +139,16 @@ theorem exists_hard_profile (C : ℝ) :
   calc
     C/k < ((m:ℝ)/2)/k := (div_lt_div_iff_of_pos_right kp).mpr hC
     _ = ((m:ℝ)/k)*(1/2) := by ring
-    _ ≤ weightedMean (plateauProfile m k) p t := mul_le_mul hw av (by norm_num) (by
+    _ ≤ plateauWeight m k (radius t) * ((∑ i, length (p i) t)/M) := mul_le_mul hw av (by norm_num) (by
       exact (div_nonneg (Nat.cast_nonneg _) kp.le).trans hw)
+
+/-- For every fixed angular constant, a positive linear fraction of k paths is
+necessary in the worst case over admissible profiles, before they are packed. -/
+theorem exists_hard_profile (C : ℝ) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ k : ℕ in atTop, ∃ v, AdmissibleProfile v ∧
+      ∀ (M : ℕ), 0 < M → (M:ℝ) ≤ c*k → ∀ p : Fin M → Path, PathBudget k p →
+        ∃ t ∈ Ioo (0:ℝ) 1, C/k < weightedMean v p t :=
+  hard_profile_of_plateau (@PathBudget) (fun p t => len p.pattern t) (fun hm hk => common_plateau_height hm hk) C
 
 end
 end PermutationStrips.AngularBlock

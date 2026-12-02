@@ -32,29 +32,30 @@ private theorem logSample_tail (k : ℕ) :
 
 /-- A single triangular array of concrete paths attains the weighted 195/k
 estimate eventually at almost every interior height. -/
-theorem profile_eventually_ae {w : ℝ → ℝ} (hm : Measurable w)
+theorem profile_eventually_ae_for (F : PathFamily) (hfactor : F.factor ≤ 8)
+    (chooseStep : ∀ (J : Type) [Fintype J], F.HasStep J) {w : ℝ → ℝ} (hm : Measurable w)
     (hw : ∀ r ∈ Ioc (0:ℝ) (1/2), w r ∈ Icc 0 1)
     (hmono : MonotoneOn w (Ioc (0:ℝ) (1/2)))
     (hi : IntegrableOn (fun r => w r/r) (Ioc (0:ℝ) (1/2)))
     (hI : (∫ r in Ioc (0:ℝ) (1/2), w r/r) ≤ 3) :
-    ∃ p : (k : ℕ) → Fin (logSampleCount k) → Path,
-      (∀ k i, (p k i).depth = k ∧ (Fintype.card (p k i).Index : ℝ) ≤ Real.exp (8*k)) ∧
+    ∃ p : (k : ℕ) → Fin (logSampleCount k) → F.Path,
+      (∀ k i, F.depth (p k i) = k ∧ (Fintype.card (F.Index (p k i)) : ℝ) ≤ Real.exp (8*k)) ∧
       ∀ᵐ x : ℝ, x ∈ Ioo (0:ℝ) 1 → ∀ᶠ k in atTop,
-        w (radius x) * ((∑ i, len (p k i).pattern x)/(logSampleCount k : ℝ)) ≤ 195/k := by
+        w (radius x) * ((∑ i, len (F.pattern (p k i)) x)/(logSampleCount k : ℝ)) ≤ 195/k := by
   classical
-  let bad (k : ℕ) (p : Fin (logSampleCount k) → Path) := {x ∈ Ioo (0:ℝ) 1 |
-    (256*(Real.log 2 + 1/16)+1)/k < w (radius x) * ((∑ i, len (p i).pattern x)/(logSampleCount k : ℝ))}
+  let bad (k : ℕ) (p : Fin (logSampleCount k) → F.Path) := {x ∈ Ioo (0:ℝ) 1 |
+    (256*(Real.log 2 + 1/16)+1)/k < w (radius x) * ((∑ i, len (F.pattern (p i)) x)/(logSampleCount k : ℝ))}
   have hfin : volume (Ioo (0:ℝ) 1) < ∞ := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_lt_top
-  have hb (k : ℕ) : ∃ p : Fin (logSampleCount k) → Path,
-      (∀ i, (p i).depth = k ∧ (Fintype.card (p i).Index : ℝ) ≤ Real.exp (8*k)) ∧
+  have hb (k : ℕ) : ∃ p : Fin (logSampleCount k) → F.Path,
+      (∀ i, F.depth (p i) = k ∧ (Fintype.card (F.Index (p i)) : ℝ) ≤ Real.exp (8*k)) ∧
       volume.real (bad k p) ≤ 2/((k : ℝ)+1)^2 := by
     cases k with
     | zero =>
-      refine ⟨fun _ => .seed, fun _ => ⟨rfl, by simp [Path.Index]⟩, ?_⟩
-      have sub : bad 0 (fun _ => .seed) ⊆ Ioo (0:ℝ) 1 := fun _ h => h.1
+      refine ⟨fun _ => F.seed, fun _ => ⟨F.seed_depth, by simp [F.seed_card]⟩, ?_⟩
+      have sub : bad 0 (fun _ => F.seed) ⊆ Ioo (0:ℝ) 1 := fun _ h => h.1
       exact (measureReal_mono sub hfin.ne).trans (by norm_num [Real.volume_real_Ioo])
     | succ k =>
-      obtain ⟨p, hp, he⟩ := profile_exceptional hm hw hmono hi hI (k+1) _ (by omega)
+      obtain ⟨p, hp, he⟩ := profile_exceptional_for F hfactor chooseStep hm hw hmono hi hI (k+1) _ (by omega)
         (show 0 < logSampleCount (k+1) by unfold logSampleCount; omega)
       exact ⟨p, hp, (he (1/16)).trans (logSample_tail _)⟩
   choose p hp he using hb
@@ -74,6 +75,18 @@ theorem profile_eventually_ae {w : ℝ → ℝ} (hm : Measurable w)
   filter_upwards [hx] with k hk
   exact (le_of_not_gt (fun h => hk ⟨hxi,h⟩)).trans
     (div_le_div_of_nonneg_right (by linarith [Real.log_two_lt_d9]) (Nat.cast_nonneg k))
+
+/-- Almost-everywhere profile for the original two-colour shuffles. -/
+theorem profile_eventually_ae {w : ℝ → ℝ} (hm : Measurable w)
+    (hw : ∀ r ∈ Ioc (0:ℝ) (1/2), w r ∈ Icc 0 1)
+    (hmono : MonotoneOn w (Ioc (0:ℝ) (1/2)))
+    (hi : IntegrableOn (fun r => w r/r) (Ioc (0:ℝ) (1/2)))
+    (hI : (∫ r in Ioc (0:ℝ) (1/2), w r/r) ≤ 3) :
+    ∃ p : (k : ℕ) → Fin (logSampleCount k) → Path,
+      (∀ k i, (p k i).depth = k ∧ (Fintype.card (p k i).Index : ℝ) ≤ Real.exp (8*k)) ∧
+      ∀ᵐ x : ℝ, x ∈ Ioo (0:ℝ) 1 → ∀ᶠ k in atTop,
+        w (radius x) * ((∑ i, len (p k i).pattern x)/(logSampleCount k : ℝ)) ≤ 195/k :=
+  profile_eventually_ae_for shuffleFamily (by norm_num [shuffleFamily]) shuffle_hasStep hm hw hmono hi hI
 
 end
 end PermutationStrips.AngularBlock

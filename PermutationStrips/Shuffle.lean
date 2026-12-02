@@ -228,7 +228,7 @@ noncomputable def certifiedSaving (F : Set ℝ) (U t : ℝ) : ℝ :=
   (∑ h ∈ offsets U t, ∫ u in sweep t h 0..sweep t h 1,
     (overlap F (-displacement t u h)).toReal) / (8*U)
 
-/-- The paper's quadratic scale-averaging estimate for the certified pairs.
+/-- Quadratic scale averaging for the original two-colour shuffle.
 Only measurability and containment in the unit interval are required of `F`. -/
 theorem certifiedSaving_lower {F : Set ℝ} (hF : MeasurableSet F) (hunit : F ⊆ Icc 0 1)
     {U t : ℝ} (ht : 0 < t) (ht' : t ≤ 1/2) (hU : 16 ≤ U) (hUt : 8 ≤ U*t) :

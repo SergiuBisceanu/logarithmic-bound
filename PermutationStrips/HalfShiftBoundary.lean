@@ -112,6 +112,22 @@ theorem ensemble_diameter_lower {M : ℕ} (hM : 0<M) {κ : Fin M → Type*}
     _ ≤ (dist (toEuclidean p) (toEuclidean q))^2 := by rw [dsq,hp0,hq1]; nlinarith only [gapSq]
     _ ≤ _ := pow_le_pow_left₀ dist_nonneg distBound 2
 
+/-- The gap forced by the first slot and a diameter excess of at most k⁻²
+require at least k/6 slots per half. -/
+theorem slots_of_diameter_gap {M k : ℕ} (hM : 0<M) (hk : 2≤k)
+    (h : 1+(1/(4*(M:ℝ)))^2 ≤ (1+1/(k:ℝ)^2)^2) : k ≤ 6*M := by
+  have hm : 0<(M:ℝ) := by exact_mod_cast hM
+  have hk' : 2≤(k:ℝ) := by exact_mod_cast hk
+  have eps : 1/(k:ℝ)^2 ≤ 1/4 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    nlinarith [sq_nonneg ((k:ℝ)-2)]
+  have hgap : 1/(16*(M:ℝ)^2) ≤ 9/(4*(k:ℝ)^2) := by
+    rw [show 1/(16*(M:ℝ)^2) = (1/(4*(M:ℝ)))^2 by ring,
+      show 9/(4*(k:ℝ)^2) = (9/4)*(1/(k:ℝ)^2) by ring]
+    nlinarith only [h, mul_le_mul_of_nonneg_right eps (by positivity : 0≤1/(k:ℝ)^2)]
+  have hc := (div_le_div_iff₀ (by positivity) (by positivity)).mp hgap
+  exact_mod_cast (show (k:ℝ) ≤ 6*(M:ℝ) by nlinarith [sq_nonneg ((k:ℝ)-6*M)])
+
 end
 end PermutationStrips.CompactPlane
 
@@ -136,17 +152,7 @@ theorem halfShift_slots_ge {M k : ℕ} (hM : 0<M) (hk : 2≤k) (p : Fin M → Pa
     (hd : let V := ensemble hM fun j => (p j).pattern
           Metric.diam (toEuclidean '' (V.insert (mirrorPattern V)).carrier) ≤ 1+1/(k:ℝ)^2) :
     k ≤ 6*M := by
-  have hm : 0<(M:ℝ) := by exact_mod_cast hM
-  have hk' : 2≤(k:ℝ) := by exact_mod_cast hk
-  have eps : 1/(k:ℝ)^2 ≤ 1/4 := by
-    apply one_div_le_one_div_of_le (by norm_num)
-    nlinarith [sq_nonneg ((k:ℝ)-2)]
-  have h := (halfShift_diameter_lower hM p hp).trans (pow_le_pow_left₀ Metric.diam_nonneg hd 2)
-  have hgap : 1/(16*(M:ℝ)^2) ≤ 9/(4*(k:ℝ)^2) := by
-    rw [show 1/(16*(M:ℝ)^2) = (1/(4*(M:ℝ)))^2 by ring,
-      show 9/(4*(k:ℝ)^2) = (9/4)*(1/(k:ℝ)^2) by ring]
-    nlinarith only [h, mul_le_mul_of_nonneg_right eps (by positivity : 0≤1/(k:ℝ)^2)]
-  have hc := (div_le_div_iff₀ (by positivity) (by positivity)).mp hgap
-  exact_mod_cast (show (k:ℝ) ≤ 6*(M:ℝ) by nlinarith [sq_nonneg ((k:ℝ)-6*M)])
+  exact CompactPlane.slots_of_diameter_gap hM hk ((halfShift_diameter_lower hM p hp).trans
+    (pow_le_pow_left₀ Metric.diam_nonneg hd 2))
 
 end PermutationStrips.AngularBlock

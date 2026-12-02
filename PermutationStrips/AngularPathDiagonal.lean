@@ -65,16 +65,22 @@ private theorem combine_profiles (f : ℕ → ℝ → ℝ) (hf : ∀ j, Admissib
 /-- Given any o(k) sample budget, a single admissible profile forces
 arbitrarily large constants at arbitrarily large depths. Each height can depend
 on the competing ensemble. -/
-theorem fixed_profile_obstruction (M : ℕ → ℕ)
+theorem fixed_obstruction_of_hard_profile {X : Type*}
+    (budget : {N : ℕ} → ℕ → (Fin N → X) → Prop) (length : X → ℝ → ℝ)
+    (positive : ∀ p t, 0 ≤ length p t)
+    (hardProfile : ∀ C : ℝ, ∃ c : ℝ, 0 < c ∧ ∀ᶠ k : ℕ in atTop, ∃ v, AdmissibleProfile v ∧
+      ∀ N : ℕ, 0 < N → (N:ℝ) ≤ c*k → ∀ p : Fin N → X, budget k p →
+      ∃ t ∈ Ioo (0:ℝ) 1, C/k < max (v (radius t)) (Real.sqrt (radius t)) * ((∑ j, length (p j) t)/N))
+    (M : ℕ → ℕ)
     (sublinear : Tendsto (fun k : ℕ => (M k:ℝ)/(k:ℝ)) atTop (𝓝 0)) :
     ∃ v, AdmissibleProfile v ∧ ∀ j : ℕ, ∃ k > j, ∀ N : ℕ, 0 < N → N ≤ M k →
-      ∀ p : Fin N → Path, PathBudget k p →
-      ∃ t ∈ Ioo (0:ℝ) 1, (j:ℝ)/k < weightedMean v p t := by
+      ∀ p : Fin N → X, budget k p →
+      ∃ t ∈ Ioo (0:ℝ) 1, (j:ℝ)/k < max (v (radius t)) (Real.sqrt (radius t)) * ((∑ i, length (p i) t)/N) := by
   classical
   have pick (j : ℕ) : ∃ k > j, ∃ f, AdmissibleProfile f ∧ ∀ N : ℕ, 0 < N → N ≤ M k →
-      ∀ p : Fin N → Path, PathBudget k p →
-      ∃ t ∈ Ioo (0:ℝ) 1, ((j:ℝ)/mass j)/k < weightedMean f p t := by
-    obtain ⟨c,hc,hard⟩ := exists_hard_profile ((j:ℝ)/mass j)
+      ∀ p : Fin N → X, budget k p →
+      ∃ t ∈ Ioo (0:ℝ) 1, ((j:ℝ)/mass j)/k < max (f (radius t)) (Real.sqrt (radius t)) * ((∑ i, length (p i) t)/N) := by
+    obtain ⟨c,hc,hard⟩ := hardProfile ((j:ℝ)/mass j)
     obtain ⟨k,⟨hk,small⟩,f,hf,h⟩ := ((eventually_gt_atTop j).and
       (sublinear.eventually_lt_const hc)).and hard |>.exists
     have kp : (0:ℝ)<k := by exact_mod_cast (Nat.zero_le j).trans_lt hk
@@ -92,12 +98,20 @@ theorem fixed_profile_obstruction (M : ℕ → ℕ)
   have w : mass j*max (f j (radius t)) (Real.sqrt (radius t)) ≤ max (v (radius t)) (Real.sqrt (radius t)) := by
     rw [mul_max_of_nonneg _ _ ap.le]
     exact max_le_max (dom j _ hr) (mul_le_of_le_one_left (Real.sqrt_nonneg _) a1)
-  have h := mul_le_mul_of_nonneg_right w (show 0≤(∑ i, len (p i).pattern t)/(N:ℝ) by positivity)
+  have h := mul_le_mul_of_nonneg_right w (show 0≤(∑ i, length (p i) t)/(N:ℝ) by exact div_nonneg (Finset.sum_nonneg fun i _ => positive (p i) t) (Nat.cast_nonneg _))
   refine ⟨t,ht,lt_of_lt_of_le ?_ h⟩
   calc
     _ = mass j*(((j:ℝ)/mass j)/(k j:ℝ)) := by field_simp
-    _ < mass j*weightedMean (f j) p t := mul_lt_mul_of_pos_left bad ap
-    _ = _ := by unfold weightedMean; ring
+    _ < mass j*(max (f j (radius t)) (Real.sqrt (radius t)) * ((∑ i, length (p i) t)/N)) := mul_lt_mul_of_pos_left bad ap
+    _ = _ := by ring
+
+theorem fixed_profile_obstruction (M : ℕ → ℕ)
+    (sublinear : Tendsto (fun k : ℕ => (M k:ℝ)/(k:ℝ)) atTop (𝓝 0)) :
+    ∃ v, AdmissibleProfile v ∧ ∀ j : ℕ, ∃ k > j, ∀ N : ℕ, 0 < N → N ≤ M k →
+      ∀ p : Fin N → Path, PathBudget k p →
+      ∃ t ∈ Ioo (0:ℝ) 1, (j:ℝ)/k < weightedMean v p t :=
+  fixed_obstruction_of_hard_profile (@PathBudget) (fun p t => len p.pattern t)
+    (fun _ _ => measureReal_nonneg) exists_hard_profile M sublinear
 
 end
 end PermutationStrips.AngularBlock

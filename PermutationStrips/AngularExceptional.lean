@@ -34,14 +34,15 @@ private theorem tail_card {J : Type*} [Fintype J] (z : J → ℝ) (M : ℕ)
 
 /-- At depth k, M actual paths of size at most exp(8k) attain the 1/k
 weighted profile outside a set of Lebesgue measure exponentially small in M. -/
-theorem profile_exceptional {w : ℝ → ℝ} (hm : Measurable w)
+theorem profile_exceptional_for (F : PathFamily) (hfactor : F.factor ≤ 8)
+    (chooseStep : ∀ (J : Type) [Fintype J], F.HasStep J) {w : ℝ → ℝ} (hm : Measurable w)
     (hw : ∀ r ∈ Ioc (0:ℝ) (1/2), w r ∈ Icc 0 1)
     (hmono : MonotoneOn w (Ioc (0:ℝ) (1/2)))
     (hi : IntegrableOn (fun r => w r/r) (Ioc (0:ℝ) (1/2)))
     (hI : (∫ r in Ioc (0:ℝ) (1/2), w r/r) ≤ 3) (k M : ℕ) (hk : 0<k) (hM : 0<M) :
-    ∃ p : Fin M → Path, (∀ i, (p i).depth=k ∧ (Fintype.card (p i).Index:ℝ) ≤ Real.exp (8*k)) ∧
+    ∃ p : Fin M → F.Path, (∀ i, F.depth (p i)=k ∧ (Fintype.card (F.Index (p i)):ℝ) ≤ Real.exp (8*k)) ∧
       ∀ a : ℝ, volume.real {x ∈ Ioo (0:ℝ) 1 | (256*(Real.log 2+a)+1)/k <
-        w (radius x)*((∑ i, len (p i).pattern x)/(M:ℝ))} ≤ 2*Real.exp (-(M:ℝ)*a) := by
+        w (radius x)*((∑ i, len (F.pattern (p i)) x)/(M:ℝ))} ≤ 2*Real.exp (-(M:ℝ)*a) := by
   classical
   have kp : (0:ℝ)<k := by exact_mod_cast hk
   have mp : (0:ℝ)<M := by exact_mod_cast hM
@@ -59,14 +60,14 @@ theorem profile_exceptional {w : ℝ → ℝ} (hm : Measurable w)
   have hc (j : J) : c j≤k := by
     exact_mod_cast (Nat.floor_le (mul_nonneg kp.le (hw _ (hr j)).1)).trans
       (mul_le_of_le_one_right kp.le (hw _ (hr j)).2)
-  let X := {p : Path // p.depth=k ∧ (Fintype.card p.Index:ℝ) ≤ B}
-  let v (p : X) (j : J) := ((k:ℝ)*z j)*len p.val.pattern (t j)/256
+  let X := {p : F.Path // F.depth p=k ∧ (Fintype.card (F.Index p):ℝ) ≤ B}
+  let v (p : X) (j : J) := ((k:ℝ)*z j)*len (F.pattern p.val) (t j)/256
   have test (a : J → ℝ) (ha : ∀ j, 0≤a j) : ∃ p, ∑ j, a j*Real.exp (v p j) ≤ 2*∑ j, a j := by
-    obtain ⟨p,hd,hp,he⟩ := exists_moment_path t (meshHeight_mem hn) c U
+    obtain ⟨p,hd,hp,he⟩ := exists_moment_path_for F (chooseStep J) t (meshHeight_mem hn) c U
       (fun _ => scheduled_scale_ge w) (fun i j => scheduled_scale_active hm hw hmono hi (hr j)) k a ha
-    refine ⟨⟨p,hd,hp.trans (schedule_budget hm hw hi hI)⟩,?_⟩
-    have le (j) : Real.exp (v ⟨p,hd,hp.trans (schedule_budget hm hw hi hI)⟩ j) ≤
-        moment (1+min k (c j)) (len p.pattern (t j)) := by
+    refine ⟨⟨p,hd,hp.trans (schedule_budget_for F hfactor hm hw hi hI)⟩,?_⟩
+    have le (j) : Real.exp (v ⟨p,hd,hp.trans (schedule_budget_for F hfactor hm hw hi hI)⟩ j) ≤
+        moment (1+min k (c j)) (len (F.pattern p) (t j)) := by
       rw [moment,min_eq_right (hc j),Nat.cast_add,Nat.cast_one]
       apply Real.exp_le_exp.mpr
       unfold v; dsimp only
@@ -82,21 +83,21 @@ theorem profile_exceptional {w : ℝ → ℝ} (hm : Measurable w)
   have hcell (j) : volume.real (cell j) = 1/(n:ℝ) := by
     dsimp only [cell]; rw [Real.volume_real_Icc_of_le (by linarith [show 0≤1/(2*(n:ℝ)) by positivity])]; ring
   have cover : {x ∈ Ioo (0:ℝ) 1 | (256*(Real.log 2+a)+1)/k <
-      w (radius x)*((∑ i, len (s i).val.pattern x)/(M:ℝ))} ⊆ ⋃ j ∈ d, cell j := by
+      w (radius x)*((∑ i, len (F.pattern (s i).val) x)/(M:ℝ))} ⊆ ⋃ j ∈ d, cell j := by
     rintro x ⟨hx,bad⟩
     obtain ⟨j,hjr,hjt⟩ := mesh_round hn hx
-    have diff (i : Fin M) : len (s i).val.pattern x ≤ len (s i).val.pattern (t j)+1/(k:ℝ) := by
+    have diff (i : Fin M) : len (F.pattern (s i).val) x ≤ len (F.pattern (s i).val) (t j)+1/(k:ℝ) := by
       apply (length_shift _ ⟨hx.1.le,hx.2.le⟩ (meshHeight_mem hn j)).trans
       apply add_le_add_left
       calc
         _ ≤ 2*B*(1/(2*(n:ℝ))) := by gcongr; exact (s i).property.2
         _ = B/n := by ring
         _ ≤ 1/(k:ℝ) := (div_le_div_iff₀ np kp).mpr (by linarith [show (k:ℝ)*B≤n from Nat.le_ceil _])
-    have step (i : Fin M) : w (radius x)*len (s i).val.pattern x ≤
-        z j*len (s i).val.pattern (t j)+1/(k:ℝ) := calc
-      _ ≤ z j*len (s i).val.pattern x := mul_le_mul_of_nonneg_right
+    have step (i : Fin M) : w (radius x)*len (F.pattern (s i).val) x ≤
+        z j*len (F.pattern (s i).val) (t j)+1/(k:ℝ) := calc
+      _ ≤ z j*len (F.pattern (s i).val) x := mul_le_mul_of_nonneg_right
         (hmono (radius_mem_of_interior hx) (hr j) hjr) measureReal_nonneg
-      _ ≤ z j*(len (s i).val.pattern (t j)+1/(k:ℝ)) := mul_le_mul_of_nonneg_left (diff i) (hw _ (hr j)).1
+      _ ≤ z j*(len (F.pattern (s i).val) (t j)+1/(k:ℝ)) := mul_le_mul_of_nonneg_left (diff i) (hw _ (hr j)).1
       _ ≤ _ := by rw [mul_add]; gcongr; exact mul_le_of_le_one_left (by positivity) (hw _ (hr j)).2
     have sum := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => step i)
     simp only [← Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
@@ -120,6 +121,17 @@ theorem profile_exceptional {w : ℝ → ℝ} (hm : Measurable w)
       have h := tail_card score M hs a
       change (d.card:ℝ) ≤ _ at h
       simpa [J,mul_assoc,mul_comm,mul_left_comm] using h
+
+/-- Exceptional-height estimate for the original two-colour shuffles. -/
+theorem profile_exceptional {w : ℝ → ℝ} (hm : Measurable w)
+    (hw : ∀ r ∈ Ioc (0:ℝ) (1/2), w r ∈ Icc 0 1)
+    (hmono : MonotoneOn w (Ioc (0:ℝ) (1/2)))
+    (hi : IntegrableOn (fun r => w r/r) (Ioc (0:ℝ) (1/2)))
+    (hI : (∫ r in Ioc (0:ℝ) (1/2), w r/r) ≤ 3) (k M : ℕ) (hk : 0<k) (hM : 0<M) :
+    ∃ p : Fin M → Path, (∀ i, (p i).depth=k ∧ (Fintype.card (p i).Index:ℝ) ≤ Real.exp (8*k)) ∧
+      ∀ a : ℝ, volume.real {x ∈ Ioo (0:ℝ) 1 | (256*(Real.log 2+a)+1)/k <
+        w (radius x)*((∑ i, len (p i).pattern x)/(M:ℝ))} ≤ 2*Real.exp (-(M:ℝ)*a) :=
+  profile_exceptional_for shuffleFamily (by norm_num [shuffleFamily]) shuffle_hasStep hm hw hmono hi hI k M hk hM
 
 end
 end PermutationStrips.AngularBlock

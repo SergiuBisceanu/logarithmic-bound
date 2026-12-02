@@ -40,19 +40,17 @@ structure SharpProfile (C : ℝ) (b : ℝ → ℝ) (S : Set (ℝ × ℝ)) : Prop
     favard K ≤ C/Real.log n ∧
       favard K + weighted b K ≤ C*(1+truncated b (1/n))/Real.log n
 
-/-- Theorem 2. Both comparisons hold with absolute constants, and the compact
-witness has Euclidean Hausdorff length one, uniform marginals and Ahlfors regular
-length measure. Its projections have zero length in every oblique direction. -/
-theorem sharp_angular_profile :
+private theorem sharp_profile_of {count : ℕ → ℕ} (build : HalfSwap.BlockConstructor count) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ b : ℝ → ℝ, Admissible b →
-      ∃ S : Set (ℝ × ℝ), SharpProfile C b S := by
+      ∃ B : ℕ → FinitePattern, (∀ j, HalfSwap.IsPackedList (2^(j+1)) (count (2^(j+1))) (B j)) ∧
+        SharpProfile C b (limitSet B) := by
   let C := 2*upperConstant
   have hu := upperConstant_ge_one
   have hc : 48 ≤ C := by norm_num [C,upperConstant]
   have huc : upperConstant ≤ C := by dsimp [C]; linarith
   refine ⟨C,by linarith,?_⟩
   intro b hb
-  obtain ⟨B,hB⟩ := exists_blocks hb
+  obtain ⟨B,hB,hpath⟩ := exists_blocks_of build hb
   let S := limitSet B
   have hg : WitnessGeometry S :=
     witnessGeometry B hB.width hB.local_geometry dyadic_error_tendsto (fun _ => by positivity) hB.diameter
@@ -83,7 +81,7 @@ theorem sharp_angular_profile :
     obtain ⟨u,v⟩ := upper hd hh
     rw [show 1/(1/(n:ℝ))=n by simp] at u v
     exact ⟨σ,hF.trans u,(add_le_add hF hM).trans v⟩
-  refine ⟨S,hg,fun _ h => limit_oblique hB h,?_,?_,?_,grid⟩
+  refine ⟨B,hpath,hg,fun _ h => limit_oblique hB h,?_,?_,?_,grid⟩
   · intro δ hd hh
     simpa only [max_eq_right hc] using compact_law hb hd hh ⟨S,hv,(upper hd hh).2⟩
   · intro δ hd hh
@@ -99,6 +97,32 @@ theorem sharp_angular_profile :
   · intro n hn
     obtain ⟨σ,_,hu'⟩ := grid n hn
     simpa only [max_eq_right hc] using grid_law hb hn ⟨σ,hu'⟩
+
+/-- The compact witness from k squared sliding paths at depth k. -/
+theorem sharp_angular_profile_elementary :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ b : ℝ → ℝ, Admissible b →
+      ∃ B : ℕ → FinitePattern, (∀ j, HalfSwap.IsElementaryBlock (2^(j+1)) (B j)) ∧
+        SharpProfile C b (limitSet B) :=
+  sharp_profile_of HalfSwap.exists_quadratic_block
+
+/-- Theorem 2 with the construction exposed. At every dyadic depth the block
+is the packing of a list of genuine sliding-strip paths with its reflected copy. -/
+theorem sharp_angular_profile_sliding :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ b : ℝ → ℝ, Admissible b →
+      ∃ B : ℕ → FinitePattern, (∀ j, HalfSwap.IsPackedBlock (2^(j+1)) (B j)) ∧
+        SharpProfile C b (limitSet B) :=
+  sharp_profile_of HalfSwap.exists_block
+
+/-- Theorem 2. Both comparisons hold with absolute constants, and the compact
+witness has Euclidean Hausdorff length one, uniform marginals and Ahlfors regular
+length measure. Its projections have zero length in every oblique direction. -/
+theorem sharp_angular_profile :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ b : ℝ → ℝ, Admissible b →
+      ∃ S : Set (ℝ × ℝ), SharpProfile C b S := by
+  obtain ⟨C,hC,h⟩ := sharp_angular_profile_elementary
+  refine ⟨C,hC,fun b hb => ?_⟩
+  obtain ⟨B,_,hB⟩ := h b hb
+  exact ⟨limitSet B,hB⟩
 
 /-- The Favard grid witness also solves the original strip-area upper bound.
 This deduction uses the zero angular weight and the area-to-Favard comparison. -/

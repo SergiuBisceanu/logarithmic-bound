@@ -83,6 +83,43 @@ theorem paths_on_mesh_of_log {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ)
 
 /-- Control the weighted lengths directly. Their common benchmark μ contributes
 multiplicatively to the growth of the exponential potential. -/
+theorem weighted_paths_on_mesh_for {J : Type*} [Fintype J] [Nonempty J]
+    (F : PathFamily) (chooseStep : F.HasStep J) (k M : ℕ) (hM : 0<M)
+    (t z : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1) (hz : ∀ j, z j ∈ Icc 0 1)
+    (cut : J → ℕ) (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
+    (hc : ∀ i j, i < cut j → 8 ≤ U i * radius (t j))
+    {μ η : ℝ} (hμ : 0≤μ) (hbench : ∀ j, z j*envelope k (cut j) ≤ μ)
+    (hη : 0<η) (hη1 : η≤1) :
+    ∃ s : Fin M → F.Path,
+      (∀ i, F.depth (s i)=k ∧ (Fintype.card (F.Index (s i)) : ℝ) ≤ ∏ i ∈ Finset.range k, F.factor*U i) ∧
+      ∀ j, z j*((∑ i, len (F.pattern (s i)) (t j))/(M:ℝ)) ≤
+        (1+η)*μ + Real.log (Fintype.card J)/(η*M) := by
+  let Choices := {p : F.Path // F.depth p=k ∧ (Fintype.card (F.Index p) : ℝ) ≤
+    ∏ i ∈ Finset.range k, F.factor*U i}
+  let x := fun (p : Choices) j => z j*len (F.pattern p.val) (t j)
+  have bx (p j) : x p j ∈ Icc 0 1 := ⟨mul_nonneg (hz j).1 measureReal_nonneg,
+    (mul_le_of_le_one_left measureReal_nonneg (hz j).2).trans ((F.pattern p.val).section_length_le_one (ht j))⟩
+  have test (a : J → ℝ) (ha : ∀ j, 0≤a j) : ∃ p, ∑ j, a j*x p j ≤ μ*∑ j, a j := by
+    obtain ⟨p,hd,hcount,hp⟩ := exists_path_at_depth_for F chooseStep t ht cut U hU hc k (fun j => a j*z j)
+      (fun j => mul_nonneg (ha j) (hz j).1)
+    have bound := Finset.sum_le_sum (s:=Finset.univ) (fun j _ => mul_le_mul_of_nonneg_left (hbench j) (ha j))
+    simp only [mul_sub,Finset.sum_sub_distrib,mul_assoc] at hp
+    refine ⟨⟨p,hd,hcount⟩,?_⟩
+    change ∑ j, a j*(z j*len (F.pattern p) (t j)) ≤ _
+    exact (sub_nonpos.mp hp).trans (bound.trans_eq (by rw [←Finset.sum_mul,mul_comm]))
+  obtain ⟨s,hs⟩ := exists_sample_nonneg_rate x bx hμ test M hη hη1
+  refine ⟨fun i => (s i).val,fun i => (s i).property,fun j => ?_⟩
+  have hm : (0:ℝ)<M := by exact_mod_cast hM
+  have eq : z j*(∑ i, len (F.pattern (s i).val) (t j))/(M:ℝ) ≤
+      (Real.log (Fintype.card J)/η+(1+η)*(M:ℝ)*μ)/M := by
+    rw [Finset.mul_sum]
+    exact (div_le_div_iff_of_pos_right hm).mpr (hs j)
+  calc
+    _ = z j*(∑ i, len (F.pattern (s i).val) (t j))/(M:ℝ) := by ring
+    _ ≤ _ := eq
+    _ = _ := by field_simp; ring
+
+/-- The weighted first-moment mesh bound for the original two-colour shuffles. -/
 theorem weighted_paths_on_mesh {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ) (hM : 0<M)
     (t z : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1) (hz : ∀ j, z j ∈ Icc 0 1)
     (cut : J → ℕ) (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
@@ -92,47 +129,29 @@ theorem weighted_paths_on_mesh {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ) 
     ∃ s : Fin M → Path,
       (∀ i, (s i).depth=k ∧ (Fintype.card (s i).Index : ℝ) ≤ ∏ i ∈ Finset.range k, 4*U i) ∧
       ∀ j, z j*((∑ i, len (s i).pattern (t j))/(M:ℝ)) ≤
-        (1+η)*μ + Real.log (Fintype.card J)/(η*M) := by
-  let x := fun (p : BudgetPath k U) j => z j*len p.val.pattern (t j)
-  have bx (p j) : x p j ∈ Icc 0 1 := ⟨mul_nonneg (hz j).1 measureReal_nonneg,
-    (mul_le_of_le_one_left measureReal_nonneg (hz j).2).trans (p.val.pattern.section_length_le_one (ht j))⟩
-  have test (a : J → ℝ) (ha : ∀ j, 0≤a j) : ∃ p, ∑ j, a j*x p j ≤ μ*∑ j, a j := by
-    obtain ⟨p,hp⟩ := excess_test k t ht cut U hU hc (fun j => a j*z j)
-      (fun j => mul_nonneg (ha j) (hz j).1)
-    have bound := Finset.sum_le_sum (s:=Finset.univ) (fun j _ => mul_le_mul_of_nonneg_left (hbench j) (ha j))
-    simp only [excess,mul_sub,Finset.sum_sub_distrib,mul_assoc] at hp
-    refine ⟨p,?_⟩
-    change ∑ j, a j*(z j*len p.val.pattern (t j)) ≤ _
-    exact (sub_nonpos.mp hp).trans (bound.trans_eq (by rw [←Finset.sum_mul,mul_comm]))
-  obtain ⟨s,hs⟩ := exists_sample_nonneg_rate x bx hμ test M hη hη1
-  refine ⟨fun i => (s i).val,fun i => (s i).property,fun j => ?_⟩
-  have hm : (0:ℝ)<M := by exact_mod_cast hM
-  have eq : z j*(∑ i, len (s i).val.pattern (t j))/(M:ℝ) ≤
-      (Real.log (Fintype.card J)/η+(1+η)*(M:ℝ)*μ)/M := by
-    rw [Finset.mul_sum]
-    exact (div_le_div_iff_of_pos_right hm).mpr (hs j)
-  calc
-    _ = z j*(∑ i, len (s i).val.pattern (t j))/(M:ℝ) := by ring
-    _ ≤ _ := eq
-    _ = _ := by field_simp; ring
+        (1+η)*μ + Real.log (Fintype.card J)/(η*M) :=
+  weighted_paths_on_mesh_for shuffleFamily (shuffle_hasStep J) k M hM t z ht hz cut U hU hc hμ hbench hη hη1
 
 /-- The exponential moment along one path changes the sample cost to logarithmic
 in the number of mesh heights, uniformly in the depth. -/
-theorem moment_paths_on_mesh {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ) (hk : 0<k) (hM : 0<M)
+theorem moment_paths_on_mesh_for {J : Type*} [Fintype J] [Nonempty J]
+    (F : PathFamily) (chooseStep : F.HasStep J) (k M : ℕ) (hk : 0<k) (hM : 0<M)
     (t z : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1) (hz : ∀ j, z j ∈ Icc 0 1)
     (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
     (hc : ∀ i j, i < ⌊(k:ℝ)*z j⌋₊ → 8 ≤ U i*radius (t j)) :
-    ∃ s : Fin M → Path,
-      (∀ i, (s i).depth=k ∧ (Fintype.card (s i).Index : ℝ) ≤ ∏ i ∈ Finset.range k, 4*U i) ∧
-      ∀ j, z j*((∑ i, len (s i).pattern (t j))/(M:ℝ)) ≤
+    ∃ s : Fin M → F.Path,
+      (∀ i, F.depth (s i)=k ∧ (Fintype.card (F.Index (s i)) : ℝ) ≤ ∏ i ∈ Finset.range k, F.factor*U i) ∧
+      ∀ j, z j*((∑ i, len (F.pattern (s i)) (t j))/(M:ℝ)) ≤
         256*(Real.log (Fintype.card J)/(M:ℝ)+Real.log 2)/k := by
+  let Choices := {p : F.Path // F.depth p=k ∧ (Fintype.card (F.Index p) : ℝ) ≤
+    ∏ i ∈ Finset.range k, F.factor*U i}
   let cut := fun j => ⌊(k:ℝ)*z j⌋₊
   have hcut (j) : cut j≤k := by
     exact_mod_cast (Nat.floor_le (mul_nonneg (Nat.cast_nonneg k) (hz j).1)).trans
       (mul_le_of_le_one_right (Nat.cast_nonneg _) (hz j).2)
-  let v := fun (p : BudgetPath k U) j => (1+(cut j:ℝ))*len p.val.pattern (t j)/256
+  let v := fun (p : Choices) j => (1+(cut j:ℝ))*len (F.pattern p.val) (t j)/256
   have test (a : J → ℝ) (ha : ∀ j, 0≤a j) : ∃ p, ∑ j, a j*Real.exp (v p j) ≤ 2*∑ j, a j := by
-    obtain ⟨p,hd,hp,he⟩ := exists_moment_path t ht cut U hU hc k a ha
+    obtain ⟨p,hd,hp,he⟩ := exists_moment_path_for F chooseStep t ht cut U hU hc k a ha
     refine ⟨⟨p,hd,hp⟩,?_⟩
     simp only [min_eq_right (hcut _),moment,Nat.cast_add,Nat.cast_one,mul_sub,
       Finset.sum_sub_distrib,←Finset.sum_mul] at he
@@ -141,7 +160,7 @@ theorem moment_paths_on_mesh {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ) (h
   refine ⟨fun i => (s i).val, fun i => (s i).property, fun j => ?_⟩
   have hk' : (0:ℝ)<k := by exact_mod_cast hk
   have hm' : (0:ℝ)<M := by exact_mod_cast hM
-  let L := ∑ i, len (s i).val.pattern (t j)
+  let L := ∑ i, len (F.pattern (s i).val) (t j)
   have hsum : (1+(cut j:ℝ))*L/256 ≤ Real.log (Fintype.card J)+(M:ℝ)*Real.log 2 := by
     have h := hs j
     simpa only [v,L,Finset.sum_div,Finset.mul_sum] using h
@@ -152,6 +171,17 @@ theorem moment_paths_on_mesh {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ) (h
   change z j*(L/(M:ℝ)) ≤ _
   rw [le_div_iff₀ hk',show z j*(L/(M:ℝ))*(k:ℝ) = ((k:ℝ)*z j*L)/(M:ℝ) by ring,div_le_iff₀ hm']
   exact hl.trans_eq (by field_simp)
+
+/-- The finite mesh estimate for the original two-colour shuffles. -/
+theorem moment_paths_on_mesh {J : Type*} [Fintype J] [Nonempty J] (k M : ℕ) (hk : 0<k) (hM : 0<M)
+    (t z : J → ℝ) (ht : ∀ j, t j ∈ Icc 0 1) (hz : ∀ j, z j ∈ Icc 0 1)
+    (U : ℕ → ℝ) (hU : ∀ i, 16 ≤ U i)
+    (hc : ∀ i j, i < ⌊(k:ℝ)*z j⌋₊ → 8 ≤ U i*radius (t j)) :
+    ∃ s : Fin M → Path,
+      (∀ i, (s i).depth=k ∧ (Fintype.card (s i).Index : ℝ) ≤ ∏ i ∈ Finset.range k, 4*U i) ∧
+      ∀ j, z j*((∑ i, len (s i).pattern (t j))/(M:ℝ)) ≤
+        256*(Real.log (Fintype.card J)/(M:ℝ)+Real.log 2)/k :=
+  moment_paths_on_mesh_for shuffleFamily (shuffle_hasStep J) k M hk hM t z ht hz U hU hc
 
 private def meshRad (n : ℕ) (j : Fin n) : ℝ := (j.val+1 : ℝ)/(2*n)
 

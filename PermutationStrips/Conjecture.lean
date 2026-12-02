@@ -1,4 +1,4 @@
-import PermutationStrips.HalfSwapUpper
+import PermutationStrips.TheoremTwo
 import PermutationStrips.Sliding
 import PermutationStrips.TwoStrips
 import PermutationStrips.Weighted
@@ -340,13 +340,31 @@ permutation counterpart, both measured by planar Lebesgue area. -/
 theorem kaczynski_second_conjecture :
     (beta =Θ[atTop] (fun n : ℕ => (Real.log n)⁻¹)) ∧
     (alpha =Θ[atTop] (fun n : ℕ => (Real.log n)⁻¹)) :=
-  order_of_permutation_upper HalfSwap.permutation_upper
+  order_of_permutation_upper Angular.permutation_upper_from_profile
+
+/-- The two constants in Problem 2 of the 1998 letter, with the upper
+bound already attained in the permutation model. -/
+theorem kaczynski_letter_bounds :
+    ∃ cLower cUpper : ℝ, 0 < cLower ∧ 0 < cUpper ∧ ∀ n : ℕ, 2 ≤ n →
+      cLower / Real.log n ≤ beta n ∧ beta n ≤ alpha n ∧ alpha n ≤ cUpper / Real.log n := by
+  obtain ⟨C, hC, hupper⟩ := Angular.permutation_upper_from_profile
+  have htwo : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine ⟨Real.log 2 / (1 + 2 * Real.log 2), C, by positivity, hC, ?_⟩
+  intro n hn
+  have hmono : Real.log 2 ≤ Real.log n := Real.log_le_log (by norm_num) (by exact_mod_cast hn)
+  have hlog := htwo.trans_le hmono
+  obtain ⟨σ, hσ⟩ := hupper n hn
+  refine ⟨?_, beta_le_alpha n, (alpha_le σ).trans hσ⟩
+  apply le_trans _ (beta_log_lower (show 0 < n by omega))
+  rw [← one_div, div_le_div_iff₀ hlog (by positivity), div_mul_eq_mul_div,
+    div_le_iff₀ (by positivity)]
+  nlinarith
 
 /-- The lower leading constants in the two logarithmic area laws. -/
 theorem lower_leading_constants :
     2 ≤ liminf (fun n : ℕ => Real.log n * beta n) atTop ∧
       Real.pi^2/4 ≤ liminf (fun n : ℕ => Real.log n * alpha n) atTop :=
-  leading_constants_of_upper HalfSwap.permutation_upper
+  leading_constants_of_upper Angular.permutation_upper_from_profile
 
 end
 end PermutationStrips.Conjecture
