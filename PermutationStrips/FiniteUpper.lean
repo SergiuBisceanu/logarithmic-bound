@@ -89,14 +89,14 @@ private theorem energy_le_one {ι : Type*} [Finite ι] (P : Pattern ι) (j : ℕ
     _ ≤ 1 := by rw [intervalIntegral.integral_const, smul_eq_mul]; nlinarith [(hr (j+1)).1,(hr j).2]
 
 /-- Index and carrier of an arbitrary finite pattern in the deterministic iteration. -/
-private structure State where
+structure State where
   index : Type
   enum : Fintype index
   pattern : Pattern index
 
-private noncomputable def State.logSize (s : State) : ℝ := Real.log (@Fintype.card s.index s.enum)
+noncomputable def State.logSize (s : State) : ℝ := Real.log (@Fintype.card s.index s.enum)
 
-private theorem pattern_nonempty {ι : Type*} (P : Pattern ι) : Nonempty ι := by
+theorem pattern_nonempty {ι : Type*} (P : Pattern ι) : Nonempty ι := by
   have hx : (1:ℝ) ∈ Ioc (0:ℝ) 1 := by norm_num
   rw [← P.x_cover] at hx
   obtain ⟨i,_⟩ := mem_iUnion.mp hx
@@ -182,30 +182,40 @@ private theorem decreasing_step (s : State) (hA : 0 < s.pattern.area) :
     change A^2*d ≤ _
     nlinarith [sq_nonneg (A*((j:ℝ)+1))]
 
-/-- Every equal grid admits a permutation whose genuine planar covered area is O(1/log n).
-The numerical constant is used only for the order estimate. -/
-theorem permutation_upper : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
-    ∃ σ : Equiv.Perm (Fin n), Crossings.permutationArea σ ≤ C / Real.log n := by
-  let C : ℝ := 1048576
-  have hC : 0 < C := by norm_num [C]
-  refine ⟨4*C+4,by positivity,?_⟩
+/-- A bound on the logarithm of the number of strips transfers an area
+estimate to permutations on every prescribed equal grid. -/
+theorem permutation_upper_of_budget {B : ℝ} (hB : 0 < B)
+    (budget : ∀ k : ℝ, 0 < k → ∃ s : State, s.pattern.area ≤ 1/k ∧ s.logSize ≤ B*k) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+      ∃ σ : Equiv.Perm (Fin n), Crossings.permutationArea σ ≤ C / Real.log n := by
+  refine ⟨2*B+4,by positivity,?_⟩
   intro n hn
   have hn0 : 0 < n := by omega
   have hl : 0 < Real.log (n:ℝ) := Real.log_pos (by exact_mod_cast hn)
-  let k := Real.log n/(4*C)
+  let k := Real.log n/(2*B)
   have hk : 0 < k := by dsimp [k]; positivity
-  let base : State := ⟨Fin 1,inferInstance,Pattern.equalGrid (n := 1) (by decide) (Equiv.refl _)⟩
-  have init : base.logSize = 0 := by simp [base,State.logSize]
-  obtain ⟨s,ha,hN⟩ := Iteration.reach (fun s : State => s.pattern.area) State.logSize base init
-    hC decreasing_step hk
+  obtain ⟨s,ha,hN⟩ := budget k hk
   letI := s.enum
   have hcard := Fintype.card_pos_iff.mpr (pattern_nonempty s.pattern)
   obtain ⟨σ,hs⟩ := s.pattern.exists_permutationArea_le hn0
   refine ⟨σ,hs.trans ?_⟩
-  have hz : 2*C*k = Real.log n/2 := by dsimp [k]; field_simp; norm_num
+  have hz : B*k = Real.log n/2 := by dsimp [k]; field_simp [hB.ne']
   have hgrid := size_on_grid hn hcard (hN.trans_eq hz)
-  have harea : s.pattern.area ≤ 4*C/Real.log n := by
+  have harea : s.pattern.area ≤ 2*B/Real.log n := by
     simpa [k, div_div_eq_mul_div] using ha
-  linarith [add_div (4*C) 4 (Real.log (n:ℝ))]
+  linarith [add_div (2*B) 4 (Real.log (n:ℝ))]
+
+/-- Every equal grid admits a permutation whose genuine planar covered area is O(1/log n).
+This proof uses the two-colour shuffle. -/
+theorem permutation_upper : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+    ∃ σ : Equiv.Perm (Fin n), Crossings.permutationArea σ ≤ C / Real.log n := by
+  let C : ℝ := 1048576
+  have hC : 0 < C := by norm_num [C]
+  apply permutation_upper_of_budget (B:=2*C) (by positivity)
+  intro k hk
+  let base : State := ⟨Fin 1,inferInstance,Pattern.equalGrid (n := 1) (by decide) (Equiv.refl _)⟩
+  have init : base.logSize = 0 := by simp [base,State.logSize]
+  exact Iteration.reach (fun s : State => s.pattern.area) State.logSize base init
+    hC decreasing_step hk
 
 end PermutationStrips.FiniteUpper

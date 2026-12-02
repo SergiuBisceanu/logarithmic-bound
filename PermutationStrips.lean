@@ -6,15 +6,24 @@ import PermutationStrips.AngularFiniteTests
 import PermutationStrips.AngularAlmostEverywhere
 import PermutationStrips.HalfShiftBoundary
 import PermutationStrips.AngularPathDiagonal
+import PermutationStrips.HalfSwapAngular
+import PermutationStrips.AngularContinuum
 import Lean.Util.CollectAxioms
 
 /-!
 # Certification of the strip conjecture and the sharp angular profile
 
 `PermutationStrips.Conjecture.kaczynski_second_conjecture` gives the order of
-both attained minima. `PermutationStrips.Conjecture.lower_leading_constants`
-gives their liminf bounds. `PermutationStrips.Angular.sharp_angular_profile`
-constructs the Euclidean length-one compact witness and gives both extremal laws.
+both attained minima using the stationary-blue half-swap for the upper bound.
+The angular grid witness gives another proof in
+`PermutationStrips.Angular.permutation_upper_from_profile`. The lower leading
+constants are in `PermutationStrips.Conjecture.lower_leading_constants`.
+`PermutationStrips.Angular.sharp_angular_profile` constructs the Euclidean
+length-one compact witness and gives both extremal laws. The half-swap's
+successive neighbours are covered by `PermutationStrips.HalfSwap.shell_saving`
+and `PermutationStrips.HalfSwap.phase_shell_average`. One choice for all
+weighted test heights is `PermutationStrips.HalfSwap.weighted_shell`. The continuum estimate
+is `PermutationStrips.AngularBlock.inward_moment_bound`.
 `PermutationStrips.Angular.critical_grid_rate` gives the critical log-log loss.
 `PermutationStrips.AngularBlock.exists_linear_ensemble` gives 128k paths of
 exactly k shuffles and the weighted section bound 199/k at every interior height.

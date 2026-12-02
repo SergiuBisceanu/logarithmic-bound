@@ -1,4 +1,4 @@
-import PermutationStrips.FiniteUpper
+import PermutationStrips.HalfSwapUpper
 import PermutationStrips.Sliding
 import PermutationStrips.TwoStrips
 import PermutationStrips.Weighted
@@ -340,13 +340,13 @@ permutation counterpart, both measured by planar Lebesgue area. -/
 theorem kaczynski_second_conjecture :
     (beta =Θ[atTop] (fun n : ℕ => (Real.log n)⁻¹)) ∧
     (alpha =Θ[atTop] (fun n : ℕ => (Real.log n)⁻¹)) :=
-  order_of_permutation_upper FiniteUpper.permutation_upper
+  order_of_permutation_upper HalfSwap.permutation_upper
 
 /-- The lower leading constants in the two logarithmic area laws. -/
 theorem lower_leading_constants :
     2 ≤ liminf (fun n : ℕ => Real.log n * beta n) atTop ∧
       Real.pi^2/4 ≤ liminf (fun n : ℕ => Real.log n * alpha n) atTop :=
-  leading_constants_of_upper FiniteUpper.permutation_upper
+  leading_constants_of_upper HalfSwap.permutation_upper
 
 end
 end PermutationStrips.Conjecture

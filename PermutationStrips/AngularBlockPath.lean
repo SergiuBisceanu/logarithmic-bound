@@ -33,14 +33,14 @@ def Path.pattern : (p : Path) → Pattern p.Index
 
 def envelope (i c : ℕ) : ℝ := 128/(128+(min i c : ℕ))
 
-private theorem envelope_bounds (i c : ℕ) : envelope i c ∈ Icc 0 1 := by
+theorem envelope_bounds (i c : ℕ) : envelope i c ∈ Icc 0 1 := by
   unfold envelope
   constructor
   · positivity
   · apply (div_le_iff₀ (by positivity)).mpr
     simp
 
-private theorem envelope_step (i c : ℕ) :
+theorem envelope_step (i c : ℕ) :
     envelope i c - (if i<c then (envelope i c)^2/128 else 0) ≤ envelope (i+1) c := by
   by_cases h : i<c
   · have h' : i+1 ≤ c := by omega

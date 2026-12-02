@@ -100,6 +100,22 @@ theorem sharp_angular_profile :
     obtain ⟨σ,_,hu'⟩ := grid n hn
     simpa only [max_eq_right hc] using grid_law hb hn ⟨σ,hu'⟩
 
+/-- The Favard grid witness also solves the original strip-area upper bound.
+This deduction uses the zero angular weight and the area-to-Favard comparison. -/
+theorem permutation_upper_from_profile :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+      ∃ σ : Equiv.Perm (Fin n), Crossings.permutationArea σ ≤ C / Real.log n := by
+  obtain ⟨C,hC,h⟩ := sharp_angular_profile
+  have hz : Admissible (fun _ => 0) :=
+    ⟨fun _ _ _ _ _ => le_rfl, fun _ _ => ⟨le_rfl,zero_le_one⟩⟩
+  obtain ⟨S,hS⟩ := h _ hz
+  refine ⟨C,zero_lt_one.trans_le hC,?_⟩
+  intro n hn
+  obtain ⟨σ,hF,_⟩ := hS.grid_witness n hn
+  refine ⟨σ,?_⟩
+  rw [← Pattern.equalGrid_area (by omega : 0 < n)]
+  exact (area_le_favard (compact_carrier _)).trans hF
+
 /-- The minimum weighted projection alone incurs the log-log loss at the critical weight. -/
 theorem critical_grid_rate :
     gridWeightedMin criticalWeight =Θ[Filter.atTop] (fun n : ℕ => Real.log (Real.log n)/Real.log n) := by

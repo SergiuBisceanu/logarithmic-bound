@@ -12,43 +12,34 @@ The curved mark in the margin identifies the two principal results, Theorems 1 a
 
 ## Lean certificate
 
-Lean verifies the strip-area bounds in Theorem 1 and the compact construction and sharp angular bounds in Theorem 2. [Read the Lean certificate](PermutationStrips.lean).
+Lean checks the half-swap proof of Theorem 1, the compact construction and sharp angular bounds of Theorem 2, and the deduction of the strip-area upper bound from the angular theorem. [Read the Lean certificate](PermutationStrips.lean).
 
 ## A digested overview of the upper bound
 
-The logarithmic upper bound comes from arranging at most $e^{Ck}$ strips to cover an area of $O\!\left(\frac{1}{k}\right)$. The paper chooses each shuffle deterministically according to the current matching. This digest takes a probabilistic route to the same bound, following one horizontal section through $k$ random shuffles.
+Take two strips of width $\frac{1}{10}$. Blue starts at $\frac{1}{10}$ and goes straight up. Red starts at $0$ and finishes at $\frac{1}{2}$. Its left edge is at $\frac{t}{2}$ at height $t$, so at height $\frac{1}{5}$ the two sections coincide.
 
-Divide each horizontal edge into $2m$ equal intervals. Alternate red and blue along the bottom. On the top put all the blues first, keeping the order within each colour.
+Now cut both ends of each strip into thirds and join bottom thirds $1,2,3$ to top thirds $1,3,2$. At height $\frac{1}{5}$ the sections still agree, gaps and all. Any matching copied into both strips would do. How much overlap survives when the copies are a little out of line?
 
-```math
-\begin{array}{c|l}
-\text{bottom} & R_1,B_1,\ R_2,B_2,\ \ldots,\ R_m,B_m \\
-\text{top} & B_1,B_2,\ldots,B_m,\ R_1,R_2,\ldots,R_m
-\end{array}
-```
+![Two endpoint squares give two strips. A red square is enlarged, then subdivided into thirds. The red and blue sections slide past one another and two marked points meet.](figures/half-swap.gif)
 
-Join equal labels across the square. In interval widths, $R_i$ starts one place left of $B_i$ and finishes $m$ places to its right. Their left endpoints therefore differ by $(m+1)t-1$ at height $t$. All $m$ pairs line up at $t=\frac{1}{m+1}$.
+The grid at left records endpoints. A dot $(a,b)$ stands for the segment from $a$ on the bottom to $b$ on the top. As the dot ranges over $I\times J$, the segments fill the strip joining $I$ to $J$. The red square is still solid when we enlarge it. The three little squares record the thirds we chose to join.
 
-Repeat any given matching inside each strip by copying its bottom and top partitions onto the two ends and joining the pieces as before. Let $F$ be the old section at height $t$. Each colour keeps its order, so its copies of $F$ have disjoint interiors and total length $\frac{|F|}{2}$. Where the pairs line up, the two colours agree, gaps and all, and the covered length is halved. At every height the saving is exactly the red-blue overlap.
-
-To slide the two rows past each other, give each colour total width $u$ before rescaling to the square. Take $\lfloor u\rfloor$ unit intervals and add the leftover to the last. For every pair except the last, the offset in these units is now $(u+1)t-1$. Increasing $u$ by $\frac{1}{t}$ moves red past blue by one width. The reason to expect a quadratic saving is the identity
+**Slide one copy past the other.** Keep the height at $\frac{1}{5}$ and vary the strip width $r$. Red’s left edge stays at $\frac{1}{10}$. Blue’s is at $r$. In strip widths their separation is $s=\frac{1}{10r}-1$. It runs from zero to one as $r$ decreases from $\frac{1}{10}$ to $\frac{1}{20}$. Write $F\subset[0,1]$ for the old section in these units. Each pair $x<y$ in $F$ meets at just one shift, $s=y-x$. Counting pairs gives
 
 ```math
-\int_{\mathbb R}|F\cap(F+s)|\,ds=|F|^2.
+\int_0^1 |F\cap(F+s)|\,ds=\frac{|F|^2}{2}.
 ```
 
-Each point $x\in F$ is covered by $F+s$ precisely for $s\in x-F$, a set of length $|F|$. For the finite rows, the paper proves that if $0<t\le\frac{1}{2}$, averaging the scale $u$ uniformly over $\left[\frac{8}{t},\frac{16}{t}\right]$ saves at least $\frac{|F|^2}{64}$.
+Do this all along the edge. In each half alternate $m$ red intervals with $m$ blue ones, all of width $r$. Exchange each red with its mate half a unit away. Leave the blues and the two remainders fixed. For the $m$ pairs in the left half, the saving along this first slide is at least $mr\,|F\cap(F+s)|$ in length. We can fit enough pairs to have $mr\ge\frac{1}{8}$.
 
-One scale must serve all heights. Draw $u\ge4$ with density $\frac{1}{u\sqrt{u}}$ and toss a fair coin to decide which edge of the outer shuffle is interleaved. The interval above has probability of order $\sqrt{t}$, and the density varies there by only a constant factor. Turning over the outer shuffle treats the upper half. The mean saving at height $t$ is therefore at least $c\sqrt{\tau}\,|F|^2$, where $\tau=\min(t,1-t)$.
+**One width must serve all heights.** At height $t$, the red from the nearer edge has travelled $\frac{\tau}{2}$, where $\tau=\min(t,1-t)$. The same slide occurs for $\frac{\tau}{4}\le r\le\frac{\tau}{2}$. Pick $z$ uniformly in $(0,1)$ and use $r=\frac{z^2}{4}$. This range gets probability proportional to $\sqrt\tau$, spread within a constant factor across the slide. The mean length saved is at least $c\sqrt\tau\,|F|^2$. If the old area is $A$, Cauchy–Schwarz and $\int_0^1\frac{dt}{\sqrt\tau}=2\sqrt2$ give a mean area saving of at least $c'A^2$.
 
-Start from the whole square and let $b_j(t)$ be the mean covered length after $j$ independent shuffles. By Jensen's inequality, $b_{j+1}\le b_j-c\sqrt{\tau}\,b_j^2$. The reciprocal gains at least $c\sqrt{\tau}$ per step, so the expected area after $k$ steps satisfies
+There is a short way to finish with independent widths. If $a_j$ is the mean area after $j$ steps, then $a_{j+1}\le a_j-c'a_j^2$, since the mean square is at least the square of the mean. Taking reciprocals gives $\frac{1}{a_{j+1}}\ge\frac{1}{a_j}+c'$. After $k$ steps the mean area is $O(\frac{1}{k})$.
 
-```math
-\int_0^1 b_k(t)\,dt
-\le \int_0^1\frac{dt}{1+ck\sqrt{\tau}}
-\le \frac{2\sqrt{2}}{ck}.
-```
+Each step multiplies the strip count by at most $\frac{2}{r}$. The mean of $\log(\frac{2}{r})$ is finite, so the mean log count after $k$ steps is $O(k)$. Some choice makes both the area and the log count at most three times their means. Thus $N\le e^{Ck}$ strips suffice. The paper chooses each width deterministically by comparing the area saved with the increase in log count.
 
-Each shuffle multiplies the strip count by $2\lfloor u\rfloor$, and $\mathbb E\log(2\lfloor u\rfloor)$ is finite. The expected log count is therefore $O(k)$. Applying Markov's inequality to the area and the log count gives one matching with area $O\!\left(\frac{1}{k}\right)$ and $N\le e^{Ck}$ strips.
+Hall’s theorem puts the matching on the $n$-grid for an area cost of at most $\frac{2N}{n}$, since each old section interval grows by at most $\frac{1}{n}$ at either end. Take $e^{Ck}=\sqrt n$. The lower bound explains why this rate is sharp. Two strips starting $d$ cells apart overlap in area by at most $\frac{1}{nd}$. Summing over the $n-d$ pairs at each distance gives $O(\log n)$ total pairwise overlap. If $Z$ counts the strips through a point, then $\int Z=1$ and $\int Z^2$ is one plus twice the total pairwise overlap. Cauchy–Schwarz on the union gives area at least $\frac{c}{\log n}$.
 
-To return to the prescribed $n$-grid, pair a uniform bottom point with the point at the same relative position in its matched top interval. Both endpoint marginals are uniform, so the mass in any $r$ grid rows must meet at least $r$ columns. Hall's theorem selects a permutation of positive-mass cells. Its section at each height lies within $\frac{1}{n}$ of the old one, so extending the $N$ old section intervals by $\frac{1}{n}$ at either end covers the new section. This adds at most $\frac{2N}{n}$ to the area. Taking $k=\left\lfloor\frac{\log n}{2C}\right\rfloor$ gives $N\le\sqrt{n}$ and the claimed upper bound of order $\frac{1}{\log n}$.
+**What the angles add.** Red can pass the next blue neighbour, then the next. At each meeting the same overlap integral returns. Now prescribe how much a shadow may grow as its direction approaches an axis. Choose paths one at a time, giving more attention to heights where the earlier paths left long sections. The mean over this one list meets the prescribed bound at *every* height. The paper uses its two-colour shuffle for the sharp path count. The angular note follows the half-swap through these later meetings.
+
+With angular weight zero, Theorem 2 gives a matching whose Favard length is $O(\frac{1}{\log n})$. Strip area is at most this integral of shadow lengths, giving a second proof of the upper bound. In the endpoint picture, keep only the pairs that survive every subdivision of the compact construction. The resulting set has length one. Its shadow fills the unit interval on both coordinate axes, and in every other direction its shadow has length zero. [The angular argument](notes/angular.md)

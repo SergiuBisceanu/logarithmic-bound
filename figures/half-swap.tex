@@ -1,0 +1,40 @@
+\begin{tikzpicture}[line cap=round,line join=round,
+ frame/.style={draw=black!60,line width=.45pt},every node/.style={font=\small}]
+\begin{scope}[x=3.0cm,y=3.0cm]
+ \node at (.5,1.15) {Endpoint pairs $(a,b)$};
+ \draw[step=.1,black!16,line width=.25pt] (0,0) grid (1,1);
+ \foreach \i/\j in {2/7,3/3,4/4,5/0,6/6,7/2,8/8,9/9}
+   \fill[black!24] ({\i/10},{\j/10}) rectangle ++(.1,.1);
+ \foreach \i/\j/\ink in {0/5/stripred,1/1/stripblue}{
+   \filldraw[fill=\ink!22,draw=\ink] ({\i/10},{\j/10}) rectangle ++(.1,.1);
+   \fill[\ink!80!black] ({(\i+.5)/10},{(\j+.5)/10}) circle[radius=1.1pt];}
+ \draw[frame] (0,0) rectangle (1,1);
+ \node[below] at (.5,-.025) {bottom endpoint $a$};
+ \node[rotate=90] at (-.13,.5) {top endpoint $b$};
+\end{scope}
+\begin{scope}[shift={(4.62,0)},x=3.0cm,y=3.0cm]
+ \node at (.5,1.15) {The two marked strips};
+ \filldraw[fill=stripred!20,draw=stripred] (0,0)--(.1,0)--(.6,1)--(.5,1)--cycle;
+ \filldraw[fill=stripblue!20,draw=stripblue,fill opacity=.78] (.1,0) rectangle (.2,1);
+ \draw[stripred!85!black] (.05,0)--(.55,1);
+ \draw[stripblue!85!black] (.15,0)--(.15,1);
+ \draw[frame] (0,0) rectangle (1,1);
+ \draw[black!55,densely dotted] (0,.2)--(1,.2);
+ \node[right,fill=white,inner sep=1pt] at (.42,.2) {$t=\frac{1}{5}$};
+ \draw[stripred!50!stripblue,line width=2.7pt,line cap=butt] (.1,.2)--(.2,.2);
+ \node[below] at (.5,-.025) {position $x$};
+ \node[rotate=90] at (-.13,.5) {height $t$};
+\end{scope}
+\begin{scope}[shift={(9.25,0)},x=2.92cm,y=3.0cm]
+ \node at (.5,1.15) {One section, enlarged};
+ \node at (.5,.90) {$t=\frac{1}{5}$};
+ \foreach \y/\ink/\lab in {.64/stripred/red,.41/stripblue/blue}{
+   \node[left,text=\ink!80!black] at (-.04,\y) {\lab};
+   \draw[black!27] (0,\y)--(1,\y);
+   \draw[\ink,line width=2.8pt,line cap=butt] (0,\y)--({1/3},\y)
+     ({2/5},\y)--({14/15},\y);}
+ \draw[black!60] (0,.23)--(1,.23);
+ \foreach \x/\lab in {0/0,1/1}{\draw (\x,.21)--(\x,.25); \node[below] at (\x,.21) {$\lab$};}
+ \node[below] at (.5,-.025) {in units of strip width};
+\end{scope}
+\end{tikzpicture}
