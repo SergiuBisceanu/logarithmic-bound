@@ -2,22 +2,32 @@
 
 [Paper (PDF)](permutation-strips.pdf) · [TeX source](permutation-strips.tex) · [Lean certificate](PermutationStrips.lean)
 
-## A digested overview
+Place $n$ equal vertical strips side by side in a unit square. Fix their bases and let their tops slide along the upper edge. How little of the square can they cover?
 
-For the $n$ parallelograms obtained by matching the equal subintervals of the two horizontal edges of the unit square, we prove that the minimum area of their union is of order $\frac{1}{\log n}$, as conjectured by Kaczynski.
+Reverse the order and all the strips coincide halfway up. Even so, they cover more than half the square. The trouble is that all the crossings happen at once. Where $m$ strips meet there are $\binom m2$ pairs, but we save only $m-1$ layers.
 
-In his 1998 letter, Kaczynski allowed each top interval to slide independently. The same upper bound holds even if the top intervals have to partition their edge. What makes such a matching possible?
+The least area is of order $\frac1{\log n}$. This answers Kaczynski’s second question, in which the tops may overlap, and Kuklinski’s version, in which they must partition their edge.
 
-Join a point $a$ on the bottom edge to a point $b$ on the top. At height $t$ the segment passes through $(1-t)a+tb$. So we can record a whole strip by a square $I\times J$ of endpoint pairs. Its horizontal section is the shadow of that square under the map $(a,b)\mapsto(1-t)a+tb$. Integrating section lengths in height gives the area of the strips.
+## Where the logarithm comes from
 
-Now divide each half of the edge into pairs of short intervals. Exchange the first interval of each pair with its mate half a unit away. Leave the second intervals and the two remainders fixed. At height $t$ a moving interval has travelled $\frac{t}{2}$. Vary the interval width and it slides past one stationary neighbour, then the next.
+Take two strips. If one gains on the other at speed $v$, the distance gained at height $t$ is $s=vt$. So $\frac{dt}{t}=\frac{ds}{s}$. Measuring overlap this way lets us forget the speed. Summing over all pairs, the available overlap is exactly $\log n$ if every pair crosses completely.
 
-Put the same finer matching inside each strip. A moving strip and its stationary neighbour now carry two translates of the same section $F$, measured in units of strip width. How much does their union save? Each pair of points $x\lt y$ in $F$ meets at just one shift, $s=y-x$. Counting pairs gives
+How do we put the crossings to better use? Exchange alternate intervals with their partners half a unit away. Leave the others fixed. Put the same finer drawing inside each strip. A moving strip and a fixed neighbour now carry two translates of the same horizontal section $F$, measured in units of strip width. Slide one past the other. Each pair of points $x\lt y$ in $F$ meets at just one shift, $s=y-x$. Hence
 
 ```math
 \int_0^1 |F\cap(F+s)|\,ds=\frac{|F|^2}{2}.
 ```
 
-Thus a section of length $X$ loses a constant times $X^2$ on average over useful widths. After $k$ such steps its mean length is of order $\frac{1}{k}$ or smaller. Different heights need different widths. The paper chooses a list of paths, each a sequence of slides, giving extra weight to heights where previous paths left long sections. A small copy of every path goes into a single matching. Its section at each height is bounded by the mean over the list.
+Varying the strip width makes this slide happen at a given height. A section of length $X$ loses at least a constant times $X^2$ on average at each useful step. After $k$ such steps its mean length is at most a constant times $\frac1k$. Near the edges we can afford longer sections. The staircase on page 4 shows how to choose the widths, and Hall’s theorem brings the drawing back to the equal grid.
 
-Insert these matchings and their reflections at successively finer scales. Every vertical and horizontal line through the unit square meets every stage, hence meets the compact limit. In every oblique direction the shadows shrink to length zero. The limit has Hausdorff length one, distributed uniformly on both coordinate axes. Matching its occupied grid squares gives the permutation strips in the abstract.
+## From strips to projections
+
+Record a strip by the square $I\times J$ of its possible endpoint pairs. Its section at height $t$ is the image of this square under $(x,y)\mapsto(1-t)x+ty$. To make the area small we averaged over heights. To make every oblique projection short we need one drawing that works at all heights.
+
+Pages 5–9 show how to fit several independent sequences of slides into one square. Nesting these patterns gives a compact set of length one. Its length is distributed uniformly on each coordinate axis, yet every oblique projection has length zero.
+
+## Does the minimum fall at every step?
+
+Write $\alpha(n)$ for Kaczynski’s free-top minimum. Pages 10–11 show that $\alpha(kn)\lt\alpha(n)$ for every integer $k\ge2$ and that there are at least a constant times $n/\log n$ strict drops between $n$ and $2n$. The comparison also holds from $n$ to $m>n$ whenever $k=\lceil m/n\rceil$ satisfies $k\log k\ge C\log n$ for an absolute $C$. Kaczynski’s third question, whether $\alpha(n+1)\le\alpha(n)$ for every $n$, remains open here.
+
+The [Lean certificate](PermutationStrips.lean) covers the logarithmic bounds, the projection theorem and the path estimates. It uses $\beta$ for the free-top minimum and $\alpha$ for the permutation minimum. The new comparisons for the third question are proved in the paper only.
