@@ -13,6 +13,7 @@ import PermutationStrips.AngularFiniteBlock
 import PermutationStrips.HalfSwapAlmostEverywhere
 import PermutationStrips.HalfSwapPathLower
 import PermutationStrips.HalfSwapBoundary
+import PermutationStrips.Manuscript
 import Lean.Util.CollectAxioms
 
 /-!
@@ -34,8 +35,10 @@ letter’s free-top minimum and `Conjecture.alpha` the permutation minimum.
 independent direct area bound. The lower leading constants are in
 `PermutationStrips.Conjecture.lower_leading_constants`.
 
-For the path count, `PermutationStrips.HalfSwap.exists_linear_ensemble` and
-`PermutationStrips.HalfSwap.exists_hard_profile` give the matching orders.
+For the path count, `PermutationStrips.HalfSwap.exists_depth_many_ensemble`
+gives exactly k paths of depth k, each with at most exp(8k) squares.
+`PermutationStrips.HalfSwap.exists_hard_profile` gives the matching lower
+order for the formal path family, whose scales satisfy u ≥ 16.
 `PermutationStrips.HalfSwap.fixed_profile_obstruction` deals with a fixed
 sublinear budget, and `PermutationStrips.HalfSwap.profile_eventually_ae` gives
 the almost-everywhere bound for a logarithmic list. The packing obstruction is

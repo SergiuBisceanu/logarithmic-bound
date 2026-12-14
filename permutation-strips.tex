@@ -5,12 +5,15 @@
 % Self-contained version of the short-paper folio style.
 \usepackage[paperwidth=7.5in,paperheight=9.5in,left=.78in,right=.72in,
   top=.66in,bottom=.71in,headheight=14pt,headsep=10pt,footskip=19pt]{geometry}
+\definecolor{accent}{HTML}{991F37}
+\colorlet{accentpale}{accent!11}
+\colorlet{accentlight}{accent!5}
 \definecolor{diagramink}{gray}{.16}
 \definecolor{diagramgray}{gray}{.40}
 \definecolor{diagramguide}{gray}{.68}
 \definecolor{diagrampale}{gray}{.89}
 \definecolor{diagramlight}{gray}{.96}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=diagramink,urlcolor=diagramink]{hyperref}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=accent,urlcolor=accent]{hyperref}
 \urlstyle{same}
 \hypersetup{linkbordercolor={0 0 0},citebordercolor={0 0 0},urlbordercolor={0 0 0},
  pdftitle={Permutation strips and sharp Favard decay},
@@ -33,12 +36,18 @@
 \newenvironment{drawing}{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small}
   {\end{minipage}\par\addvspace{6pt}}
 \tikzset{every picture/.style={line join=round,line cap=round},
-  plate/.style={font=\footnotesize,text=diagramink},
+  plate/.style={font=\fontsize{10}{12}\selectfont,text=diagramink},
   edge/.style={draw=diagramink,line width=.78pt},
   spoke/.style={draw=diagramgray,line width=.56pt},
   guide/.style={draw=diagramguide,line width=.45pt},
   point/.style={circle,draw=diagramink,fill=diagramink,minimum size=4pt,inner sep=0pt},
-  bar/.style={draw=diagramink,line width=2.65pt,line cap=butt}}
+  bar/.style={draw=diagramink,line width=2.65pt,line cap=butt},
+  accentedge/.style={draw=accent,line width=.95pt},
+  accentbar/.style={draw=accent,line width=2.65pt,line cap=butt},
+  accentpoint/.style={circle,draw=accent,fill=accent,minimum size=4.8pt,
+    inner sep=0pt,outer sep=0pt},
+  plateheading/.style={font=\fontsize{10.5}{12}\selectfont,inner sep=0pt},
+  dimension/.style={draw=diagramgray,line width=.55pt,<->,>=stealth}}
 \linespread{.985}
 \setlength{\emergencystretch}{1.6em}
 \renewcommand{\bibliofont}{\normalfont\footnotesize}
@@ -81,9 +90,10 @@
 \begin{document}
 \begin{abstract}
 Match the $n$ equal parts of opposite edges of a square by
-parallelograms. The least fraction covered is of order $\frac1{\log n}$,
-as Kaczynski conjectured for freely placed tops. We also obtain a set of
-length one with sharp Favard decay.
+parallelograms. The least covered area is of order $\frac{1}{\log n}$,
+as Kaczynski conjectured for freely placed tops. The construction also gives
+an Ahlfors regular compact set of length one, with uniform coordinate
+marginals, null oblique projections and sharp Favard decay.
 \end{abstract}
 \maketitle
 \pagestyle{plain}\thispagestyle{plain}
@@ -92,49 +102,62 @@ length one with sharp Favard decay.
 \clubpenalty=10000
 
 \passage{strips}{The two strip problems}
-Place $n$ strips of width $\frac1n$ side by side in a unit square. Fix their
-bases and slide their tops along the upper edge. How little of the square can they cover?
+Start with $n$ vertical strips of width $\frac{1}{n}$ filling the unit square.
+Keep their bases fixed and slide their tops along the upper edge.
+How small can the covered area become?
 
 Try reversing the order. Halfway up, all $n$ strips coincide. Yet even
 a million strips cover more than half the square. At height $t$ consecutive
 left endpoints are $\frac{|1-2t|}{n}$ apart, so the strips still touch or
 overlap. The covered length $\ell(t)$ and the area $A$ are therefore
 \[
-  \ell(t)=\frac1n+\frac{n-1}{n}|1-2t|,\qquad
+  \ell(t)=\frac{1}{n}+\frac{n-1}{n}|1-2t|,\qquad
   A=\int_0^1\ell(t)\,dt=\frac{n+1}{2n}.
 \]
 \begin{drawing}
 \begin{tikzpicture}[plate,x=1pt,y=1pt]
-  \node at (0,95) {Eight strips in reverse order};
-  \node at (177,95) {The same sections, aligned};
-  \begin{scope}[shift={(-42,0)},x=84pt,y=84pt]
-    \fill[diagrampale] (0,0)--(1,0)--(.5625,.5)--(1,1)--(0,1)--(.4375,.5)--cycle;
-    \foreach \i in {0,...,7}{
-      \draw[diagramgray,line width=.36pt]
-        ({\i/8},0)--({(7-\i)/8},1) ({(\i+1)/8},0)--({(8-\i)/8},1);
+  \node at (93,97) {Reversal, $n=8$};
+  \node at (279,97) {The same sections, aligned};
+
+  \begin{scope}[shift={(51pt,0pt)},x=84pt,y=84pt]
+    \fill[diagrampale]
+      (0,0)--(1,0)--({9/16},.5)--(1,1)--(0,1)--({7/16},.5)--cycle;
+    \foreach \stripindex in {0,...,7}{
+      \draw[diagramguide,line width=.34pt]
+        ({\stripindex/8},0)--({(7-\stripindex)/8},1)
+        ({(\stripindex+1)/8},0)--({(8-\stripindex)/8},1);
     }
-    \draw[edge] (0,0)--(.4375,.5)--(0,1) (1,0)--(.5625,.5)--(1,1);
+    \draw[edge] (0,0)--({7/16},.5)--(0,1)
+                (1,0)--({9/16},.5)--(1,1);
     \draw[spoke] (0,0) rectangle (1,1);
     \draw[guide,densely dashed] (0,.5)--(1,.5);
-    \draw[bar] (.4375,.5)--(.5625,.5);
-    \node[left=3pt] at (0,.5) {$t=\frac12$};
+    \draw[accentbar] ({7/16},.5)--({9/16},.5);
+    \node[left=4pt] at (0,.5) {$t=\frac{1}{2}$};
   \end{scope}
-  \begin{scope}[shift={(135,0)},x=84pt,y=84pt]
-    \fill[diagrampale] (0,0)--(1,0)--(.125,.5)--(1,1)--(0,1)--cycle;
+
+  \draw[diagramgray,line width=.65pt,->,>=latex] (158,42)--(214,42);
+  \node[above=5pt] at (186,42) {align left};
+
+  \begin{scope}[shift={(237pt,0pt)},x=84pt,y=84pt]
+    \fill[diagrampale] (0,0)--(1,0)--({1/8},.5)--(1,1)--(0,1)--cycle;
+    % The aligned region is a full-height rectangle and two triangles.
+    \fill[accentpale] (0,0) rectangle ({1/8},1);
+    \draw[guide,densely dashed] ({1/8},0)--({1/8},1);
     \draw[spoke] (0,0) rectangle (1,1);
-    \draw[edge] (1,0)--(.125,.5)--(1,1);
-    \draw[guide,densely dashed] (.125,.5)--(1,.5);
-    \draw[bar] (0,.5)--(.125,.5);
-    \node[left=3pt] at (0,.5) {$t=\frac12$};
-    \node at (.702,.595) {$\ell(\frac12)=\frac18$};
-    \node at (.28,.135) {area $\frac9{16}$};
+    \draw[edge] (1,0)--({1/8},.5)--(1,1);
+    \draw[guide,densely dashed] (0,.5)--(1,.5);
+    \draw[accentbar] (0,.5)--({1/8},.5);
+    \node[text=accent] at (.67,.64) {$\ell(\frac{1}{2})=\frac{1}{8}$};
+    \node at (.38,.14) {area $\frac{7}{32}$};
+    \node at (.38,.86) {area $\frac{7}{32}$};
   \end{scope}
 \end{tikzpicture}\par\smallskip
-Slide each horizontal section to the left edge. The two shaded areas are equal.
+Alignment preserves area: one rectangle and two triangles give
+$\frac{1}{8}+2\cdot\frac{7}{32}=\frac{9}{16}$.
 \end{drawing}
 
 With the tops free to overlap, call the least area $\alpha(n)$. On
-8~October 1998 Kaczynski asked whether it has order $\frac1{\log n}$
+8~October 1998 Kaczynski asked whether it has order $\frac{1}{\log n}$
 \cite[Problem~2, p.~28]{Letter}.
 He reported a proof of the lower bound and recalled, with some hesitation,
 an upper bound of order $\frac{(\log\log n)^2}{\log n}$.
@@ -157,352 +180,491 @@ With natural logarithms,
 \]
 \end{theorem}
 
-Why does reversal do so poorly? Every pair crosses, but where $m$ strips
-meet we count $\binom m2$ pairs and save only $m-1$ layers.
+Reversal makes every pair cross, but where $m$ strips meet we count
+$\binom m2$ pairs and save only $m-1$ layers. We will spread the
+overlaps over many scales.
 
 \newpage
 
 \passage{crossings}{Counting crossings}
-Take two bottom intervals $I,J$ in that order. At height $t$ their
-strips occupy $I+ut,J+vt$. If $u\le v$ the overlap has length zero.
-Otherwise put $s=(u-v)t$ and $H_{I,J}(s)=|(I+s)\cap J|$. Then
+Take bottom intervals $I,J$ in that order, with tops $I+u,J+v$.
+For $u\le v$ the overlap has length zero. Otherwise put $s=(u-v)t$
+and $H_{I,J}(s)=|(I+s)\cap J|$. Then
 \begin{equation}\label{cross}
  \int_0^1 |(I+ut)\cap(J+vt)|\,\frac{dt}{t}
  =\int_0^{u-v} H_{I,J}(s)\,\frac{ds}{s}
  \le\int_0^\infty H_{I,J}(s)\,\frac{ds}{s}.
 \end{equation}
-This explains the weight $\frac{dt}{t}$. The speed enters only in the upper
-limit. If $I+u$ lies wholly to the right of $J+v$, the slide is complete
-and we have equality.
+The weight $\frac{dt}{t}$ leaves the speed only in the upper limit.
+If $I+u$ lies wholly to the right of $J+v$, the slide is complete
+and equality holds.
 
-Sum the last integral over all pairs. At shift $s$ we count the $x$ for
-which $x$ and $x+s$ lie in different intervals. For $s<\frac1n$ they must
-straddle a cut, and each of the $n-1$ cuts allows an interval of length $s$
-for $x$. For $s\ge\frac1n$ all $x\in[0,1-s]$ work. Hence the sum is
+For fixed $s\in(0,1)$, summing $H_{I,J}(s)$ over bottom pairs counts
+starts $x$ with $x,x+s$ in different intervals. For equal widths they
+form $n-1$ intervals of length $s$ when $s<\frac{1}{n}$, and fill
+$[0,1-s]$ otherwise. Thus
 \[
- \int_0^{1/n}\!(n-1)s\,\frac{ds}{s}+
- \int_{1/n}^1(1-s)\,\frac{ds}{s}=\log n .
+ \int_0^{\frac{1}{n}}\!(n-1)s\,\frac{ds}{s}+
+ \int_{\frac{1}{n}}^1(1-s)\,\frac{ds}{s}=\log n .
 \]
 \begin{drawing}
-\begin{tikzpicture}[plate,x=1.15cm,y=.61cm,baseline={(0,.5)}]
-  \foreach \y/\d/\lab in {1/.5/{\frac18},0/1/{\frac14}}{
-    \node[left=4pt] at (0,\y) {$s=\lab$};
-    \draw[guide] (0,\y)--(4,\y);
-    \foreach \j in {1,...,3}
-       \draw[bar] ({\j-\d},\y)--(\j,\y);
-    \foreach \j in {0,...,4}
-       \draw[spoke] (\j,{\y-.15})--(\j,{\y+.15});
+\begin{minipage}{.54\linewidth}
+\centering
+\begin{tikzpicture}[plate,x=40pt,y=18pt]
+  \draw[guide] (0,1)--(4,1) (0,0)--(4,0);
+  \foreach \cutindex in {1,2,3}{
+    \draw[accentbar] ({\cutindex-.5},1)--(\cutindex,1);
   }
-  \draw[spoke,->] (.72,1.15)--(.72,1.48)--(1.22,1.48)--(1.22,1.15);
-  \node[above,inner sep=1pt] at (.97,1.48) {$s$};
-\end{tikzpicture}\hskip.05\linewidth
-\begin{minipage}{.49\linewidth}\small
-For $n=4$ the three intervals of possible starts join at $s=\frac14$.
-Each doubling $[s,2s]\subset[\frac1n,\frac12]$ contributes $\log2-s$.
+  \draw[accentbar] (0,0)--(3,0);
+  \foreach \cutindex in {0,...,4}{
+    \draw[spoke] (\cutindex,.82)--(\cutindex,1.18)
+                  (\cutindex,-.18)--(\cutindex,.18);
+  }
+  \node[left=5pt] at (0,1) {$s=\frac{1}{8}$};
+  \node[left=5pt] at (0,0) {$s=\frac{1}{4}$};
+  \node at (4.38,1.74) {$C_4(s)$};
+  \node[text=accent] at (4.38,1) {$\frac{3}{8}$};
+  \node[text=accent] at (4.38,0) {$\frac{3}{4}$};
+
+  \draw[guide] (.75,1.07)--(.75,1.55) (1.25,1.07)--(1.25,1.55);
+  \draw[diagramink,line width=.6pt,->,>=latex] (.75,1.55)--(1.25,1.55);
+  \node[above=2pt] at (1,1.55) {$s$};
+  \fill[accent] (.75,1) circle[radius=1.3pt];
+  \draw[diagramink,fill=white,line width=.55pt] (1.25,1) circle[radius=1.3pt];
+  \node[anchor=base,inner sep=0pt] at (.75,.46) {$x$};
+  \node[anchor=base,inner sep=0pt] at (1.25,.46) {$x+s$};
+
+  \node[below=4pt] at (0,-.18) {$0$};
+  \node[below=4pt] at (1,-.18) {$\frac{1}{4}$};
+  \node[below=4pt] at (2,-.18) {$\frac{1}{2}$};
+  \node[below=4pt] at (3,-.18) {$\frac{3}{4}$};
+  \node[below=4pt] at (4,-.18) {$1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}\small
+Here $n=4$. Crimson marks starts $x$ with \mbox{$x+s$} in another cell.
+Their total length is \mbox{$C_4(s)=\min(3s,1-s)$} for
+$0\le s\le1$, so
+\mbox{$\int_0^1 C_4(s)\,\frac{ds}{s}=\log4$}.
 \end{minipage}
 \end{drawing}
 
-\noindent For widths $w_i$ subtract pairs in the same interval. Integrating
-$1-s-\sum_i(w_i-s)_+=\sum_i(\min(s,w_i)-sw_i)$ against $\frac{ds}{s}$
-on $(0,1)$ gives $h=\sum_i w_i\log\frac1{w_i}$.
+\noindent
+A \emph{pattern} $P$ pairs two finite interval partitions of $[0,1]$
+with matching widths \mbox{$w_i>0$}. Subtract starts whose endpoints share an
+interval to get $1-s-\sum_i(w_i-s)_+=\sum_i(\min(s,w_i)-sw_i)$.
+Termwise integration against $\frac{ds}{s}$ on $(0,1)$, split at $s=w_i$,
+gives the entropy \mbox{$h(P)=\sum_i w_i\log\frac{1}{w_i}$}.
 
-A \emph{pattern} $P$ matches two partitions in pairs of equal widths.
-Reflect its top edge to get $RP$. Each pair of strips crosses completely
-in one drawing and has disjoint interiors in the other. The counts
-therefore sum to $h$. Counting down from the top gives the same answer
-with $\frac{dt}{1-t}$, since reflecting the bottom gives a mirror image of $RP$.
+Reflect the top edge to get $RP$. Each pair crosses completely in one
+drawing and has disjoint interiors in the other, so the two weighted
+sums total $h(P)$. Counting from the top gives the same total with
+$\frac{dt}{1-t}$: bottom reflection gives a mirror image of $RP$.
 
-At $(x,t)$ let $Z_Q$ count the strips of $Q$ through the point.
-We have counted $\binom{Z_Q}{2}$ pairs there. Averaging the two weights gives
+Let $Z_Q(x,t)$ count the strips through $(x,t)$ and let $\ell_Q(t)$
+be the covered length. The pair count is $\frac{1}{2}Z_Q(Z_Q-1)$.
+Averaging the formulas from the two edges gives
 \begin{equation}\label{identity}
- \sum_{Q=P,RP}\int_0^1 W(t)\int_{\R} Z_Q(Z_Q-1)\,dx\,dt=h,
+ \sum_{Q=P,RP}\int_0^1 W(t)\int_{\R} Z_Q(Z_Q-1)\,dx\,dt=h(P),
  \qquad W(t)=\frac{1}{4t(1-t)}.
 \end{equation}
-At height $t$, $Z_Q$ has integral one and support of length $\ell_Q(t)$.
-Cauchy--Schwarz gives $\int Z_Q^2\,dx\ge\frac1{\ell_Q(t)}$. For equal widths this gives
+Since $\int Z_Q\,dx=1$, Cauchy--Schwarz gives
+$\int Z_Q^2\,dx\ge\frac{1}{\ell_Q(t)}$. For equal bottom widths,
 \begin{equation}\label{budget}
- \int_0^1 V(t)\left(\frac1{\ell(t)}-1\right)dt\le\log n,
+ \int_0^1 V(t)\left(\frac{1}{\ell(t)}-1\right)dt\le\log n,
  \qquad V(t)=
  \begin{cases}
-  \frac1{2t} &\text{for free tops, by \eqref{cross},}\\[2pt]
-  W(t) &\text{for a permutation, by \eqref{identity}.}
+  \frac{1}{2t} &\text{free tops: use \eqref{cross},}\\[2pt]
+  W(t) &\text{permutation: drop $RP$ from \eqref{identity}.}
  \end{cases}
 \end{equation}
-On $J=[\varepsilon,1-\varepsilon]$ write $\sqrt V=\sqrt\ell\,\sqrt{V/\ell}$.
-Cauchy--Schwarz gives
+Cauchy--Schwarz on $J=[\varepsilon,1-\varepsilon]$ gives
 \[
  A\ge\int_J\ell(t)\,dt\ge
  \frac{(\int_J\sqrt V\,dt)^2}{\log n+\int_J V\,dt}.
 \]
-Fixing $J$ gives the order lower bound. Let $n\to\infty$ and then
-$\varepsilon\downarrow0$. The integral of $\sqrt V$ tends to $\sqrt2$ or
-$\frac\pi2$ (put $t=\sin^2 x$), giving the two constants.
-
-Equality in Cauchy--Schwarz asks for $\ell$ proportional to $\sqrt V$. For a permutation
-this suggests $\ell(t)\lesssim\frac1{k\sqrt\tau}$, where $\tau=\min(t,1-t)$
-and $k\asymp\log n$.
+A fixed $J$ gives the order bound. Multiply by $\log n$ and let
+$n\to\infty$ before $\varepsilon\downarrow0$. The integrals of
+$\sqrt V$ tend to $\sqrt2$ and $\frac{\pi}{2}$ (put $t=\sin^2x$ for the latter).
+Equality requires $\ell\propto\sqrt V$. For permutations this suggests
+$\ell(t)\lesssim\frac{1}{k\sqrt\tau}$, with $\tau=\min(t,1-t)$ and $k\asymp\log n$.
 
 \newpage
 
 \passage{slide}{Sliding a section past itself}
-Subdivide a strip of width $d$ according to a pattern $P$. If its bottom
-and top intervals start at $x,y$ and $F$ is the section of $P$ at height
-$t$, the new section is $(1-t)x+ty+dF$. Do this in every strip of a
-pattern $D$ to get $D\star P$. The copies of $F$ have lengths adding up
-to $|F|$, since the widths add up to one. Any overlap is a saving.
-
-Number twelve equal intervals from zero. Exchange each even interval
-with the one six places away. Fix the odd ones. Halfway up, the moving
-intervals have travelled three places and land on the fixed ones, gaps
-and all. The section has halved, whatever $P$ is.
+Subdividing the strips of $D$ according to $P$ gives $D\star P$.
+If $F$ is the section of $P$ at height $t$, a strip of width $d$
+with bottom and top starts $x,y$ contributes $(1-t)x+ty+dF$.
+The widths sum to one, so the copies have total length $|F|$ before
+taking their union.
+For example, number twelve equal intervals from zero, exchange each even interval
+with the one six places away, and fix the odd ones. Halfway up, the
+moving copies have travelled three places onto the fixed copies,
+gaps and all. The section has halved, whatever $P$ is.
 
 \begin{drawing}
-\begin{tikzpicture}[plate]
-  \begin{scope}[x=.49cm,y=2.24cm]
-    \node at (6,1.17) {At midheight};
-    \foreach \i in {1,3,...,11}
-      \path[fill=diagrampale,draw=diagramguide,line width=.38pt]
-        (\i,0) rectangle ++(1,1);
-    \foreach \i in {0,2,4,6,8,10}{
-      \pgfmathtruncatemacro{\j}{mod(\i+6,12)}
-      \draw[diagramgray,line width=.38pt]
-        (\i,0)--++(1,0)--({\j+1},1)--(\j,1)--cycle;
+\begin{tikzpicture}[plate,x=1pt,y=1pt]
+  \node at (66,81) {Twelve outer strips};
+  \node at (230,81) {One partial slide};
+  \node at (369,81) {Average over shifts};
+
+  % The twelve-strip example. Only strips 0 and 3 form the selected pair.
+  \begin{scope}[x=11pt,y=64pt]
+    \foreach \stripindex in {1,3,5,7,9,11}{
+      \path[fill=diagramlight,draw=diagramguide,line width=.3pt]
+        (\stripindex,0) rectangle ++(1,1);
     }
-    \foreach \i in {0,6}{
-      \pgfmathtruncatemacro{\j}{6-\i}
-      \draw[edge] (\i,0)--++(1,0)--({\j+1},1)--(\j,1)--cycle;
+    \foreach \stripindex in {0,2,4,6,8,10}{
+      \pgfmathtruncatemacro{\targetindex}{mod(\stripindex+6,12)}
+      \draw[diagramguide,line width=.34pt]
+        (\stripindex,0)--++(1,0)--({\targetindex+1},1)--(\targetindex,1)--cycle;
     }
-    \draw[edge] (3,0) rectangle (4,1);
+    \path[fill=accentlight] (0,0)--(1,0)--(7,1)--(6,1)--cycle;
+    \path[fill=accentlight] (3,0) rectangle (4,1);
+    \draw[accentedge] (0,0)--(1,0)--(7,1)--(6,1)--cycle;
+    \draw[accentedge] (3,0) rectangle (4,1);
     \draw[spoke] (0,0) rectangle (12,1);
-    \draw[diagramgray,densely dashed,line width=.38pt] (0,.5)--(12,.5);
-    \foreach \i in {1,3,...,11}
-      \draw[bar] (\i,.5)--++(1,0);
-    \foreach \i in {0,3,6}
-      \node[below=1pt,inner sep=1.6pt] at (\i+.5,0) {$\i$};
-  \end{scope}
-  \begin{scope}[shift={(9.85cm,0)},x=3.10cm,y=2.24cm]
-    \node at (.25,1.17) {Half a width out of step};
-    \fill[diagrampale] (0,.07) rectangle ({1/3},1);
-    \foreach \x in {-.5,0,1/3,1/2,5/6,1}
-       \draw[guide,densely dotted] (\x,.015)--(\x,.99);
-    \foreach \yy/\lab in {.90/F,.56/{F-\frac12},.22/{\text{overlap}}}{
-      \draw[guide] (-.5,\yy)--(1,\yy);
-      \node[left=3pt] at (-.5,\yy) {$\lab$};
+    \draw[guide,densely dashed] (0,.5)--(12,.5);
+    % The two components of F remain visible in every surviving copy.
+    \foreach \stripindex in {1,3,5,7,9,11}{
+      \draw[bar] (\stripindex,.5)--({\stripindex+1/3},.5)
+        ({\stripindex+1/2},.5)--({\stripindex+5/6},.5);
     }
-    \draw[bar] (0,.9)--({1/3},.9) (.5,.9)--({5/6},.9)
-       (-.5,.56)--({-1/6},.56) (0,.56)--({1/3},.56)
-       (0,.22)--({1/3},.22);
-    \foreach \x/\lab in {-.5/{-\frac12},0/0,.33333/{\frac13},.5/{\frac12},.83333/{\frac56},1/1}
-      \node[below,inner sep=1.4pt] at (\x,.035) {$\lab$};
+    \draw[accentbar] (3,.5)--({3+1/3},.5)
+        ({3+1/2},.5)--({3+5/6},.5);
+    \node[below=3pt,text=accent] at (.5,0) {$0$};
+    \node[below=3pt,text=accent] at (3.5,0) {$3$};
+    \node[below=3pt] at (6.5,0) {$6$};
+  \end{scope}
+
+  % A fixed shift of the same section: F intersect (F - 1/2).
+  \begin{scope}[shift={(214pt,0pt)},x=66pt,y=1pt]
+    \fill[accentlight] (0,9) rectangle ({1/3},64);
+    \foreach \abscissa in {-1/2,-1/6,0,1/3,1/2,5/6,1}{
+      \draw[guide,densely dotted] ({\abscissa},5)--({\abscissa},64);
+    }
+    \draw[guide] (-.5,57)--(1,57) (-.5,37)--(1,37) (-.5,17)--(1,17);
+    \node[anchor=east] at (-.64,57) {$F$};
+    \node[anchor=east] at (-.64,37) {$F-\frac{1}{2}$};
+    \node[anchor=east,text=accent] at (-.64,17) {overlap};
+    \draw[bar] (0,57)--({1/3},57) (.5,57)--({5/6},57);
+    \draw[bar] (-.5,37)--({-1/6},37) (0,37)--({1/3},37);
+    \draw[accentbar] (0,17)--({1/3},17);
+    \node[below=2pt] at (-.5,5) {$-\frac{1}{2}$};
+    \node[above=2pt,fill=white,inner sep=1pt] at ({-1/6},37)
+      {$-\frac{1}{6}$};
+    \node[below=2pt] at (0,5) {$0$};
+    \node[below=2pt] at ({1/3},5) {$\frac{1}{3}$};
+    \node[below=2pt] at (.5,5) {$\frac{1}{2}$};
+    \node[below=2pt] at ({5/6},5) {$\frac{5}{6}$};
+    \node[below=2pt] at (1,5) {$1$};
+  \end{scope}
+
+  % Exact autocorrelation for F=[0,1/3] union [1/2,5/6].
+  % Integral 4/9, hence mean 2/9 over [-1,1].
+  \begin{scope}[shift={(369pt,10pt)},x=54pt,y=66pt]
+    \path[fill=accentpale]
+      (-1,0)--({-5/6},0)--(-.5,{1/3})--({-1/3},{1/6})
+      --({-1/6},{1/3})--(0,{2/3})--({1/6},{1/3})
+      --({1/3},{1/6})--(.5,{1/3})--({5/6},0)--(1,0)--cycle;
+    \draw[spoke] (-1.02,0)--(1.02,0);
+    \draw[guide,densely dashed] (-.5,0)--(-.5,{1/3});
+    \draw[accentedge]
+      (-1,0)--({-5/6},0)--(-.5,{1/3})--({-1/3},{1/6})
+      --({-1/6},{1/3})--(0,{2/3})--({1/6},{1/3})
+      --({1/3},{1/6})--(.5,{1/3})--({5/6},0)--(1,0);
+    \fill[accent] (-.5,{1/3}) circle[radius=1.65pt];
+    \node[text=accent,above left=1pt] at (-.5,{1/3}) {$\frac{1}{3}$};
+    \node at (-.73,.74) {$H_F(s)$};
+    \node[above=2pt] at (0,{2/3}) {$\frac{2}{3}$};
+    \node at (.67,.74) {area $\frac{4}{9}$};
+    \node[above=3pt] at (1,0) {$s$};
+    \node[below=4pt] at (-1,0) {$-1$};
+    \node[below=4pt] at (-.5,0) {$-\frac{1}{2}$};
+    \node[below=4pt] at (0,0) {$0$};
+    \node[below=4pt] at (.5,0) {$\frac{1}{2}$};
+    \node[below=4pt] at (1,0) {$1$};
   \end{scope}
 \end{tikzpicture}\par\smallskip
-\parbox{.98\linewidth}{\small
-Strips $0,3,6$ coincide at midheight. In each of the twelve strips fix
-the first third and exchange the other two. Then
-$F=[0,\frac13]\cup[\frac12,\frac56]$, and the six distinct copies have total
-length $6\cdot\frac1{12}\cdot\frac23=\frac13$. On the right the common interval is $[0,\frac13]$.}
+\parbox{\linewidth}{\small
+Exchanging the last two thirds gives
+\mbox{$F=[0,\frac{1}{3}]\cup[\frac{1}{2},\frac{5}{6}]$} at midheight.
+The crimson pair $0,3$ and strip $6$ have the same section.
+Six distinct copies give length $6\cdot\frac{1}{12}\cdot\frac{2}{3}=\frac{1}{3}$.
+The middle panel is a separate $D_u$ example with $H_F(-\frac{1}{2})=\frac{1}{3}$.
+The graph has area $|F|^2=\frac{4}{9}$ and mean
+$\frac{1}{2}\cdot\frac{4}{9}=\frac{2}{9}$.}
 \end{drawing}
 
 \noindent
-What if the copies do not quite line up? Fix $x\in F$. As $s$ runs
-from $-1$ to $1$, we have $x\in F+s$ precisely for $s\in x-F$, a set
-of length $|F|$. Integrate over $x\in F$ to get
+For $x\in F$, the shifts $s$ from $-1$ to $1$ with $x\in F+s$
+form $x-F$, a set of length $|F|$. Integrating over $x\in F$ gives
 \begin{equation}\label{overlap}
- H(s)=|(F+s)\cap F|,\qquad
- \int_{-1}^1 H(s)\,ds=\int_F\!\int_{-1}^1{\bf1}_F(x-s)\,ds\,dx=|F|^2 .
+ H_F(s)=|(F+s)\cap F|,\qquad
+ \int_{-1}^1 H_F(s)\,ds=\int_F\!\int_{-1}^1{\bf1}_F(x-s)\,ds\,dx=|F|^2 .
 \end{equation}
-In \eqref{cross} we used $\frac{ds}{s}$ to remove the speed. Now a \emph{uniform}
-shift gives mean overlap $\frac12|F|^2$, whatever the gaps in $F$.
+The weight $\frac{ds}{s}$ in \eqref{cross} removed the speed. A \emph{uniform}
+shift gives mean overlap $\frac{1}{2}|F|^2$, whatever the gaps in $F$.
 
 \lead{Vary the width.}
-For $u\ge8$ set $d=\frac1{4u}$ and $m=\lfloor u\rfloor-1$. In each half
-lay down $m$ pairs of intervals of width $d$. Exchange the first of each
-pair with its mate half a unit away. Fix the others and both remainders.
-Call this pattern $D_u$.
+For $u\ge8$ set $d=\frac{1}{4u}$ and $m=\lfloor u\rfloor-1$.
+For $D_u$, place $m$ consecutive pairs of width-$d$ intervals from
+each half's left endpoint. Exchange first intervals with their mates
+half a unit away, fixing second intervals and both remainders.
 
-Measure the travel from the nearer edge. The exchange is its own inverse,
-so this only relabels the outer strips. Each still carries $dF$.
-Number the pairs in the left half from zero. In units of $d$, the moving
-interval of pair $i$ goes from $2i$ to $2i+2\tau u$. Its offset from the
-fixed interval of pair $i+h$ is
+Measuring travel from the nearer edge only relabels the outer strips,
+since the exchange is its own inverse. The width-$d$ copies still carry
+$dF$ at the original height $t$.
+Number the left-hand pairs from zero and put $q=\lfloor\tau u\rfloor$.
+For $0\le i<m-q$, match the moving interval in pair $i$ to the fixed
+one in pair $i+q$. After travel $\frac{\tau}{2}$, their relative shift
+in units of $d$ is
 \[
-  2\tau u-(2h+1)=2\{\tau u\}-1,\qquad h=\lfloor\tau u\rfloor .
+                 2\tau u-(2q+1)=2\{\tau u\}-1.
 \]
-For $t=\frac12$ and $u=8\frac12$ this gives $H(-\frac12)=\frac13$ in the picture. Take the union within each of the $m-h$ pairs
-first. No copy occurs twice. Since $h\le u/2$ and $m>u-2$, we save at least
-$(m-h)dH(2\{\tau u\}-1)\ge\frac1{16}H(2\{\tau u\}-1)$.
+At $t=\frac{1}{2}$, $u=\frac{17}{2}$, the shift is $-\frac{1}{2}$, as in the
+middle panel, where $H_F(-\frac{1}{2})=\frac{1}{3}$.
+The $m-q$ pairs share no copy, so their savings add.
+Since $q\le\frac{u}{2}$ and $m>u-2$, we save at least
+$(m-q)dH_F(2\{\tau u\}-1)\ge\frac{1}{16}H_F(2\{\tau u\}-1)$.
 
 Choose $u$ uniformly on $[U,2U]$, $U\ge8$. If $\tau U\ge4$, complete
 periods occupy at least half the range of $\tau u$. On each, the shift
-sweeps uniformly from $-1$ to $1$. Thus by \eqref{overlap},
+sweeps $[-1,1]$ uniformly, so \eqref{overlap} gives mean overlap
+at least $\frac{1}{4}|F|^2$. Multiplying by $\frac{1}{16}$ gives
 \begin{equation}\label{gain}
   \E_u\,\ell_{D_u\star P}(t)\le X-aX^2,\qquad
-  X=\ell_P(t),\quad a=\frac1{64},\quad \tau U\ge4.
+  X=\ell_P(t),\quad a=\frac{1}{64},\quad \tau U\ge4.
 \end{equation}
 At other heights we still have $\ell_{D_u\star P}(t)\le X$.
 
 \newpage
 
 \passage{scales}{Choosing the widths}
-Start with one strip $P_0$. Form $P_i=D_{u_i}\star P_{i-1}$, choosing $u_i$
-independently and uniformly in $[U_i,2U_i]$. Call $k$ such steps a
-\emph{path}. Fix $t$. At a \emph{useful} step, one with $\tau U_i\ge4$,
-the lengths $X,Y$ before and after satisfy, by \eqref{gain},
+A \emph{path} starts at the unit square $P_0$ and ends at $P=P_k$
+after $k$ steps $P_i=D_{u_i}\star P_{i-1}$, with independent uniform
+$u_i\in[U_i,2U_i]$.
+At a fixed height $t$, a step is \emph{useful} if $\tau U_i\ge4$.
+For its successive lengths $X,Y$, averaging \eqref{gain} over the
+preceding choices gives
 \[
   \E Y\le\E X-a\E X^2\le\E X-a(\E X)^2,
   \qquad
-  \frac1{\E Y}\ge\frac1{\E X}+a .
+  \frac{1}{\E Y}\ge\frac{1}{\E X}+a .
 \]
-Indeed $\frac1{1-z}\ge1+z$ for $0\le z<1$. After $c$ useful steps the
-mean length is at most $\frac1{1+ac}$.
+Indeed $\frac{1}{1-z}\ge1+z$ for $0\le z<1$. After $c$ useful steps the
+mean length is at most $\frac{1}{1+ac}$.
 
-If we always use the same $U$, we miss both ends, where $\tau<4/U$.
-But there we can afford longer sections. To get $\frac1{k\sqrt\tau}$ up
-to a constant we need only $\lfloor k\sqrt{2\tau}\rfloor$ useful steps. Step $i$ should work
-as soon as $\tau\ge\frac12(\frac ik)^2$. This gives
+A fixed $U$ misses $\tau<\frac{4}{U}$, where we can afford longer sections.
+Our target $\frac{1}{k\sqrt\tau}$ needs only $\lfloor k\sqrt{2\tau}\rfloor$
+useful steps. Make step $i$ useful for $\tau\ge\frac{1}{2}(\frac{i}{k})^2$ by choosing
 \[
              U_i=8\left(\frac{k}{i}\right)^2,\qquad 1\le i\le k .
 \]
-We chose the scales without knowing $t$. Integrating over the heights gives
+Write $A(P)=\int_0^1\ell_P(t)\,dt$. The same path is used at every height, so
 \[
   \E A(P_k)\le\int_0^1\frac{dt}{1+a\lfloor k\sqrt{2\tau}\rfloor}
-      \le\frac1{ak}\int_0^1\frac{dt}{\sqrt{2\tau}}=\frac2{ak}.
+      \le\frac{1}{ak}\int_0^1\frac{dt}{\sqrt{2\tau}}=\frac{2}{ak}.
 \]
-Thus one path $P$ has area at most $\frac2{ak}$.
+Thus one path $P$ has area at most $\frac{2}{ak}$.
 
 \lead{How many strips?}\label{stair}
-Step $i$ multiplies their number $N$ by $4m+2\le8U_i$. Write
-$y=\log\frac1{2\tau}$. Step $i$ works up to $y=\log(U_i/8)$. Count the staircase by rows and columns.
+Write $N(P)$ for the strip count. Each step multiplies it by
+$N(D_{u_i})=4\lfloor u_i\rfloor-2\le8U_i$, including the two remainders.
+In $y=\log\frac{1}{2\tau}$, step $i$ is useful exactly when
+$y\le\log\frac{U_i}{8}$. For $N=N(P_k)$, count the staircase by rows and columns:
 \[
-  \log N-k\log64\le\sum_{i=1}^k\log\frac{U_i}8
-        =\int_0^\infty\!\lfloor ke^{-y/2}\rfloor\,dy\le 2k .
+  \log N-k\log64\le\sum_{i=1}^k\log\frac{U_i}{8}
+        =\int_0^\infty\!\lfloor ke^{-\frac{y}{2}}\rfloor\,dy\le 2k .
 \]
 \begin{drawing}
-\begin{minipage}{.49\linewidth}
+\begin{minipage}[c]{.50\linewidth}
 \centering
-\begin{tikzpicture}[plate,x=1.21cm,y=.30cm]
+\begin{tikzpicture}[plate,x=40pt,y=9pt]
+  % The area below the staircase can be counted by rows or by columns.
   \foreach \i in {1,...,7}{
-    \pgfmathsetmacro{\xx}{2*ln(8/\i)}
-    \path[fill=diagrampale,draw=diagramgray,line width=.43pt]
-       (0,{\i-1}) rectangle (\xx,\i);
+    \pgfmathsetmacro{\rowend}{2*ln(8/\i)}
+    \path[fill=diagramlight,draw=diagramguide,line width=.42pt]
+      (0,{\i-1}) rectangle (\rowend,\i);
   }
-  \draw[edge,domain=0:4.42,samples=60] plot (\x,{8*exp(-\x/2)});
-  \draw[spoke,->] (0,0)--(4.67,0) node[right] {$y$};
-  \draw[spoke] (0,0)--(0,8.25);
-  \foreach \j in {2,4,6,8}\node[left] at (0,\j) {$\j$};
-  \draw[bar,line width=1.7pt] ({ln(8)},0)--++(0,2);
-  \node[point] at ({ln(8)},2) {};
-  \node[below] at ({ln(8)},0) {$\log 8$};
-  \node at (2.92,5.6) {$8e^{-y/2}$};
+  \path[fill=accentpale,draw=accent,line width=.65pt]
+    (0,1) rectangle ({2*ln(4)},2);
+  \draw[edge,domain=0:4.45,samples=90]
+    plot (\x,{8*exp(-\x/2)});
+  \draw[spoke,->] (0,0)--(4.72,0) node[right,inner sep=2pt] {$y$};
+  \draw[spoke] (0,0)--(0,8.28);
+  \foreach \j in {2,4,6,8}
+    \node[left,inner sep=2pt] at (0,\j) {$\j$};
+  \node[anchor=west,inner sep=0pt] at (0,8.85) {Useful slides};
+  \node[inner sep=1pt] at (3.20,6.20) {$8e^{-\frac{y}{2}}$};
+
+  % A whole row measures one logarithmic cost.
+  \draw[accentedge] (0,1.50)--({2*ln(4)},1.50);
+  \draw[draw=accent,line width=.65pt]
+    ({2*ln(4)},1.50)--(3.05,2.25)--(3.53,2.25);
+  \node[text=accent,inner sep=1pt] at (3.53,3.38)
+    {$\log\frac{U_2}{8}=\log16$};
+
+  % At this height precisely two rows are present.
+  \draw[accentbar] ({ln(8)},0)--({ln(8)},2);
+  \node[accentpoint] at ({ln(8)},2) {};
+  \node[below,inner sep=3pt] at ({ln(8)},0) {$\log 8$};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}{.48\linewidth}\small
-Here $k=8$. Row $i$ from the bottom has length $\log(U_i/8)$, so
-the eighth has length zero. The vertical segment at $y=\log8$ meets two
-rows. Precisely the first two slides work at $\tau=\frac1{16}$.
+\begin{minipage}[c]{.47\linewidth}
+\small
+With $k=8$, \mbox{$\log\frac{U_i}{8}=2\log\frac{8}{i}$} gives the row lengths.
+The $\log64$ allowance per slide is separate.
+Row $8$ has length zero.
+
+\smallskip
+At $y=\log8$, the column has height $\lfloor\sqrt8\rfloor=2$.
+Since $\tau=\frac{1}{2}e^{-y}$, this is $\tau=\frac{1}{16}$.
 \end{minipage}
 \end{drawing}
 
 \topic{grid}{Returning to the equal grid}
 \lead{Returning to the grid.}
-Record each strip by the square $I\times J$ of its endpoint pairs.
-Its section is $\pi_t(I\times J)$, where $\pi_t(x,y)=(1-t)x+ty$. Write $P$
-also for the union of the squares. On the rising diagonal of each
-square of side $d$ spread mass $d$ uniformly.
+Represent each strip by its endpoint square $I\times J$, with section
+\mbox{$\pi_t(I\times J)$} for $\pi_t(x,y)=(1-t)x+ty$. Write $P$ also for their union.
+Put uniform mass $d$ on the rising diagonal of each square of side $d$.
+Its marginals are length on both sides.
 
-The marginals are uniform. Each row and column of the $n$-grid has
-mass $\frac1n$, so $j$ rows meet at least $j$ columns in cells of positive
-mass. Hall's theorem \cite{Hall} selects a permutation of such cells.
-Each selected cell meets $P$, so its projection, of length $\frac1n$,
-lies within $\frac1n$ of $\pi_t P$. This adds at most $\frac2n$ per old interval.
-Since $\log N<7k$, choosing $k=\lfloor\frac{\log n}{14}\rfloor$ for large
-$n$ gives $N\le\sqrt n$ and
+Any $j$ rows of the $n$-grid therefore have mass $\frac{j}{n}$ and meet
+at least $j$ columns in cells of positive mass.
+Hall's theorem \cite{Hall} selects one such cell per row and column.
+Its section lies in $\pi_tP+[-\frac{1}{n},\frac{1}{n}]$, since it meets $P$.
+Thickening the at most $N$ old intervals adds at most $\frac{2N}{n}$.
+Take $k=\lfloor\frac{\log n}{14}\rfloor$ for large $n$.
+Then $\log N<7k$ gives $N\le\sqrt n$ and
 \[
    \alpha(n)\le\alpha_{\perm}(n)\le A(P)+\frac{2N}{n}
-       \lesssim \frac1k+\frac1{\sqrt n}\lesssim\frac1{\log n}.
+       \lesssim \frac{1}{k}+\frac{1}{\sqrt n}\lesssim\frac{1}{\log n}.
 \]
 For bounded $n$ use $\alpha_{\perm}(n)\le1$. This proves Theorem~\ref{thm:area}.\hfill\(\square\)
 
 \newpage
 
 \passage{favard}{Two full shadows and the oblique directions}
-A permutation $\sigma$ gives $n$ squares, one in each row and column.
-Write $P_\sigma$ for their union. Both coordinate projections fill
-$[0,1]$. How short can we make all the others?
+Let $P_\sigma$ be the union of the $n$ squares of
+$\sigma\in\mathfrak S_n$, one per row and column. Its coordinate shadows
+fill $[0,1]$. How short can the others be?
 
 \begin{drawing}
 \begin{tikzpicture}[plate,x=1pt,y=1pt]
-  \begin{scope}[x=67pt,y=67pt]
-   \node at (.5,1.20) {Four strips};
-   \foreach \i/\j in {0/2,1/3,2/0,3/1}{
-     \path[fill=diagrampale,draw=diagramgray,line width=.46pt]
-         (\i/4,0)--++(.25,0)--({(\j+1)/4},1)--(\j/4,1)--cycle;
-   }
-   \foreach \i/\j in {0/2,1/3,2/0,3/1}{
-     \draw[spoke] (\i/4,0)--(\j/4,1) ({(\i+1)/4},0)--({(\j+1)/4},1);
-   }
-   \draw[spoke] (0,0) rectangle (1,1);
-   \draw[guide,dashed] (0,.5)--(1,.5);
-   \draw[bar] (.25,.5)--(.75,.5);
-   \node[left=1pt] at (0,.5) {$t=\frac12$};
-  \end{scope}
-  \begin{scope}[shift={(135,0)},x=67pt,y=67pt]
-    \node at (.5,1.20) {Their endpoint pairs};
-    \draw[step=.25,guide] (0,0) grid (1,1);
-    \foreach \i/\j in {0/2,1/3,2/0,3/1}
-      \path[fill=diagrampale,draw=diagramink,line width=.63pt] (\i/4,\j/4) rectangle ++(.25,.25);
+  \begin{scope}[shift={(28,0)},x=72pt,y=72pt]
+    \node[inner sep=1pt] at (.5,1.18) {Strips};
+    \foreach \i/\j in {0/2,1/3,2/0,3/1}{
+      \path[fill=diagramlight,draw=diagramguide,line width=.48pt]
+        (\i/4,0)--({(\i+1)/4},0)--
+        ({(\j+1)/4},1)--(\j/4,1)--cycle;
+    }
+    % One strip: I=[0,1/4], J=[1/2,3/4].
+    \path[fill=accentlight,draw=accent,line width=.95pt]
+      (0,0)--(.25,0)--(.75,1)--(.5,1)--cycle;
     \draw[spoke] (0,0) rectangle (1,1);
-    \node[below,inner sep=2.2pt] at (.5,0) {$x$};
-    \node[left,inner sep=2pt] at (0,.5) {$y$};
+    \draw[accentbar] (0,0)--(.25,0) (.5,1)--(.75,1);
+    \node[text=accent,below,inner sep=2pt] at (.125,0) {$I$};
+    \node[text=accent,anchor=west,inner sep=2pt] at (.77,1) {$J$};
+    \draw[guide,dash pattern=on 2pt off 1.8pt] (0,.5)--(1,.5);
+    \draw[bar] (.25,.5)--(.75,.5);
+    \draw[accentbar] (.25,.5)--(.5,.5);
+    % Diamonds identify the selected section endpoints even in grayscale.
+    \foreach \sx/\sy in {.25/.5,.5/.5}
+      \path[fill=accent]
+        (\sx,{\sy+.034})--({\sx+.034},\sy)--
+        (\sx,{\sy-.034})--({\sx-.034},\sy)--cycle;
+    \node[point] at (.75,.5) {};
+    \node[left,inner sep=3pt] at (0,.5) {$t=\frac{1}{2}$};
   \end{scope}
-  \begin{scope}[shift={(270,0)},x=67pt,y=67pt]
-    \node at (.5,1.20) {The diagonal shadow};
+
+  \draw[spoke,->] (123,36)--(156,36);
+  \node[inner sep=1pt] at (139.5,53) {endpoints};
+
+  \begin{scope}[shift={(180,0)},x=72pt,y=72pt]
+    \node[inner sep=1pt] at (.5,1.18) {Endpoint squares};
+    \draw[step=.25,guide,line width=.35pt] (0,0) grid (1,1);
     \foreach \i/\j in {0/2,1/3,2/0,3/1}
-       \path[fill=diagramlight,draw=diagramguide,line width=.48pt] (\i/4,\j/4) rectangle ++(.25,.25);
+      \path[fill=diagrampale,draw=diagramgray,line width=.55pt]
+        (\i/4,\j/4) rectangle ++(.25,.25);
+    \path[fill=accentpale,draw=accent,line width=.95pt]
+      (0,.5) rectangle (.25,.75);
+    \foreach \sx/\sy in {0/.5,.25/.75}
+      \path[fill=accent]
+        (\sx,{\sy+.034})--({\sx+.034},\sy)--
+        (\sx,{\sy-.034})--({\sx-.034},\sy)--cycle;
     \draw[spoke] (0,0) rectangle (1,1);
-    \draw[diagramgray,dashed,line width=.58pt] (0,.5)--(.5,0) (.5,1)--(1,.5);
+    \node[below,inner sep=2pt] at (.5,0) {$x$};
+    \node[left,inner sep=4pt] at (0,.5) {$y$};
+  \end{scope}
+
+  \draw[spoke,->] (275,36)--(308,36);
+  \node[inner sep=1pt] at (291.5,53) {$\theta=\frac{\pi}{4}$};
+
+  \begin{scope}[shift={(332,0)},x=72pt,y=72pt]
+    \node[inner sep=1pt] at (.5,1.18) {Orthogonal shadows};
+    \foreach \i/\j in {0/2,1/3,2/0,3/1}
+      \path[fill=diagramlight,draw=diagramguide,line width=.40pt]
+        (\i/4,\j/4) rectangle ++(.25,.25);
+    \path[fill=accentlight,draw=accent,line width=.65pt]
+      (0,.5) rectangle (.25,.75);
+    \draw[spoke] (0,0) rectangle (1,1);
     \draw[guide] (0,0)--(1,1);
+    \draw[guide,dash pattern=on 2pt off 1.8pt]
+      (.5,1)--(1,.5);
+    % Perpendicular projection of the two extremal corners of the red square.
+    \draw[draw=accent,line width=.65pt,
+      dash pattern=on 2pt off 1.8pt,->,shorten >=2pt]
+      (0,.5)--(.25,.25);
+    \draw[draw=accent,line width=.65pt,
+      dash pattern=on 2pt off 1.8pt,->,shorten >=2pt]
+      (.25,.75)--(.5,.5);
     \draw[bar] (.25,.25)--(.75,.75);
-    \node[point] at (.25,.25) {};
+    \draw[accentbar] (.25,.25)--(.5,.5);
+    \foreach \sx/\sy in {.25/.25,.5/.5}
+      \path[fill=accent]
+        (\sx,{\sy+.034})--({\sx+.034},\sy)--
+        (\sx,{\sy-.034})--({\sx-.034},\sy)--cycle;
     \node[point] at (.75,.75) {};
   \end{scope}
 \end{tikzpicture}\par\smallskip
-Exchange the two halves. Projecting $(x,y)$ onto the diagonal gives $(s,s)$,
-where $s=\frac{x+y}{2}$.\par
-The values of $s$ fill $[\frac14,\frac34]$, exactly the section on the left.
+The crimson strip has $I=[0,\frac{1}{4}]$ and $J=[\frac{1}{2},\frac{3}{4}]$,
+so its section is $\pi_{\frac{1}{2}}(I\times J)=[\frac{1}{4},\frac{1}{2}]$.
+Diamonds identify corresponding points. Projection sends $(x,y)$ to $(s,s)$,
+where $s=\frac{x+y}{2}$ and $p_{\frac{\pi}{4}}(x,y)=\sqrt2\,s$.
+The full section $[\frac{1}{4},\frac{3}{4}]$ therefore has shadow length $\frac{\sqrt2}{2}$.
 \end{drawing}
 
 \noindent
-Put $p_\theta(x,y)=x\cos\theta+y\sin\theta$,
-$s_\theta=|\cos\theta|+|\sin\theta|$, $t=|\sin\theta|/s_\theta$ and
-$\rho_\theta=\min(t,1-t)$. In the first quadrant $p_\theta=s_\theta\pi_t$.
-In the second, $p_\theta=\sin\theta-s_\theta\pi_t\circ R$ with
-$R(x,y)=(x,1-y)$. Since $|d\theta/dt|=s_\theta^2$, the Favard length is
+Put $p_\theta(x,y)=x\cos\theta+y\sin\theta$ and
+$\ell_Q(t)=|\pi_t Q|$. With $s_\theta=|\cos\theta|+|\sin\theta|$,
+$t=\frac{|\sin\theta|}{s_\theta}$ and $\rho_\theta=\min(t,1-t)=\tau$,
+we have $p_\theta=s_\theta\pi_t$ in the first quadrant and
+$p_\theta=\sin\theta-s_\theta{\pi_t\circ R}$ in the second, where the
+top reflection is $R(x,y)=(x,1-y)$. Since $\left|\frac{d\theta}{dt}\right|=s_\theta^2$,
 \begin{equation}\label{fav}
  \Fav(K)=\int_0^\pi |p_\theta K|\,d\theta
    =\sum_{Q=K,RK}\int_0^1 g(t)\ell_Q(t)\,dt,\qquad
- g(t)=s_\theta^3=[t^2+(1-t)^2]^{-3/2},
+ g(t)=[t^2+(1-t)^2]^{-\frac{3}{2}}.
 \end{equation}
-where $\ell_Q(t)=|\pi_t Q|$.
 
-For any permutation the shadow length tends to one near either axis.
-To discount directions close to the axes, take a nondecreasing
-$b:(0,\frac12]\to[0,1]$ and put
+Near the axes $|p_\theta P_\sigma|\to1$. Discount them by a nondecreasing
+\mbox{$b:(0,\frac{1}{2}]\to[0,1]$}:
 \[
  M_b(K)=\sup_{\rho_\theta>0}b(\rho_\theta)|p_\theta K|,\qquad
- I_b(\delta)=\int_\delta^{1/2} b(r)\,\frac{dr}{r},\qquad
+ I_b(\delta)=\int_\delta^{\frac{1}{2}} b(r)\,\frac{dr}{r},\qquad
  K_\delta=K+[-\delta,\delta]^2 .
 \]
 \principalresult
 \begin{theorem}[Sharp projection bounds]\label{thm:profile}
 Among compact $K\subset[0,1]^2$ with at least one full coordinate
-projection, for $0<\delta<\frac12$,
+projection, for $0<\delta<\frac{1}{2}$,
 \begin{equation}\label{law}
  \inf_K\bigl[\Fav(K_\delta)+M_b(K_\delta)\bigr]
-       \asymp \frac{1+I_b(\delta)}{\log(1/\delta)} .
+       \asymp \frac{1+I_b(\delta)}{\log\frac{1}{\delta}} .
 \end{equation}
 One set $S=S_b$ attains this order for every $\delta$, with
-$\Fav(S_\delta)\asymp\frac1{\log(1/\delta)}$.
+$\Fav(S_\delta)\asymp\frac{1}{\log\frac{1}{\delta}}$.
 Both coordinate projections of $S$ fill $[0,1]$ and every oblique
 projection has length zero. Moreover $\mathcal H^1(S)=1$, and
 $\mu=\mathcal H^1|_S$ has uniform coordinate marginals and satisfies
@@ -510,18 +672,18 @@ $\mu(B(z,r))\asymp r$ for $z\in S$, $0<r\le\diam S$.
 
 On the equal grid, for every $n\ge2$,
 \begin{equation}\label{gridlaw}
- \min_{\sigma\in S_n}\bigl[\Fav(P_\sigma)+M_b(P_\sigma)\bigr]
-     \asymp \frac{1+I_b(1/n)}{\log n}.
+ \min_{\sigma\in\mathfrak S_n}\bigl[\Fav(P_\sigma)+M_b(P_\sigma)\bigr]
+     \asymp \frac{1+I_b(\frac{1}{n})}{\log n}.
 \end{equation}
-Here too we can keep $\Fav(P_\sigma)\lesssim\frac1{\log n}$.
+Here too we can keep $\Fav(P_\sigma)\lesssim\frac{1}{\log n}$.
 All comparison constants are absolute.
 \end{theorem}
 
-Thus the joint minimum is $O_b(\frac1{\log n})$ exactly when
-$\int_0^{1/2} b(r)\,\frac{dr}{r}<\infty$.
-Any power $r^\alpha$, $\alpha>0$, works. But $b(r)=\frac1{1-\log r}$ gives
-$I_b(1/n)=\log\frac{1+\log n}{1+\log2}$. Even $M_b$ alone then has minimum of
-order $\frac{\log\log n}{\log n}$.
+The joint grid minimum is $O_b(\frac{1}{\log n})$ exactly when
+$\int_0^{\frac{1}{2}} b(r)\,\frac{dr}{r}<\infty$. Every power
+$b(r)=r^\alpha$, $\alpha>0$, works. For $b(r)=\frac{1}{1-\log r}$,
+$I_b(\frac{1}{n})=\log\frac{1+\log n}{1+\log2}$, so even $M_b$ alone
+has minimum of order $\frac{\log\log n}{\log n}$.
 
 
 \newpage
@@ -530,69 +692,69 @@ order $\frac{\log\log n}{\log n}$.
 Mattila proved the logarithmic lower bound for sets of positive
 one-dimensional Hausdorff content \cite{Mattila,CSS}. Chang, Shmerkin
 and Suomala attained it with Ahlfors regular random sets \cite{CSS}.
-Their Theorem~A.1 explains why we vary the widths. For nested $L$-adic
-patterns with one square per column at every level, the Favard length at
-level $j$ is at least $c_L\frac{\log j}{j}$. At $n=L^j$ this is a factor of order
-$\log\log n$ above our target.
-For prescribed projections see \cite{Visibility,CS}.
+For nested $L$-adic patterns with one square per column at every level,
+their Theorem~A.1 gives Favard length at least
+$c_L\frac{\log j}{j}$ at level $j$. At $n=L^j$, the bound exceeds our
+target by a factor of order $\log\log n$, so we vary the widths.
+For prescribed visible directions and projected measures, see
+\cite{Visibility} and \cite{CS}, respectively.
 
 \lead{The lower bound.}
-On the bottom
-half of the square, $b(t)\ell(t)\le M_b$ and $tV(t)\ge\frac14$. Hence
-\eqref{budget} on $[1/n,\frac12]$ gives
+For a permutation put $\ell=\ell_{P_\sigma}$ and $M_b=M_b(P_\sigma)$.
+On $0<t\le\frac{1}{2}$, we have $b(t)\ell(t)\le M_b$ and $tV(t)\ge\frac{1}{4}$. Hence
+\eqref{budget} on $[\frac{1}{n},\frac{1}{2}]$ gives
 \[
- I_b(1/n)\le 4M_b\int_{1/n}^{1/2}\frac{V(t)}{\ell(t)}\,dt
+ I_b(\frac{1}{n})\le 4M_b\int_{\frac{1}{n}}^{\frac{1}{2}}\frac{V(t)}{\ell(t)}\,dt
            \lesssim M_b\log n.
 \]
-Together with $g\ge1$ in \eqref{fav} and Theorem~\ref{thm:area} this proves
-the grid lower bound.
+Since $g\ge1$ in \eqref{fav}, the area bound in Theorem~\ref{thm:area}
+also gives $\Fav(P_\sigma)\gtrsim\frac{1}{\log n}$.
 
-For a compact set with full horizontal projection take
-$n=\lceil1/\delta\rceil$. Select one grid square meeting $K$ in every
-column. These squares lie in $K_\delta$ and give precisely the free-top
-case of \eqref{budget}. For $M_b$ integrate from $\delta$ to $\frac12$,
-and for $\Fav$ use $g\ge1$. This proves the lower half of \eqref{law},
-also for a full vertical projection by transposition.
+For compact $K$ with full horizontal projection, set
+$n=\lceil\frac{1}{\delta}\rceil$ and choose one grid square meeting $K$ per column.
+These lie in $K_\delta$ and have equal bottom widths and possibly repeated
+tops, so apply the free-top case of \eqref{budget}.
+Integrate on $[\delta,\frac{1}{2}]$ for $M_b$ and use $g\ge1$ for $\Fav$.
+Transposition gives the bound for a full vertical projection.
 
-In fact a horizontal projection of length $m>0$ gives the same lower
-bound times $m$. If $d$ columns are occupied, their total width is
-$q=d/n\ge m$. Closing the gaps between them increases the integral of
-$\frac1{y-x}$ over pairs $x<y$ in distinct columns, which is the right
-side of \eqref{cross} summed over pairs. By rescaling, this integral is
-at most $q\log d$. Now $\int Z^2\,dx\ge q^2/\ell$, so
-$\int_0^1(q/\ell-1)\frac{dt}{2t}\le\log d$. Apply the same two estimates
-to $\ell/q$.
+A horizontal projection of length $m>0$ gives the same lower bound
+times $m$. For $d$ occupied columns put $q=\frac{d}{n}\ge m$.
+Closing their gaps increases the integral of $\frac{1}{y-x}$ over
+$x<y$ in distinct columns to $q\log d$, by scaling.
+Now $\int Z\,dx=q$ and $\int Z^2\,dx\ge\frac{q^2}{\ell}$, so
+\eqref{cross} gives $\int_0^1(\frac{q}{\ell}-1)\frac{dt}{2t}\le\log d$.
+Apply the same two estimates to the normalized length $\frac{\ell}{q}$.
 
 \lead{The upper bound.}
-Read the staircase on page~\pageref{stair} in reverse.
-Prescribe the number of useful slides at each height, then read off the widths.
+Read the staircase on page~\pageref{stair} backwards:
+the required number of useful slides at each height determines their widths.
 
-Take any nondecreasing $v:(0,\frac12]\to[0,1]$ with
-$\int_0^{1/2}v(r)\frac{dr}{r}\le1$. For $w(r)=\max\{v(r),\sqrt{2r}\}$
-and each integer $k\ge2$ we seek a pattern $Q$ with
+Call a nondecreasing $v:(0,\frac{1}{2}]\to[0,1]$ admissible if
+$\int_0^{\frac{1}{2}}v(r)\frac{dr}{r}\le1$.
+For $w(r)=\max\{v(r),\sqrt{2r}\}$ and integers $k\ge2$, seek a pattern $Q$ with bounds uniform in $v$:
 \begin{equation}\label{block}
  \log N(Q)\lesssim k,\qquad
- \Fav(Q)+M_w(Q)\lesssim\frac1k,\qquad
- \diam Q\le1+\frac1{k^2}.
+ \Fav(Q)+M_w(Q)\lesssim\frac{1}{k},\qquad
+ \diam Q\le1+\frac{1}{k^2}.
 \end{equation}
 Here $\sqrt{2r}$ controls the average, $v$ the individual directions. The
 diameter bound will give the compact set its exact length.
 
 At distance $r$ from the nearer edge ask for $c(r)=\lfloor kw(r)\rfloor$
-useful slides. Row $i$ of the staircase must extend as far as the
-last column needing $i$ slides. Choose
+useful slides. Row $i$ must reach every column needing at least $i$ slides. Choose
 \[
   Y_i=\int_{\{r:\,c(r)\ge i\}}\frac{dr}{r},\qquad
   U_i=8e^{Y_i}\qquad (1\le i\le k).
 \]
-If $i\le c(r)$ then the whole interval $[r,\frac12]$ needs slide $i$,
-by monotonicity. Hence $Y_i\ge\log\frac1{2r}$ and $rU_i\ge4$. Counting
+If $i\le c(r)$ then the whole interval $[r,\frac{1}{2}]$ needs slide $i$,
+by monotonicity. Hence $Y_i\ge\log\frac{1}{2r}$ and $rU_i\ge4$. Counting
 the same area by columns gives
 \begin{equation}\label{price}
  \sum_{i=1}^k\log\frac{U_i}{8}
- =\int_0^{1/2}c(r)\,\frac{dr}{r}\le3k .
+ =\int_0^{\frac{1}{2}}c(r)\,\frac{dr}{r}\le3k .
 \end{equation}
-Indeed $w\le v+\sqrt{2r}$ and $\int_0^{1/2}\sqrt{2r}\,\frac{dr}{r}=2$. Thus $\log N\le k\log64+3k<8k$.
+Indeed $w\le v+\sqrt{2r}$ and $\int_0^{\frac{1}{2}}\sqrt{2r}\,\frac{dr}{r}=2$,
+so every path has $\log N(P_k)\le k\log64+3k<8k$.
 The same $\frac{dr}{r}$ that limits the overlap in \eqref{budget} counts
 the cost of creating it here.
 
@@ -600,16 +762,14 @@ the cost of creating it here.
 \newpage
 
 \passage{paths}{One pattern for all heights}
-By the reciprocal estimate on page~\pageref{stair}, at each fixed height
-$\E[w(\tau)\ell_P(t)]\lesssim\frac1k$.
-For area we could simply integrate. Now we need one pattern that works
-at \emph{every} height.
+At each fixed height the reciprocal estimate on page~\pageref{stair}
+gives $\E[w(\tau)\ell_P(t)]\lesssim\frac{1}{k}$.
+We average $k$ independent paths and choose a list satisfying the bound
+at every mesh height, then pack it into one square.
 
-Fix $t$ and write $X_i$ for the length after $i$ steps. The first
-$c=c(\tau)$ steps are useful. Half of them bring the mean down to
-$O(\frac1{1+c})$. We use the rest to estimate the chance that a long
-section survives. An exponential estimate will let us test exponentially
-many heights.
+For one path put $X_i=\ell_{P_i}(t)$. The first $c=c(\tau)$ steps
+are useful. Half reduce the mean to $O(\frac{1}{1+c})$.
+The rest give an exponential estimate for testing exponentially many heights.
 
 For successive lengths $X,Y$ in a useful step, $Y\le X$ and
 $\E(Y\mid X)\le X(1-aX)$. Hence for any $j\ge0$,
@@ -617,278 +777,327 @@ $\E(Y\mid X)\le X(1-aX)$. Hence for any $j\ge0$,
  \E\bigl(Y e^{a(j+1)Y}\mid X\bigr)
  \le X(1-aX)e^{a(j+1)X}\le Xe^{ajX}.
 \]
-Put $h=\lfloor c/2\rfloor$. Apply this with $j=0,\ldots,h-1$ on the
-last $h$ steps leading to $X_c$. Since $e^z\le1+ze^z$ for $z\ge0$,
+Put $h=h(t)=\lfloor\frac{c}{2}\rfloor$. Iterating backwards over
+the last $h$ useful steps gives $\E(X_c e^{ahX_c})\le\E X_{c-h}$.
+Since $X_k\le X_c$ and $e^z\le1+ze^z$ for $z\ge0$,
 \[
-  \E e^{ah X_k}\le \E e^{ah X_c}\le1+ah\,\E(X_c e^{ah X_c})
-       \le1+ah\,\E X_{c-h}\le1+\frac{ah}{1+a(c-h)}\le2 .
+ \E e^{ahX_k}\le1+ah\,\E X_{c-h}
+       \le1+\frac{ah}{1+a(c-h)}\le2 .
 \]
 
 \lead{From one height to all heights.}
-Take $k$ independent paths and write $\bar\ell$ for their mean section
-length. At a fixed $t$ the exponential of the sum is a product of independent
-factors. Summing over $J$ interior mesh points gives
+Each path has at most $B_k=e^{8k}$ intervals, with endpoints of speed
+at most one. Let $\mathcal T$ be the interior points of a uniform grid
+of $[0,1]$ containing $\frac{1}{2}$, with spacing at most $\frac{1}{kB_k}$ and
+$J=|\mathcal T|=O(kB_k)$.
+Take $k$ independent paths and let $\bar\ell$ be the arithmetic mean
+of their section lengths. Independence gives
 \[
- \E\sum_{t\ \mathrm{in\ the\ mesh}}\exp(ak h(t)\bar\ell(t))\le J\,2^k.
+ \E\sum_{t\in\mathcal T}\exp(ak h(t)\bar\ell(t))\le J\,2^k.
 \]
-For some list each term is at most $J\,2^k$. Thus on the mesh
-$ah(t)\bar\ell(t)\le\log2+\frac{\log J}k$. Since $kw(\tau)<2(h(t)+1)$
-and $\bar\ell\le1$, we get $w(\tau)\bar\ell(t)\lesssim\frac1k$ if $\log J=O(k)$.
+Choose a list whose sum is at most $J\,2^k$. Each term gives
+$ah(t)\bar\ell(t)\le\log2+\frac{\log J}{k}$.
+Since $kw(\tau)<2(h(t)+1)$, $\bar\ell\le1$ and $\log J=O(k)$,
+we get $w(\tau)\bar\ell(t)\lesssim\frac{1}{k}$ on $\mathcal T$.
 
-There are at most $B=e^{8k}$ intervals per path, with endpoints of speed
-at most one. Hence $\bar\ell$ is $2B$-Lipschitz. Take a uniform mesh with
-spacing at most $\frac1{kB}$ containing $\frac12$, with $J=O(kB)$. Round
-\emph{towards the middle}. The weight can only increase, even at a jump of $v$,
-and $\bar\ell$ changes by at most $\frac2k$. We have proved
+Since $\bar\ell$ is $2B_k$-Lipschitz, rounding an interior height
+\emph{towards the middle} to the next mesh point changes $\bar\ell$
+by at most $\frac{2}{k}$. The weight can only increase, even at a jump
+of $v$, so
 \begin{equation}\label{list}
-                  w(\tau)\bar\ell(t)\lesssim\frac1k
+                  w(\tau)\bar\ell(t)\lesssim\frac{1}{k}
                      \qquad(0<t<1).
 \end{equation}
-\lead{Putting the list in the square.}
+\lead{Packing the paths.}
 On the $2k$-grid match column $j$ to row $j+k$ modulo $2k$.
 Insert the list in order in each half to get $V$. Each path occurs
-twice at scale $\frac1{2k}$, so $\ell_V\le\bar\ell$.
+twice at scale $\frac{1}{2k}$, so $\ell_V\le\bar\ell$.
 
 \begin{drawing}
-\begin{minipage}{.26\linewidth}
+\begin{minipage}[c]{.265\linewidth}
 \centering
-\begin{tikzpicture}[plate,x=87pt,y=87pt]
-  \path[fill=diagramlight] (0,.375)--(.375,0)--(.625,0)--(1,.375)--(1,.625)
-    --(.625,1)--(.375,1)--(0,.625)--cycle;
-  \draw[step=.125,guide,line width=.27pt] (0,0) grid (1,1);
+\begin{tikzpicture}[plate,x=90pt,y=90pt]
+  \draw[step=.125,guide,line width=.28pt] (0,0) grid (1,1);
   \foreach \i in {0,...,7}{
-    \pgfmathtruncatemacro{\j}{mod(\i+4,8)}
-    \pgfmathtruncatemacro{\l}{mod(\i,4)+1}
-    \path[fill=diagrampale,draw=diagramink,line width=.46pt] (\i/8,\j/8) rectangle ++(.125,.125);
-    \node[font=\scriptsize,inner sep=0pt] at ({(\i+.5)/8},{(\j+.5)/8}) {$\l$};
+    \pgfmathtruncatemacro{\row}{mod(\i+4,8)}
+    \pgfmathtruncatemacro{\lab}{mod(\i,4)+1}
+    \ifnum\lab=2
+      \path[fill=accentpale,draw=accent,line width=.80pt]
+        (\i/8,\row/8) rectangle ++(.125,.125);
+      \node[text=accent,font=\small\bfseries,inner sep=0pt]
+        at ({(\i+.5)/8},{(\row+.5)/8}) {\lab};
+    \else
+      \path[fill=diagrampale,draw=diagramink,line width=.52pt]
+        (\i/8,\row/8) rectangle ++(.125,.125);
+      \node[font=\small,inner sep=0pt]
+        at ({(\i+.5)/8},{(\row+.5)/8}) {\lab};
+    \fi
   }
   \draw[spoke] (0,0) rectangle (1,1);
-  \draw[edge] (0,.375)--(.375,0) (.625,0)--(1,.375)
-    (1,.625)--(.625,1) (.375,1)--(0,.625);
-  \draw[diagramink,line width=.58pt,dash pattern=on 2.5pt off 1.8pt] (0,.625)--(1,.375);
-  \node[point] at (0,.625) {};
-  \node[point] at (1,.375) {};
+  \node[below,inner sep=3pt] at (.5,0) {$k=4$, cell side $\frac{1}{8}$};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}{.71\linewidth}\normalsize
-For $k=4$ the numbers label the paths.
-Every chosen square lies in
-$|x-\frac12|+|y-\frac12|\le\frac12+\frac1{2k}$.
-Thus two points have absolute coordinate differences $d,e\le1$
-with $d+e\le1+\frac1k$. Moving as much of the sum as possible into
-one coordinate gives $d^2+e^2\le1+\frac1{k^2}$. The dashed segment
-realizes equality for the outer squares.
+\begin{minipage}[c]{.305\linewidth}
+\centering
+\begin{tikzpicture}[plate,x=90pt,y=90pt]
+  \draw[guide] (0,0) rectangle (1,1);
+  \path[fill=diagramlight,draw=diagramgray,line width=.65pt]
+    (0,.375)--(.375,0)--(.625,0)--(1,.375)--(1,.625)--
+    (.625,1)--(.375,1)--(0,.625)--cycle;
+  % This is a diameter witness for the outer squares, not a path edge.
+  \draw[accentedge,dash pattern=on 3pt off 1.8pt]
+    (0,.625)--(1,.375);
+  \node[accentpoint] at (0,.625) {};
+  \node[accentpoint] at (1,.375) {};
+  \draw[guide] (1,.375)--(1.13,.375) (1,.625)--(1.13,.625);
+  \draw[draw=accent,line width=.65pt,<->]
+    (1.10,.375)--(1.10,.625);
+  \node[text=accent,anchor=west,inner sep=1.5pt]
+    at (1.14,.5) {$\frac{1}{4}$};
+  \draw[guide] (0,0)--(0,-.10) (1,0)--(1,-.10);
+  \draw[spoke,<->] (0,-.075)--(1,-.075);
+  \node[below,inner sep=1pt] at (.5,-.075) {$1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.395\linewidth}
+\small\raggedright
+Numbers label paths. In $[0,1]^2$, the octagon is
+\mbox{$|x-\frac{1}{2}|+|y-\frac{1}{2}|\le\frac{1}{2}+\frac{1}{2k}$}.
+For absolute coordinate differences, $d,e\le1$ and $d+e\le1+\frac{1}{k}$.
+Thus $d^2+e^2\le1+\frac{1}{k^2}$.
+The marked displacement $(1,-\frac{1}{4})$ has length $\frac{\sqrt{17}}{4}$,
+the diameter of the outer squares.
 \end{minipage}
 \end{drawing}
 
 \noindent
-It remains to deal with the second quadrant. In endpoint coordinates
+For the second quadrant, use insertion once more. In endpoint coordinates
 $D\star P$ replaces each square of $D$ by a scaled copy of $P$. Thus
 for every linear projection $p$,
 \begin{equation}\label{insert}
          |p(D\star P)|\le\min\{|pD|,|pP|\}.
 \end{equation}
-The first bound follows from inclusion, the second by adding the lengths
-of the copies.
+Inclusion gives the first bound. For the second, add the projected
+lengths of the copies, whose scales sum to one.
 
 \newpage
 
 \passage{limit}{One compact set at every scale}
-Put $Q=V\star RV$. Apply \eqref{insert} to the outer pattern $V$ in the
-first quadrant and to the inner pattern $RV$ in the second. In either
-case $|p_\theta Q|\le s_\theta\bar\ell(t)$. Thus \eqref{list} gives
-$M_w(Q)\lesssim\frac1k$ and, since $w(r)\ge\sqrt{2r}$,
-$\Fav(Q)\lesssim\frac1k$. Now $Q\subset V$ and $N(Q)\le(2kB)^2$ give~\eqref{block}.
+Set $Q=V\star RV$. Since $RQ=RV\star V$, \eqref{insert} gives
+$\ell_Q,\ell_{RQ}\le\ell_V\le\bar\ell$.
+Hence $|p_\theta Q|\le s_\theta\bar\ell(t)$ in both quadrants.
+Equation~\eqref{list} gives $M_w(Q)\lesssim\frac{1}{k}$.
+The bound $w(r)\ge\sqrt{2r}$ makes $\frac{1}{w(\tau)}$ integrable,
+so \eqref{fav}, with bounded $g$, gives $\Fav(Q)\lesssim\frac{1}{k}$.
+Since $Q\subset V$ and $N(Q)\le(2kB_k)^2$, \eqref{block} follows.
 
 \lead{One set for every scale.}
-We can now return to $b$. Its integral against $\frac{dr}{r}$ may
-diverge at zero. At depth $k=2^j$, $j\ge1$, truncate it at $e^{-k}$
-and divide by its cost, allowing one extra unit for the average. Put
+The integral of $b$ against $\frac{dr}{r}$ may diverge at zero.
+At depth $k=2^j$, $j\ge1$, cut it off below $e^{-k}$ and normalize:
+
 \[
  A_k=1+I_b(e^{-k}),\qquad
- v_k(r)=\frac{b(r)}{A_k}\,{\bf1}_{[e^{-k},1/2]}(r).
+ v_k(r)=\frac{b(r)}{A_k}\,{\bf1}_{[e^{-k},\frac{1}{2}]}(r).
 \]
-Now $\int_0^{1/2}v_k(r)\frac{dr}{r}=1-\frac1{A_k}$. Call the pattern
-in \eqref{block} for this choice $Q_j$. Above the cutoff, $b=A_k v_k$.
+Then $0\le v_k\le1$ and $\int_0^{\frac{1}{2}}v_k(r)\frac{dr}{r}=1-\frac{1}{A_k}\le1$.
+Call the pattern in \eqref{block} for this choice $Q_j$.
+Above the cutoff, $b=A_k v_k$.
 Below it, monotonicity gives $(k-\log2)b(r)\le I_b(e^{-k})$.
 As every shadow has length at most $\sqrt2$, we obtain
 \[
-           \Fav(Q_j)\lesssim\frac1k,\qquad
+           \Fav(Q_j)\lesssim\frac{1}{k},\qquad
            M_b(Q_j)\lesssim\frac{A_k}{k}.
 \]
 
-Start with $T_0=[0,1]^2$. Put $T_j=T_{j-1}\star Q_j$ and
-$S=\bigcap_j T_j$. Every vertical or horizontal line through the unit
-square meets each stage, hence meets $S$ by compactness. Also
-$\sqrt{2\rho_\theta}|p_\theta S|\lesssim\frac1k$ for every $j$ by
-\eqref{insert} and \eqref{block}. Thus every oblique projection is null.
+Set $T_0=[0,1]^2$, $T_j=T_{j-1}\star Q_j$ and $S=\bigcap_j T_j$.
+Every vertical or horizontal line through the unit square meets the
+nested compact stages, so it meets $S$. For every $j$,
+\eqref{insert} and \eqref{block} give
+$\sqrt{2\rho_\theta}|p_\theta S|\lesssim\frac{1}{k}$.
+Every oblique projection is therefore null.
 
-Here is why we doubled $k$. The earlier depths sum to less than $k$.
-Since the numbers of squares multiply, \eqref{block} gives
+The earlier dyadic depths sum to less than $k$.
+Multiplying the square counts in \eqref{block} gives
 $N(T_j)\le e^{C_1k}$ for an absolute $C_1\ge1$.
-Thickening adds at most $s_\theta\delta$ at either end of each projected
-interval, so
+The $N(T_j)$ squares of $T_j$ cover $S$. Thickening their projections
+adds at most $s_\theta\delta$ at either end. By \eqref{insert},
 \[
- |p_\theta S_\delta|\le|p_\theta Q_j|+2s_\theta\delta e^{C_1k}.
+ |p_\theta S_\delta|\le |p_\theta T_j|+2s_\theta\delta N(T_j)
+       \le |p_\theta Q_j|+2s_\theta\delta e^{C_1k}.
 \]
-For small $\delta$ choose the largest dyadic $k\le\frac1{2C_1}\log\frac1\delta$.
-Then $k\asymp\log\frac1\delta$, $\delta e^{C_1k}\le\sqrt\delta$
-and $e^{-k}\ge\delta$, so $A_k\le 1+I_b(\delta)$. Integrating
-in $\theta$ gives $\Fav(S_\delta)\lesssim\frac1k$. Taking the weighted
-supremum gives $M_b(S_\delta)\lesssim\frac{1+I_b(\delta)}k$.
+For small $\delta$ choose the largest dyadic
+$k\le\frac{1}{2C_1}\log\frac{1}{\delta}$.
+Then $k\asymp\log\frac{1}{\delta}$ and
+$\delta e^{C_1k}\le\sqrt\delta\lesssim\frac{1}{k}$, absorbing the added
+length uniformly in direction. Also $e^{-k}\ge\delta$, so
+$A_k\le1+I_b(\delta)$. Integrating in $\theta$ gives
+$\Fav(S_\delta)\lesssim\frac{1}{k}$, and the weighted supremum gives
+$M_b(S_\delta)\lesssim\frac{1+I_b(\delta)}{k}$.
 This proves the upper bound in \eqref{law}, since $S_\delta\subset[-\delta,1+\delta]^2$
 at the remaining scales.
 
 \lead{Why the length is exactly one.}
-Covering by the squares of $T_j$ gives $\sqrt2$, the length of a diagonal.
-Instead, inside each square of $T_j$ of side $d$, cover all descendants by
-the \emph{next pattern}. Its diameter is at most $(1+o(1))d$ by
-\eqref{block}. The sides sum to one and their maximum tends to zero,
-since even the first packing in each pattern reduces them by a factor
-of at least four. Thus $\mathcal H^1(S)\le1$. Either coordinate
-projection is onto and $1$-Lipschitz, giving the reverse inequality.
-More precisely, for either coordinate projection $\pi$ and any Borel $E\subset[0,1]$,
+The squares of $T_j$ only give $\mathcal H^1(S)\le\sqrt2$.
+Inside each square of side $d$, take the whole copy of $Q_{j+1}$ as
+one covering set for its descendants. Its diameter is at most
+$(1+o(1))d$ by \eqref{block}. The sides sum to one and their maximum tends to zero,
+since each packing reduces them by a factor of at least four.
+Thus $\mathcal H^1(S)\le1$. Either coordinate projection is onto and
+$1$-Lipschitz, giving equality. Put $\mu=\mathcal H^1|_S$.
+For either coordinate projection $\pi$ and any Borel $E\subset[0,1]$,
 \[
  |E|=|\pi(S\cap\pi^{-1}E)|\le\mathcal H^1(S\cap\pi^{-1}E)=\mu(\pi^{-1}E).
 \]
-Both measures have mass one, so equality holds. Away from the countable set of subdivision
-endpoints, each coordinate determines a unique nested sequence of squares.
-Thus the corresponding fibre is a singleton. The null oblique projections also give
+Both measures have mass one, so equality holds. Outside the countable set
+of subdivision endpoints, either coordinate determines a unique nested
+sequence of squares, hence a single point of $S$. The null oblique projections also give
 pure unrectifiability \cite[\S1.1]{CSS}.
 
-Applying Hall's argument to $\mu$ puts some $P_\sigma$ inside $S_{1/n}$.
+Applying Hall's argument to $\mu$ puts some $P_\sigma$ inside $S_{\frac{1}{n}}$.
 This proves the grid upper bound. For $n=2$ the trivial bound suffices.
 
 
 \newpage
 
 \passage{regular}{Length in a ball}
-Since the horizontal marginal is uniform, each construction square
-has mass equal to its side. A single slide may take us from a square
-larger than the ball to one far smaller. We need some neighbours too.
+Each construction square has mass equal to its side, by the uniform
+horizontal marginal. A slide can make it much smaller than the ball,
+so we take its neighbours too.
 
-Unfold the slides and packings, including reflections. In a parent of
-side $L$ every child belongs to a chain of $m'$ siblings of sides in
-$[d,4d]$ with $m'd\ge L/8$. Gaps in either coordinate are at most $d$.
-For a slide put $d=L/(4u)$. Take the moving or the fixed intervals in
+Treat each slide or packing as a separate subdivision. In a parent of
+side $L$, each child lies in an ordered chain of $m'$ siblings of sides in
+$[d,4d]$ with $m'd\ge\frac{L}{8}$. Gaps in either coordinate are at most $d$.
+For a slide put $d=\frac{L}{4u}$. Take the moving or the fixed intervals in
 one half, appending the remainder of width $2(u-m)d\in[2d,4d)$ to the
-fixed ones. For a packing take one half with $d=L/(2k)$. Reflections
+fixed ones. For a packing take one half with $d=\frac{L}{2k}$. Reflections
 preserve gaps.
 
 Given $0<R\le\diam S$, follow $z\in S$ down to the first child of side
-at most $R/8$. Then $L>R/8$ and $d\le R/8$. Take
-$J=\min(m',\lfloor R/(8d)\rfloor)$ consecutive siblings containing
-this child. Their span in each coordinate is at most $5Jd\le5R/8$,
-so they lie in $B(z,R)$. Their mass is at least
-$Jd\ge\min(L/8,R/16)\ge R/64$. Projecting onto the horizontal axis gives
+at most $\frac{R}{8}$. Then $L>\frac{R}{8}$ and $d\le \frac{R}{8}$. Take
+$J=\min(m',\lfloor \frac{R}{8d}\rfloor)$ consecutive siblings containing
+this child. Their span in either coordinate is at most $5Jd\le\frac{5R}{8}$.
+The chain contains $z$ and $\frac{5\sqrt2}{8}<1$, so it lies in $B(z,R)$.
+Since $\lfloor x\rfloor\ge\frac{x}{2}$ for $x\ge1$, its mass is at least
+$Jd\ge\min(\frac{L}{8},\frac{R}{16})\ge \frac{R}{64}$. Projecting onto the horizontal axis gives
 $\mu(B(z,R))\le2R$. This proves Theorem~\ref{thm:profile}.\hfill\(\square\)
 
 \topic{sharp}{Why a linear number of paths is necessary}
 \lead{How many paths?}
-Close to the bottom, a shift by a whole number of pairs puts most moving
-intervals back on old sites. With too few paths we can find a height
-where this almost happens on every path at once.
+Near the bottom, shifts by whole pairs return most moving intervals
+to old sites. With too few paths this nearly happens at a common height.
 
 \begin{theorem}\label{thm:paths}
-For $w$ as in \eqref{block}, $k$ paths of $k$ slides with at most
-$e^{8k}$ squares each suffice for \eqref{list}. For each $C>0$ and all
-large $k$ some such $w$ requires more than $c_C k$ paths to achieve
-$w(\tau)\bar\ell(t)\le C/k$ throughout, even with arbitrary scales
-under the same depth and size bounds.
+For every admissible $v$ and integer $k\ge2$, put
+$w(r)=\max\{v(r),\sqrt{2r}\}$. Then $k$ paths of $k$ slides with at most
+$e^{8k}$ squares each suffice for \eqref{list}. For each $C>0$ there is
+$c_C>0$ such that, for all large $k$, some such $w=w_k$ requires more than
+$c_C k$ paths for $w(\tau)\bar\ell(t)\le\frac{C}{k}$ throughout, even with
+arbitrary scales under the same depth and size bounds.
 \end{theorem}
 
 \begin{proof}
-It remains to prove necessity. Write $ut=z+\varepsilon$ with $z$ the
-nearest integer. The moving intervals travel $\frac t2=2dut$, or $z$ pairs
+For necessity, put $d=\frac{1}{4u}$ and write
+$ut=z+\varepsilon$ with $z$ the nearest integer.
+The moving intervals travel $\frac{t}{2}=2dut$, or $z$ pairs
 plus $2d\varepsilon$. In each half we lose at most $z$ positions at one
 end and at most $2d|\varepsilon|$ at each remaining position. Thus
 \[
   1-\ell_{D_u}(t)\le 2d(z+2m|\varepsilon|)
-      \le\frac t2+\|ut\|,\qquad \|ut\|=\operatorname{dist}(ut,\mathbb Z).
+      \le\frac{t}{2}+\|ut\|,\qquad \|ut\|=\operatorname{dist}(ut,\mathbb Z).
 \]
-Here $2m+1\le 2u$. We may add the losses along a path. Inserting $P$ cuts
-out gaps of total length $1-\ell_P(t)$, counting them with multiplicity.
+Here $2m+1\le2u$. Inserting $P$ removes gaps of total length
+$1-\ell_P(t)$, counted with multiplicity. Hence
+$\ell_P(t)-\ell_{D_u\star P}(t)\le1-\ell_{D_u}(t)$,
+so these losses add along a path.
 
-Choose an integer $p>2C$, put $B=e^{k/(4p)}$ and $T=B^{-4}$. Take
-$v=\frac pk{\bf1}_{[T,1/2]}$. Its logarithmic integral is at most one.
-Each slide with $u\ge B$ multiplies the number of squares by at least $B$,
-so there are at most $\frac{8k}{\log B}=32p$ such slides per path. List their scales over
-all $M$ paths as $u_1,\ldots,u_D$, with $D\le32pM$.
+Choose an integer $p>2C$, put $\Lambda=e^{\frac{k}{4p}}$, $T=\Lambda^{-4}$,
+and take $v=\frac{p}{k}{\bf1}_{[T,\frac{1}{2}]}$. Its logarithmic integral is at most one.
+Since $N(D_u)\ge u$, at most $\frac{8k}{\log\Lambda}=32p$ slides per path
+have $u\ge\Lambda$. List their scales over all $M$ paths as
+$u_1,\ldots,u_D$, with $D\le32pM$.
 
 Fix an integer $L>256p$. Two points $jT(u_1,\ldots,u_D)$ modulo one,
 $0\le j\le L^D$, share a box of the $L$-grid. Their positive index
-difference $q$ gives $\|u_i qT\|\le1/L$ for all $i$. For $M\le c_Ck$
-with $c_C$ small enough, $q\le L^D\le B$. Set $t=qT\in[T,B^{-3}]$.
-For the remaining scales, $\|ut\|\le ut<Bt$. The loss on each path is at most
+difference $q$ gives $\|u_i qT\|\le\frac{1}{L}$ for all $i$. For $M\le c_Ck$
+with $c_C$ small enough, $q\le L^D\le\Lambda$.
+Set $t=qT\in[T,\Lambda^{-3}]$, so $\tau=t$ for large $k$.
+For the remaining scales, $\|ut\|\le ut<\Lambda t$. The loss on each path is at most
 \[
-    k(t/2+Bt)+32p(t/2+1/L)<\tfrac12
+    k(\frac{t}{2}+\Lambda t)+32p(\frac{t}{2}+\frac{1}{L})<\frac{1}{2}
 \]
-for large $k$. Thus $w(\tau)\bar\ell(t)\ge p/(2k)>C/k$.
+for large $k$. Thus $w(\tau)\bar\ell(t)\ge \frac{p}{2k}>\frac{C}{k}$.
 \end{proof}
 
-Given $M(k)=o(k)$ we can even keep the weight fixed as $k$ varies.
-Put $a_j=2^{-j}$ for $j\ge1$. Apply Theorem~\ref{thm:paths} with
-$C=j/a_j$ at increasing depths $k_j$ where $M(k_j)\le c_C k_j$,
-obtaining $v_j$. The admissible mean $v=\sum_j a_jv_j$ has
-$w\ge a_j\max(v_j,\sqrt{2r})$. Hence every such list at depth $k_j$
-has $w\bar\ell>j/k_j$ somewhere.
+Fix $M(k)=o(k)$. Apply Theorem~\ref{thm:paths} with $C=j2^j$ at increasing,
+sufficiently large depths $k_j$ with $M(k_j)\le c_C k_j$, giving weights $v_j$.
+The admissible profile $v=\sum_{j\ge1}2^{-j}v_j$ has
+$w\ge2^{-j}\max(v_j,\sqrt{2r})$, hence $w\bar\ell>\frac{j}{k_j}$
+somewhere for every such list at depth $k_j$.
 
 
 \newpage
 
 \passage{finite}{Finite bounds and the first few descents}
-For a finite bound count overlaps without a weight \cite{Cordoba}. Put $H_n=\sum_{d=1}^n\frac1d$.
-For strips $d$ places apart with relative speed $v$ in grid units,
-the overlap area is $\frac1n\int_0^1(1-|d-vt|)_+\,dt\le\frac1{nd}$.
-Indeed, for $v\ge d$ put $s=d-vt$ and use $\int_\R(1-|s|)_+\,ds=1$.
-For $v<d$ bound the integrand by its value at $v=d$. Thus $\iint Z^2\le 1+\frac2n\sum_{d<n}\frac{n-d}d=2H_n-1$.
+For bounds at each $n$, count unweighted overlaps \cite{Cordoba}.
+Put $H_n=\sum_{d=1}^n\frac{1}{d}$. Two strips at bottom separation $d$,
+with relative speed $v$ in grid units, have overlap area
+$\frac{1}{n}\int_0^1(1-|d-vt|)_+\,dt\le\frac{1}{nd}$.
+For $v\ge d$, use $s=d-vt$ and $\int_\R(1-|s|)_+\,ds=1$.
+For $v<d$, compare with $v=d$. Thus
+$\iint Z^2\le1+\frac{2}{n}\sum_{d<n}\frac{n-d}{d}=2H_n-1$.
 
 For a permutation each pair crosses in exactly one of $P,RP$, with
-speed $d+e$ where $e$ is its top gap. The full tent contributes $\frac1{n(d+e)}$.
-Each gap $d$ occurs $n-d$ times on either edge. Thus
-$\frac4{d+e}\le\frac1d+\frac1e$ bounds the sum of the second moments by
-$2+\frac1n\sum_{d<n}\frac{n-d}d=H_n+1$. Each moment is at least one. Cauchy--Schwarz on one drawing or both, with
-$g\ge1$ for the last bound, gives
+speed $d+e$, where $e$ is its top separation in grid units.
+The full tent contributes $\frac{1}{n(d+e)}$.
+Each separation $d$ occurs $n-d$ times on either edge. Thus
+$\frac{4}{d+e}\le\frac{1}{d}+\frac{1}{e}$ bounds the sum of the second moments by
+$2+\frac{1}{n}\sum_{d<n}\frac{n-d}{d}=H_n+1$.
+Each is at least one, hence at most $H_n$.
+Cauchy--Schwarz, using $g\ge1$ for Favard length, now gives
 \[
-  \alpha(n)\ge\frac1{2H_n-1},\qquad \alpha_{\perm}(n)\ge\frac1{H_n},
-  \qquad \Fav(P_\sigma)\ge\frac4{H_n+1}.
+  \alpha(n)\ge\frac{1}{2H_n-1},\qquad \alpha_{\perm}(n)\ge\frac{1}{H_n},
+  \qquad \Fav(P_\sigma)\ge\frac{4}{H_n+1}.
 \]
 
 
 \lead{The lower constant for Favard length.}
 Keep both terms of \eqref{identity}. Apply Cauchy--Schwarz
 on two copies of $J=[\varepsilon,1-\varepsilon]$ with
-$\sqrt{gW}=\sqrt{g\ell_Q}\sqrt{W/\ell_Q}$. The drawings share one $\log n$,
-so the denominator is $\log n+2\int_J W$. Letting $n\to\infty$ and then
+$\sqrt{gW}=\sqrt{g\ell_Q}\sqrt{\frac{W}{\ell_Q}}$.
+By \eqref{identity}, the two reciprocal integrals sum to at most
+$\log n+2\int_J W$. Letting $n\to\infty$ and then
 $\varepsilon\downarrow0$ gives
 \[
  \liminf_{n\to\infty}(\log n)\min_\sigma\Fav(P_\sigma)
    \ge\left(2\int_0^1\!\sqrt{g(t)W(t)}\,dt\right)^2 .
 \]
 For $K$ carrying a probability with uniform marginals, Hall's argument
-with $n=\lceil1/\delta\rceil$ gives the same lower constant for
-$\log(1/\delta)\Fav(K_\delta)$. The best constants remain open.
+with $n=\lceil\frac{1}{\delta}\rceil$ gives the same lower constant for
+$\log\!\left(\frac{1}{\delta}\right)\Fav(K_\delta)$. The best constants remain open.
 \lead{Back to two strips.}
-The minima already differ for $n=2$. The signed gap between left endpoints
-is $f(t)=\frac12+vt$, so $\ell(t)=\frac12+|f(t)|$. Choose $c=\frac1{\sqrt2}$
-to make $\int_0^c t\,dt=\int_c^1t\,dt$. Then $v$ drops out of the lower bound
+For $n=2$, the signed gap between left endpoints is
+$f(t)=\frac{1}{2}+vt$, with $-1\le v\le0$. Thus $|f(t)|\le\frac{1}{2}$
+and $\ell(t)=\frac{1}{2}+|f(t)|$. With $c=\frac{1}{\sqrt2}$,
+$\int_0^c t\,dt=\int_c^1t\,dt$, so $v$ cancels in
 \[
-  \int_0^1 |f(t)|\,dt\ge \int_0^c f(t)\,dt-\int_c^1 f(t)\,dt=c-\frac12.
+  \int_0^1 |f(t)|\,dt\ge \int_0^c f(t)\,dt-\int_c^1 f(t)\,dt=c-\frac{1}{2}.
 \]
 For $v=-c$ the gap changes sign exactly at $c$, so equality holds.
-The top intervals start at $\frac12$ and $1-c$. Thus $\alpha(2)=\frac1{\sqrt2}$,
-whereas reversal gives $\alpha_{\perm}(2)=\frac34$.
+The top intervals start at $\frac{1}{2}$ and $1-c$. Thus $\alpha(2)=\frac{1}{\sqrt2}$,
+whereas reversal gives $\alpha_{\perm}(2)=\frac{3}{4}$.
 
 \topic{third}{Kaczynski's third question}
 \lead{One more strip.}
 Kaczynski's third question \cite[p.~28]{Letter} is whether $\alpha(n)$
 decreases monotonically. Kuklinski asks this for $\alpha_{\perm}$
-\cite[Conjecture~3]{Kuklinski}. We return to free tops.
+\cite[Conjecture~3]{Kuklinski}.
 
-Give each strip width one, so the least area is $n\alpha(n)$. Shift the
-bases one unit right and leave the tops alone. Fill the gap with a strip
-whose top starts $\sqrt2-1$ units to the right of its neighbour's. The part
-outside that neighbour has area $\int_0^1|1-\sqrt2\,t|\,dt=\sqrt2-1$. Thus
+For free tops, give each strip width one, so the least area is $n\alpha(n)$.
+Shift all bases one unit right, leaving the tops fixed. This translates
+each section and preserves area. Fill the vacant base with a strip whose
+top starts $\sqrt2-1$ units to the right of the top of the strip based on
+$[1,2]$. The part outside that neighbour has area
+$\int_0^1|1-\sqrt2\,t|\,dt=\sqrt2-1$. Thus
 \[
  (n+1)\alpha(n+1)\le n\alpha(n)+\sqrt2-1 .
 \]
@@ -899,60 +1108,65 @@ for $1\le n\le6$. By \eqref{budget},
  \int_0^1\min_{0<x\le1}\left(x+\frac{x^{-1}-1}{16t}\right)dt
  =\frac{13}{16}-\frac{\log4}{8}.
 \]
-The minimum occurs at $x=\min(1,\frac1{4\sqrt t})$, and
+The minimum occurs at $x=\min(1,\frac{1}{4\sqrt t})$, and
 $\frac{13}{16}-\frac{\log24}{8}>\sqrt2-1$.
 
 
 \newpage
 
 \passage{drop}{How often does the minimum fall?}
-What if we add a whole second drawing? For $N=p+q$ and
-$L_j=\log(2j^2)$ we claim
+Joining two drawings gives, for $N=p+q$ and $L_j=2\log j+\log2$,
 \begin{equation}\label{join}
  \alpha(N)\le\frac{p\alpha(p)+q\alpha(q)}{N}
  -\frac{pq}{2N^2}\frac{(\log2)^3}{L_pL_q}.
 \end{equation}
-Place optimal drawings of widths $p,q$ side by side. Toss a fair coin.
-On heads reflect both in their own vertical midlines. Slide their tops
-inwards by $qU,pU$ with $U$ independently uniform on $[0,1]$.
-
-At height $t$ write $pX,qY$ for the original section lengths. Two points, one
-from each, are a distance $d$ apart before reflection and $N-d$ after it.
-For $t\ge\frac12$ at least one distance lies in $[0,Nt]$, the range of
-the uniform relative shift. Counting pairs as in \eqref{overlap}, the mean
-overlap is at least $\frac{pqXY}{2Nt}$. By H\"older and \eqref{budget},
+Place optimal drawings side by side, with widths $p,q$ and section lengths
+$pX(t),qY(t)$. On heads of a fair coin, reflect both in their own
+vertical midlines. Independently slide their tops inwards by $qU,pU$,
+with $U$ uniform on $[0,1]$. Reflection changes a separation $d$
+between the sections to $N-d$. For $t\ge\frac{1}{2}$, one of these lies in $[0,Nt]$.
+Fubini as in \eqref{overlap} gives mean overlap at least $\frac{pqXY}{2Nt}$.
+H\"older and \eqref{budget} give
 \[
- (\log2)^3\le\int_{1/2}^1 XY\,\frac{dt}t
- \int_{1/2}^1\frac{dt}{tX}\int_{1/2}^1\frac{dt}{tY}
- \le L_pL_q\int_{1/2}^1 XY\,\frac{dt}t .
+ (\log2)^3\le\int_{\frac{1}{2}}^1 XY\,\frac{dt}{t}
+ \int_{\frac{1}{2}}^1\frac{dt}{tX}\int_{\frac{1}{2}}^1\frac{dt}{tY}
+ \le L_pL_q\int_{\frac{1}{2}}^1 XY\,\frac{dt}{t} .
 \]
 Integrating the saving and dividing by $N$ proves \eqref{join}.
 
 \lead{How far can one drop?}
-Keep the first $p$ of $q$ strips, $2\le p<q$. Multiply their top left
-endpoints by $r=(p-1)/(q-1)$. At height $t$ the left endpoints are
-$\lambda=1-t+rt$ times the old ones at $s=rt/\lambda$. Length cannot
-increase, since each successive gap $d$ adds $\min(d,1)$. As $ds/dt=r/\lambda^2\ge r$,
-\[
- p(p-1)\alpha(p)\le q(q-1)\alpha(q).
-\]
-Thus $\alpha(p)-\alpha(p+1)\le2\alpha(p)/(p+1)$, while \eqref{join} gives
-$\alpha(n)-\alpha(2n)\gtrsim1/\log^2 n$. Theorem~\ref{thm:area} now forces
-$\gtrsim n/\log n$ strict drops between $n$ and $2n$.
+In an optimal drawing of $q$ unit-width strips, keep the first $p$,
+\mbox{$2\le p<q$}, and scale their top starts by $r=\frac{p-1}{q-1}$.
+Each retained left endpoint at $t$ is $\lambda=1-t+rt$ times its
+old position at $s=\frac{rt}{\lambda}$.
+After sorting, each gap $d$ adds $\min(d,1)$, so the new section at $t$
+is no longer than the full old one at $s$, since $\lambda\le1$.
+As $\frac{ds}{dt}=\frac{r}{\lambda^2}\ge r$,
+$p\alpha(p)\le\frac{q\alpha(q)}{r}$, hence
+$p(p-1)\alpha(p)\le q(q-1)\alpha(q)$.
+By Theorem~\ref{thm:area},
+$\alpha(p)-\alpha(p+1)\le\frac{2\alpha(p)}{p+1}=O(\frac{1}{p\log p})$.
+Positive drops from $n$ to $2n$ sum to at least
+$\alpha(n)-\alpha(2n)\gtrsim\frac{1}{\log^2 n}$ by \eqref{join},
+giving $\gtrsim\frac{n}{\log n}$ strict drops.
 
 \lead{Multiples and beyond.}
-Let $d=2^j\le k<2d$, $k\ge2$. Use one optimal block of $dn$ strips
-and $k-d$ optimal blocks of $n$ strips. Since $d/k>\frac12$, summing
-\eqref{join} over doublings and comparing with an integral gives
+Let $d=2^j\le k<2d$, $k\ge2$. One optimal $dn$-strip block beside
+$k-d$ optimal $n$-strip blocks gives
+$\alpha(kn)\le\frac{d}{k}\alpha(dn)+(1-\frac{d}{k})\alpha(n)$.
+Since $\frac{d}{k}>\frac{1}{2}$, iterate \eqref{join}:
 \[
- \alpha(n)-\alpha(kn)\gtrsim\sum_{i=0}^{j-1}\frac1{\log^2(2^i n)}
+ \alpha(n)-\alpha(kn)\gtrsim\sum_{i=0}^{j-1}\frac{1}{\log^2(2^i n)}
  \gtrsim\frac{\log k}{\log n\,\log(kn)}\qquad(n\ge2).
 \]
-For $m>n$ take $k=\lceil m/n\rceil$. Truncating $kn$ to $m$ multiplies
-the bound by at most $\frac{kn(kn-1)}{m(m-1)}=1+O(1/k)$. By Theorem~\ref{thm:area}
-this costs $O(\frac1{k\log(kn)})$. Thus $\alpha(m)<\alpha(n)$ whenever
-$k\log k\ge C\log n$ for an absolute $C$. The question for consecutive
-integers remains open.
+For $m>n$, take $k=\lceil\frac{m}{n}\rceil$. Truncation and Theorem~\ref{thm:area} give
+\[
+ \alpha(m)\le\frac{kn(kn-1)}{m(m-1)}\,\alpha(kn)
+       =\alpha(kn)+O\!\left(\frac{1}{k\log(kn)}\right).
+\]
+For $k\log k\ge C\log n$, with absolute $C$, the saving exceeds the
+error, so $\alpha(m)<\alpha(n)$.
+The question for consecutive integers remains open.
 
 \par\medskip
 \topic{refs}{References}
@@ -977,7 +1191,7 @@ one-dimensional Hausdorff measures}},
 Proc. Amer. Math. Soc. \textbf{137} (2009), 145--154.
 \bibitem{Hall}
 P.~Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{On representatives of subsets}},
-J. London Math. Soc. \textbf{10} (1935), 26--30.
+J. London Math. Soc. (1) \textbf{10} (1935), 26--30.
 \bibitem{Letter}
 T.~J. Kaczynski,
 \href{https://archive.org/download/h.-prison-letters-by-and-to-ted-kaczynski/H29.\%20Ted\%20Kaczynski\%2C\%20math\%20tutor.pdf\#page=28}{letter of 8 October 1998}, in
