@@ -46,3 +46,5 @@ lake build
 ```
 
 The certificate includes a transitive axiom check allowing only `propext`, `Classical.choice` and `Quot.sound`.
+
+The Lean certificates are produced by LLMs.
