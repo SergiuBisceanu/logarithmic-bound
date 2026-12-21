@@ -1,6 +1,6 @@
 # Permutation strips and sharp Favard decay
 
-[Manuscript (PDF)](permutation-strips.pdf) · [TeX source](permutation-strips.tex) · [Lean certificate](PermutationStrips.lean) · [Exactly k paths](PermutationStrips/Manuscript.lean) · [Verification and coverage](verification/README.md)
+[Manuscript (PDF)](permutation-strips.pdf) · [Figures and captions](permutation-strips-figures.pdf) · [TeX source](permutation-strips.tex) · [Lean certificate](PermutationStrips.lean) · [Exactly k paths](PermutationStrips/Manuscript.lean) · [Verification and coverage](verification/README.md)
 
 Place $n$ equal vertical strips side by side in a unit square. Fix their bases and let their tops slide along the upper edge. How little of the square can they cover?
 
@@ -18,17 +18,31 @@ How do we put the crossings to better use? Exchange alternate intervals with the
 \int_0^1 |F\cap(F+s)|\,ds=\frac{|F|^2}{2}.
 ```
 
-Varying the strip width makes this slide happen at a given height. A section of length $X$ loses at least a constant times $X^2$ on average at each useful step. After $k$ such steps its mean length is at most a constant times $\frac{1}{k}$. Near the edges we can afford longer sections. The staircase on page 4 shows how to choose the widths, and Hall’s theorem brings the drawing back to the equal grid.
+Varying the strip width makes this slide happen at a given height. A section of length $X$ loses at least a constant times $X^2$ on average at each useful step. After $k$ such steps its mean length is at most a constant times $\frac{1}{k}$. Near the edges we can afford longer sections. Figure 3 on page 6 shows how to choose the widths.
+
+How can we get back to equal widths without losing the saving? Follow the segment $z$ in [Figures 4 and 5](permutation-strips-figures.pdf#page=4), on pages 7–8 of the paper. Its two ends give one dot in a square. Hall’s theorem lets us choose one such dot in each row and column of the grid. Draw the new strips around the chosen segments. At every height each new interval contains a point of the old drawing. Extending each of the $N$ old intervals by $1/n$ at either end therefore covers the new section. The area can grow by at most $2N/n$.
 
 ## From strips to projections
 
 Record a strip by the square $I\times J$ of its possible endpoint pairs. Its section at height $t$ is the image of this square under $(x,y)\mapsto(1-t)x+ty$. To make the area small we averaged over heights. To make every oblique projection short we need one drawing that works at all heights.
 
-Pages 5–9 show how to fit several independent sequences of slides into one square. Nesting these patterns gives a compact set of length one. Its length is distributed uniformly on each coordinate axis, yet every oblique projection has length zero.
+Pages 9–14 show how to fit several independent sequences of slides into one square. Nesting these patterns gives a compact set of length one. Its length is distributed uniformly on each coordinate axis, yet every oblique projection has length zero.
 
 ## Does the minimum fall at every step?
 
-Write $\alpha(n)$ for Kaczynski’s free-top minimum. Pages 10–11 show that $\alpha(kn)\lt\alpha(n)$ for every integer $k\ge2$ and that there are at least a constant times $\frac{n}{\log n}$ strict drops between $n$ and $2n$. The comparison also holds from $n$ to $m>n$ whenever $k=\lceil\frac{m}{n}\rceil$ satisfies $k\log k\ge C\log n$ for an absolute $C$. Kaczynski’s third question, whether $\alpha(n+1)\le\alpha(n)$ for every $n$, remains open here.
+Write $\alpha(n)$ for Kaczynski’s free-top minimum. Pages 17–19 show that $\alpha(kn)\lt\alpha(n)$ for every integer $k\ge2$ and that there are at least a constant times $\frac{n}{\log n}$ strict drops between $n$ and $2n$. The comparison also holds from $n$ to $m>n$ whenever $k=\lceil\frac{m}{n}\rceil$ satisfies $k\log k\ge C\log n$ for an absolute $C$. For large $n$ the strict comparison also holds throughout a two-sided interval around each multiple $kn$ with $k\ge2$ (page 19). Kaczynski’s third question, whether $\alpha(n+1)\le\alpha(n)$ for every $n$, remains open here.
+
+## Building the paper
+
+The [TeX source](permutation-strips.tex) includes the seven TikZ drawings. To build the paper and the separate figure booklet with pdfLaTeX, run
+
+```bash
+latexmk -pdf permutation-strips.tex
+python3 atlas.py
+latexmk -pdf permutation-strips-figures.tex
+```
+
+The second command regenerates the booklet source from the paper, keeping the drawings and captions identical.
 
 ## Lean verification
 
@@ -38,7 +52,7 @@ The [manuscript corollary](PermutationStrips/Manuscript.lean) specializes the mo
 
 Some formal arguments use different proof routes and local constants from the manuscript. The path-necessity statements concern $u\ge16$, while the manuscript allows $u\ge8$. The comparisons for Kaczynski’s third question are proved only in the paper. The [verification record](verification/README.md) gives the detailed coverage and build results.
 
-With the pinned Lean toolchain installed, run:
+With the pinned Lean toolchain installed, run
 
 ```bash
 lake exe cache get

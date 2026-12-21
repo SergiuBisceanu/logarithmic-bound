@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/SergiuBisceanu/logarithmic-bound",
   "base_commit": "4e88d03b7c88dbb489adf7e15f0d6214e4feb0fd",
-  "subject": "Integrated release sources identified by verification/SHA256SUMS in this commit.",
+  "subject": "Lean build and input hashes from the formal release. The manuscript and source manifest identify the revised illustrated edition.",
   "lean_version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "lake_version": "Lake version 5.0.0-src+797c613 (Lean version 4.24.0)",
   "lean_toolchain": "leanprover/lean4:v4.24.0",
@@ -135,17 +135,24 @@
   },
   "schema_version": 1,
   "source_manifest": "verification/SHA256SUMS",
-  "source_manifest_sha256": "cb8bc3f8700a676c4f246ae320f4e3d3337f52edf94bfd1442fe1598aa561f05",
-  "source_manifest_entries": 95,
+  "source_manifest_sha256": "59cfaa04bd2d41542407d749027a935c84b2ebe8a2e491a2da3432df999328c3",
+  "source_manifest_entries": 97,
   "static_audit": "verification/static-audit.json",
   "axiom_report": "'PermutationStrips.HalfSwap.exists_depth_many_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "new_default_module": "PermutationStrips/Manuscript.lean",
   "manuscript": {
-    "pages": 11,
+    "pages": 19,
+    "figures_booklet_pages": 7,
     "sha256": {
-      "permutation-strips.tex": "becea53b1ff62df361e4bdcbba9a1874444ebe32dfd233efc2d5b4ed9dc98793",
-      "permutation-strips.pdf": "9d72f9f4e67e18957b18d16e5b16d9ed2bf8fefc42566464f2610f76923e8645"
+      "permutation-strips.tex": "b152fe73abbf440be26a5864635df809ee588bec7a3a8aa4879f89d13b55e382",
+      "permutation-strips.pdf": "8dac61264ef91388abb584b83bd05b499536634bda8c6b0be8357f43e4911d2f",
+      "permutation-strips-figures.pdf": "45ca8fa97c26d2cc5bd1be81fa9f88a22fccc6399471d83b889275198ff02c81",
+      "atlas.py": "264ab7c23f2186730c6c6dcd7af894ff29b5893bf7f30ad352a488b88bf0f26e"
     },
-    "pdf_compiler_warnings": []
+    "pdf_compiler_warnings": [],
+    "revision_of": "44369234b069c83582317dfe4e0fee0a935677e8",
+    "lean_build_commit": "60402120568e237be2f1f17447653497d89c32ed",
+    "lean_inputs_unchanged": true,
+    "lean_rerun_for_manuscript_revision": false
   }
 }

@@ -2,9 +2,9 @@
 
 The default Lean build proves the main logarithmic area bounds and sharp projection theorem. It also includes the manuscript's list of exactly $k$ depth-$k$ paths in [Manuscript.lean](../PermutationStrips/Manuscript.lean). The [coverage map](coverage.md) matches the manuscript's claims to formal declarations and records where the proof routes or constants differ.
 
-## Checked release
+## Lean checks
 
-**Both checks passed.** The project build was run after cleaning this package's build products. All 84 local Lean modules were rebuilt, including the entry module and its transitive axiom guard. Dependency build products were obtained at the pinned manifest revisions.
+**Both checks passed** for [the formal release](https://github.com/SergiuBisceanu/logarithmic-bound/tree/60402120568e237be2f1f17447653497d89c32ed). The 19-page edition keeps all 84 Lean modules, the toolchain and the dependency pins unchanged. The command results below belong to that earlier build. This manuscript update rebuilt the paper and the figure booklet without rerunning Lean.
 
 | Check | Exit status | Elapsed time | Evidence |
 | --- | ---: | ---: | --- |
@@ -17,7 +17,7 @@ The corollary reports:
 'PermutationStrips.HalfSwap.exists_depth_many_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The [machine-readable record](record.json) contains the actual command results, UTC timestamps, tool versions, dependency pin and file hashes. Its `base_commit` identifies the repository revision from which this update was prepared. The checked release sources are identified by [SHA256SUMS](SHA256SUMS), which belongs to this commit. The new corollary is part of the default import graph. It does not require an external supplementary file.
+The [machine-readable record](record.json) retains the commands, UTC timestamps, tool versions and input hashes of the Lean build. Its `base_commit` is the starting point of that formal update. Its `source_manifest` and `manuscript` fields identify this edition. The [original record](https://github.com/SergiuBisceanu/logarithmic-bound/blob/60402120568e237be2f1f17447653497d89c32ed/verification/record.json) identifies the earlier 11-page manuscript.
 
 ## What is covered
 
@@ -49,11 +49,12 @@ The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The [st
 
 ## Manuscript identity
 
-The published manuscript is 11 pages. These are the exact checked document bytes:
+Both PDFs were built from the same TeX source. The [build instructions](../README.md#building-the-paper) explain how to extract the seven drawings and captions. The hashes identify the files distributed here. A local PDF rebuild can differ in metadata.
 
-| File | SHA-256 |
-| --- | --- |
-| [TeX source](../permutation-strips.tex) | `becea53b1ff62df361e4bdcbba9a1874444ebe32dfd233efc2d5b4ed9dc98793` |
-| [PDF](../permutation-strips.pdf) | `9d72f9f4e67e18957b18d16e5b16d9ed2bf8fefc42566464f2610f76923e8645` |
+| File | Pages | SHA-256 |
+| --- | ---: | --- |
+| [TeX source](../permutation-strips.tex) | — | `b152fe73abbf440be26a5864635df809ee588bec7a3a8aa4879f89d13b55e382` |
+| [Manuscript](../permutation-strips.pdf) | 19 | `8dac61264ef91388abb584b83bd05b499536634bda8c6b0be8357f43e4911d2f` |
+| [Figures and captions](../permutation-strips-figures.pdf) | 7 | `45ca8fa97c26d2cc5bd1be81fa9f88a22fccc6399471d83b889275198ff02c81` |
 
-`SHA256SUMS` also identifies all local Lean sources, build pins, these notes, the static audit and the two command logs. The manifest excludes itself and `record.json` to avoid a circular hash dependency. The record includes the manifest's hash.
+The [manifest](SHA256SUMS) also covers the source extraction script, all local Lean sources, build pins, these notes, the static audit and the two command logs. It excludes itself and the record to avoid a circular hash dependency. The record includes the manifest hash.
