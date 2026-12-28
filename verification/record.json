@@ -135,22 +135,22 @@
   },
   "schema_version": 1,
   "source_manifest": "verification/SHA256SUMS",
-  "source_manifest_sha256": "59cfaa04bd2d41542407d749027a935c84b2ebe8a2e491a2da3432df999328c3",
+  "source_manifest_sha256": "e5b1005545f8736c13edcad6b86e85e577dca04196223b358f3dac93a301f01d",
   "source_manifest_entries": 97,
   "static_audit": "verification/static-audit.json",
   "axiom_report": "'PermutationStrips.HalfSwap.exists_depth_many_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "new_default_module": "PermutationStrips/Manuscript.lean",
   "manuscript": {
-    "pages": 19,
+    "pages": 13,
     "figures_booklet_pages": 7,
     "sha256": {
-      "permutation-strips.tex": "b152fe73abbf440be26a5864635df809ee588bec7a3a8aa4879f89d13b55e382",
-      "permutation-strips.pdf": "8dac61264ef91388abb584b83bd05b499536634bda8c6b0be8357f43e4911d2f",
-      "permutation-strips-figures.pdf": "45ca8fa97c26d2cc5bd1be81fa9f88a22fccc6399471d83b889275198ff02c81",
+      "permutation-strips.tex": "0768970b6fe8c92ab2398987de868e4dad9434fe944310fb67f9b9d063496463",
+      "permutation-strips.pdf": "6d5aa371f7e78821ab85393262f92afc3079b89ee5c7f9e8da044b8202b47210",
+      "permutation-strips-figures.pdf": "f29d03f80d854927df10fb0163c56429124621546e1ff5bdea98ef349b3c1b63",
       "atlas.py": "264ab7c23f2186730c6c6dcd7af894ff29b5893bf7f30ad352a488b88bf0f26e"
     },
     "pdf_compiler_warnings": [],
-    "revision_of": "44369234b069c83582317dfe4e0fee0a935677e8",
+    "revision_of": "9cd6525676c6a9c8e4cb9dddb598d525635d7c53",
     "lean_build_commit": "60402120568e237be2f1f17447653497d89c32ed",
     "lean_inputs_unchanged": true,
     "lean_rerun_for_manuscript_revision": false

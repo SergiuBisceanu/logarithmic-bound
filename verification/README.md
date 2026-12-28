@@ -4,7 +4,7 @@ The default Lean build proves the main logarithmic area bounds and sharp project
 
 ## Lean checks
 
-**Both checks passed** for [the formal release](https://github.com/SergiuBisceanu/logarithmic-bound/tree/60402120568e237be2f1f17447653497d89c32ed). The 19-page edition keeps all 84 Lean modules, the toolchain and the dependency pins unchanged. The command results below belong to that earlier build. This manuscript update rebuilt the paper and the figure booklet without rerunning Lean.
+**Both checks passed** for [the formal release](https://github.com/SergiuBisceanu/logarithmic-bound/tree/60402120568e237be2f1f17447653497d89c32ed). The 13-page edition keeps all 84 Lean modules, the toolchain and the dependency pins unchanged. The command results below belong to that earlier build. This manuscript update rebuilt the paper and the figure booklet without rerunning Lean.
 
 | Check | Exit status | Elapsed time | Evidence |
 | --- | ---: | ---: | --- |
@@ -49,12 +49,12 @@ The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The [st
 
 ## Manuscript identity
 
-Both PDFs were built from the same TeX source. The [build instructions](../README.md#building-the-paper) explain how to extract the seven drawings and captions. The hashes identify the files distributed here. A local PDF rebuild can differ in metadata.
+Both PDFs were built from the same TeX source with Tectonic. Figures 1–5 accompany the paper. The booklet gives fuller captions and two additional illustrations of the endpoint square and nested construction. The [build instructions](../README.md#building-the-paper) explain how to extract the seven drawings and captions. The hashes identify the files distributed here. A local PDF rebuild can differ in metadata.
 
 | File | Pages | SHA-256 |
 | --- | ---: | --- |
-| [TeX source](../permutation-strips.tex) | — | `b152fe73abbf440be26a5864635df809ee588bec7a3a8aa4879f89d13b55e382` |
-| [Manuscript](../permutation-strips.pdf) | 19 | `8dac61264ef91388abb584b83bd05b499536634bda8c6b0be8357f43e4911d2f` |
-| [Figures and captions](../permutation-strips-figures.pdf) | 7 | `45ca8fa97c26d2cc5bd1be81fa9f88a22fccc6399471d83b889275198ff02c81` |
+| [TeX source](../permutation-strips.tex) | — | `0768970b6fe8c92ab2398987de868e4dad9434fe944310fb67f9b9d063496463` |
+| [Manuscript](../permutation-strips.pdf) | 13 | `6d5aa371f7e78821ab85393262f92afc3079b89ee5c7f9e8da044b8202b47210` |
+| [Figures and captions](../permutation-strips-figures.pdf) | 7 | `f29d03f80d854927df10fb0163c56429124621546e1ff5bdea98ef349b3c1b63` |
 
 The [manifest](SHA256SUMS) also covers the source extraction script, all local Lean sources, build pins, these notes, the static audit and the two command logs. It excludes itself and the record to avoid a circular hash dependency. The record includes the manifest hash.

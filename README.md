@@ -7,9 +7,11 @@ Divide the base of a unit square into $n$ equal intervals. Join each to an inter
 ## Building the paper
 
 ```sh
-latexmk -pdf permutation-strips.tex
+tectonic permutation-strips.tex
 python3 atlas.py
-latexmk -pdf permutation-strips-figures.tex
+tectonic permutation-strips-figures.tex
 ```
+
+For a TeX Live build, substitute `latexmk -pdf` for `tectonic` in both commands.
 
 The Lean certificates are produced by LLMs.
