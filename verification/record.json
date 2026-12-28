@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/SergiuBisceanu/logarithmic-bound",
-  "base_commit": "4e88d03b7c88dbb489adf7e15f0d6214e4feb0fd",
-  "subject": "Lean build and input hashes from the formal release. The manuscript and source manifest identify the revised illustrated edition.",
-  "lean_version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "base_commit": "5828466ad7e46733c400df5a6d1e371dc7118430",
+  "subject": "Fresh Lean build and separate manuscript corollary check for the illustrated revision. The coverage map records differences between the manuscript and Lean.",
+  "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "lake_version": "Lake version 5.0.0-src+797c613 (Lean version 4.24.0)",
   "lean_toolchain": "leanprover/lean4:v4.24.0",
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
   "project_lean_modules": 84,
   "fresh_project_build": true,
   "dependencies": "Precompiled dependencies at the pinned manifest revisions.",
-  "started_utc": "2026-12-14T21:56:23.661615+00:00",
+  "started_utc": "2026-12-28T09:43:01.780314+00:00",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -23,9 +23,9 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 171.497,
+      "elapsed_seconds": 90.948,
       "log": "verification/lean-build.log",
-      "log_sha256": "f12eb3f0738d80fa49b52ec5df1be64869113359bda9152c2c89b21f1868ba94"
+      "log_sha256": "6f5ecbe8c8e8db7f045dba98efe81c5c83956dbb2b21d99fef3db82a3084009e"
     },
     {
       "name": "lean-manuscript",
@@ -36,12 +36,12 @@
         "PermutationStrips/Manuscript.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 8.348,
+      "elapsed_seconds": 6.143,
       "log": "verification/lean-manuscript.log",
       "log_sha256": "bc64e1fc629940d9371fe91b6eec7271ff43b88a4ad88699cd016bd10bbc6507"
     }
   ],
-  "finished_utc": "2026-12-14T21:59:23.508679+00:00",
+  "finished_utc": "2026-12-28T09:44:39.154815+00:00",
   "formal_sources_and_pins_unchanged_during_check": true,
   "status": "passed",
   "input_sha256": {
@@ -135,24 +135,24 @@
   },
   "schema_version": 1,
   "source_manifest": "verification/SHA256SUMS",
-  "source_manifest_sha256": "e5b1005545f8736c13edcad6b86e85e577dca04196223b358f3dac93a301f01d",
+  "source_manifest_sha256": "6a518acd4ad3881c11cd1b6bd42a773a77a8aa7fc1bc6f57753a782bceb1f697",
   "source_manifest_entries": 97,
   "static_audit": "verification/static-audit.json",
   "axiom_report": "'PermutationStrips.HalfSwap.exists_depth_many_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "new_default_module": "PermutationStrips/Manuscript.lean",
   "manuscript": {
     "pages": 13,
-    "figures_booklet_pages": 7,
+    "figures_booklet_pages": 4,
     "sha256": {
-      "permutation-strips.tex": "0768970b6fe8c92ab2398987de868e4dad9434fe944310fb67f9b9d063496463",
-      "permutation-strips.pdf": "6d5aa371f7e78821ab85393262f92afc3079b89ee5c7f9e8da044b8202b47210",
-      "permutation-strips-figures.pdf": "f29d03f80d854927df10fb0163c56429124621546e1ff5bdea98ef349b3c1b63",
+      "permutation-strips.tex": "2bc713d7ffd55aeb9a6c7d10734263a49f5de1387765ec7fffd519718c13deb3",
+      "permutation-strips.pdf": "044794cfda0f01e8180121ad7b932684be14a8be3285693220f3cbc33ca21bbd",
+      "permutation-strips-figures.pdf": "b76d5add2bf754bdc458f9b23928b2223d8a520ff4879b8784764db3e9c66cf5",
       "atlas.py": "264ab7c23f2186730c6c6dcd7af894ff29b5893bf7f30ad352a488b88bf0f26e"
     },
     "pdf_compiler_warnings": [],
-    "revision_of": "9cd6525676c6a9c8e4cb9dddb598d525635d7c53",
-    "lean_build_commit": "60402120568e237be2f1f17447653497d89c32ed",
+    "revision_of": "5828466ad7e46733c400df5a6d1e371dc7118430",
+    "lean_build_commit": "5828466ad7e46733c400df5a6d1e371dc7118430",
     "lean_inputs_unchanged": true,
-    "lean_rerun_for_manuscript_revision": false
+    "lean_rerun_for_manuscript_revision": true
   }
 }

@@ -4,20 +4,20 @@ The default Lean build proves the main logarithmic area bounds and sharp project
 
 ## Lean checks
 
-**Both checks passed** for [the formal release](https://github.com/SergiuBisceanu/logarithmic-bound/tree/60402120568e237be2f1f17447653497d89c32ed). The 13-page edition keeps all 84 Lean modules, the toolchain and the dependency pins unchanged. The command results below belong to that earlier build. This manuscript update rebuilt the paper and the figure booklet without rerunning Lean.
+**Both checks passed on 28 December 2026.** A fresh build of all 84 project modules used the [source revision before this edit](https://github.com/SergiuBisceanu/logarithmic-bound/tree/5828466ad7e46733c400df5a6d1e371dc7118430) and precompiled dependencies at the pinned revisions. All 84 Lean files and the three build inputs have identical hashes in this edition.
 
 | Check | Exit status | Elapsed time | Evidence |
 | --- | ---: | ---: | --- |
-| Fresh `lake build` | 0 | 171.497 seconds | [Build log](lean-build.log) |
-| `lake env lean PermutationStrips/Manuscript.lean` | 0 | 8.348 seconds | [Corollary log](lean-manuscript.log) |
+| Fresh `lake build` | 0 | 90.948 seconds | [Build log](lean-build.log) |
+| `lake env lean PermutationStrips/Manuscript.lean` | 0 | 6.143 seconds | [Corollary log](lean-manuscript.log) |
 
-The corollary reports:
+The corollary uses the following axioms.
 
 ```text
 'PermutationStrips.HalfSwap.exists_depth_many_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The [machine-readable record](record.json) retains the commands, UTC timestamps, tool versions and input hashes of the Lean build. Its `base_commit` is the starting point of that formal update. Its `source_manifest` and `manuscript` fields identify this edition. The [original record](https://github.com/SergiuBisceanu/logarithmic-bound/blob/60402120568e237be2f1f17447653497d89c32ed/verification/record.json) identifies the earlier 11-page manuscript.
+The [machine-readable record](record.json) gives the commands, times, tool versions and input hashes. Its `base_commit` identifies the sources rebuilt for this check. Its `source_manifest` and `manuscript` fields identify this edition. The [previous record](https://github.com/SergiuBisceanu/logarithmic-bound/blob/5828466ad7e46733c400df5a6d1e371dc7118430/verification/record.json) preserves the earlier build.
 
 ## What is covered
 
@@ -49,12 +49,12 @@ The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The [st
 
 ## Manuscript identity
 
-Both PDFs were built from the same TeX source with Tectonic. Figures 1–5 accompany the paper. The booklet gives fuller captions and two additional illustrations of the endpoint square and nested construction. The [build instructions](../README.md#building-the-paper) explain how to extract the seven drawings and captions. The hashes identify the files distributed here. A local PDF rebuild can differ in metadata.
+Both PDFs were built from one TeX source with Tectonic. The [booklet](../permutation-strips-figures.pdf) collects the four drawings from §§1, 6, 9 and 14 with longer captions. The [build instructions](../README.md#building-the-paper) explain how to extract them. The hashes identify the files distributed here. A local PDF rebuild can differ in metadata.
 
 | File | Pages | SHA-256 |
 | --- | ---: | --- |
-| [TeX source](../permutation-strips.tex) | — | `0768970b6fe8c92ab2398987de868e4dad9434fe944310fb67f9b9d063496463` |
-| [Manuscript](../permutation-strips.pdf) | 13 | `6d5aa371f7e78821ab85393262f92afc3079b89ee5c7f9e8da044b8202b47210` |
-| [Figures and captions](../permutation-strips-figures.pdf) | 7 | `f29d03f80d854927df10fb0163c56429124621546e1ff5bdea98ef349b3c1b63` |
+| [TeX source](../permutation-strips.tex) | — | `2bc713d7ffd55aeb9a6c7d10734263a49f5de1387765ec7fffd519718c13deb3` |
+| [Manuscript](../permutation-strips.pdf) | 13 | `044794cfda0f01e8180121ad7b932684be14a8be3285693220f3cbc33ca21bbd` |
+| [Figures and captions](../permutation-strips-figures.pdf) | 4 | `b76d5add2bf754bdc458f9b23928b2223d8a520ff4879b8784764db3e9c66cf5` |
 
 The [manifest](SHA256SUMS) also covers the source extraction script, all local Lean sources, build pins, these notes, the static audit and the two command logs. It excludes itself and the record to avoid a circular hash dependency. The record includes the manifest hash.
