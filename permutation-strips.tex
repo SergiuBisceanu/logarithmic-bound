@@ -110,10 +110,10 @@ null oblique projections and sharp logarithmic decay of Favard length.
 Cut the unit square into $n$ equal vertical strips. Pin their bases
 and slide the tops along the upper edge, keeping each strip a
 parallelogram. Write $\alpha(n)$ for the least area of their union.
-If the tops must also partition their edge, they can only be
-permuted. Write $\alpha_{\perm}(n)$ for this minimum.
-Both minima exist, since the area varies continuously with the top
-positions and the allowed positions form a compact set.
+If the tops must partition the upper edge, the only choice is their
+order. Denote the minimum in this case by $\alpha_{\perm}(n)$.
+Both minima exist by continuity of area in the top positions and
+compactness of the allowed configurations.
 
 Reverse the order of six tops. All fifteen pairs cross, yet the
 strips cover $\frac{7}{12}$ of the square.
@@ -161,9 +161,9 @@ section and the area $A$ are therefore
   \ell(t)=\frac{1+(n-1)|1-2t|}{n},\qquad
   A=\int_0^1\ell(t)\,dt=\frac{1}{2}+\frac{1}{2n}.
 \]
-Reversal covers more than half the square however large $n$ is.
-At half height the last strip meets all the others and saves just
-one strip width.
+Reversal thus covers more than half the square for every $n$.
+At midheight the last strip meets all $n-1$ others in the same
+interval, saving only one strip width.
 
 Kaczynski's second problem (KC2) asks whether $\alpha(n)$ has order
 $\frac{1}{\log n}$ \cite[Problem~2, p.~28]{Letter}. In his 1998 letter he reported the lower
@@ -186,11 +186,11 @@ With natural logarithms,
 \end{theorem}
 
 \passage{crossings}{The logarithm in a crossing}
-At a point covered by $Z$ strips we save $Z-1$ layers and count
-$\binom{Z}{2}$ pairs. The two diamonds in \S\ref{sec:strips} differ in
-area because the outer strips pass one another five times as fast
-as the inner ones. To count crossings we want a weight that removes
-this dependence on speed.
+At a point of multiplicity $Z$, the saving is $Z-1$ layers, while
+the pair count is $\binom{Z}{2}$. Even a single pair contributes
+an area that depends on its relative speed. In \S\ref{sec:strips}
+the outer strips cross five times as fast as the inner ones.
+Weighting by the reciprocal of the height removes this dependence.
 
 Let $I,J$ be two bases in left-to-right order. In the frame of the second
 strip the first moves at speed $v$. For $v>0$ the point starting at
@@ -259,9 +259,9 @@ of length $O(\frac{1}{k\sqrt r})$ with $k$ of order $\log n$.
 
 \passage{slide}{The mean overlap of two copies}
 Six coincident intervals give fifteen pairwise overlaps but save
-only five widths. Pair the intervals off instead. The three overlaps
-within pairs account for three of the five widths, and we may
-always add such savings, however the pairs meet one another.
+only five widths. Pairing the intervals accounts for three of these
+widths. The advantage is that savings within disjoint pairs of strips
+always add, however the pairs overlap in the drawing.
 
 Take two copies of a pattern $P$. At height $t$ both give the
 same cut $F\subset[0,1]$. Slide one past the other. Every pair of
@@ -334,8 +334,8 @@ goes from $M$ to $M'\le M-aM^2$. Hence
 \[
               \frac{1}{M'}\ge\frac{1}{M}+a.
 \]
-Four times nearer an edge, our target permits twice the length.
-We can afford half as many useful steps there. To give the middle
+Dividing the distance to the nearer edge by four doubles the target
+length, so half as many useful steps suffice. To give the middle
 all $k$ steps and a section at distance $r$ the first
 $\lfloor k\sqrt{2r}\rfloor$, take
 \[
@@ -350,8 +350,8 @@ Averaging at each interior height and then integrating gives
     =\frac{2}{ak}.
 \]
 
-Close to an edge only a narrow strip has traveled several widths.
-Narrow strips are expensive, since insertion multiplies strip counts.
+Near an edge only a narrow strip can have traveled several of its
+own widths. The cost of using narrow strips is multiplicative.
 A slide uses $4\lfloor u\rfloor-2\le8U$ strips, so the increase in
 $\log N$ is at most
 \[
@@ -367,8 +367,8 @@ Sum first over the steps useful at a given $r$. On every path,
 
 \passage{grid}{Rounding by matching endpoints}
 We now have a pattern with $A\le\frac{2}{ak}$ and $N\le e^{8k}$.
-Its strips have unequal widths. To replace them by $n$ equal strips
-it suffices to keep one segment of the old drawing in each new strip.
+The widths still vary. We round to $n$ equal strips by requiring
+each new strip to contain one segment of the old drawing.
 
 A segment with foot $x$ and head $y$ is a point $(x,y)$ of the
 \emph{endpoint square}. At height $t$ it passes through
@@ -435,10 +435,11 @@ Each dot in the endpoint square gives the same red segment in both drawings.
 \end{drawing}
 \noindent
 \par\needspace{5\baselineskip}
-For any pattern $P$, choose the foot $x$ uniformly and follow
-the parallel through it. The head $y$ is uniform too, since the
-pieces are translated onto a partition. Thus the union $\Gamma_P$
-of the rising diagonals carries a probability with uniform marginals.
+Choose a foot $x$ uniformly on the base of a pattern $P$ and follow
+the segment parallel to its strip. The head $y$ is uniform because
+the translations of the base intervals partition the top edge.
+Thus the union $\Gamma_P$ of rising diagonals carries a probability
+measure with uniform marginals.
 At height $t$ its image under $\pi_t$ has density $Z_P(\cdot,t)$,
 since on each piece $\pi_t$ translates $x$.
 
@@ -467,11 +468,11 @@ $\frac{2}{\sqrt n}$ to an area bounded by $\frac{2}{ak}$.
 Enlarging the constant for small $n$ proves Theorem~\ref{thm:area}.\hfill\qedsymbol
 
 \passage{favard}{Sections as projections}
-For the area problem we could have replaced each endpoint square by
-its rising diagonal. Both have the same image under $\pi_t$ for
-every $0\le t\le1$. Project perpendicular to that diagonal, however,
-and the diagonal shrinks to a point while the square projects to an
-interval as long as the diagonal itself.
+An endpoint square and its rising diagonal have the same image
+under $\pi_t$ for every $0\le t\le1$, so either suffices for the
+area problem. Favard length also sees the perpendicular projection.
+In that direction the diagonal projects to a point and the square
+to an interval as long as the diagonal.
 
 We now identify a pattern $P$ with the union of its endpoint squares.
 Its area $A(P)$ still refers to the original strips. For any compact
@@ -573,10 +574,10 @@ the same lower bound up to a constant for strip area. At $n=L^j$
 this costs a factor of $\log\log n$.
 
 \passage{paths}{Simultaneous control of the sections}
-For area it was enough to fix a height and estimate the mean
-length there. For $M_b$ we need one drawing that works at every
-height. We first adapt the widths to the weight, then combine
-several drawings.
+The area estimate followed by integrating a bound on the mean
+length at each height. To bound $M_b$ we need a single drawing
+that works at all heights simultaneously. We adapt the strip
+widths to the weight and then combine several drawings.
 
 In \S\ref{sec:scales} a fraction $\sqrt{2r}$ of the steps, up to
 rounding, were useful at distance $r$ from an edge. Replace this
@@ -805,8 +806,8 @@ separate subdivision. At each subdivision the projections of the children onto e
 axis partition the corresponding side of the parent up to endpoints.
 Thus each square has mass equal to its side length.
 The first square that fits in the ball may have side length
-arbitrarily small compared with $R$.
-We take enough of its neighbors to recover a fixed fraction of $R$.
+arbitrarily small compared with $R$. We therefore count its
+neighbors as well, until their combined mass is comparable to $R$.
 
 In a parent of side $L$ every child belongs to a chain of $m'$ children
 of sides between $d$ and $4d$, with $m'd\ge\frac{L}{8}$. Along either
@@ -1017,9 +1018,10 @@ Taking $c=\frac{1}{4}$ gives $\alpha(n)\ge\frac{13}{16}-
 \frac{\log(4n)}{8}>\sqrt2-1$ for $n\le6$. Thus $\alpha(1)>\alpha(2)>\cdots>\alpha(7)$.
 
 \passage{drop}{Where strict decreases occur}
-Between $n$ and $2n$ there are $\gtrsim\frac{n}{\log n}$ strict
-drops for $n\ge2$. Compare the saving on doubling with the largest
-possible saving in a single step.
+For $n\ge2$, the sequence $\alpha$ decreases strictly at
+$\gtrsim\frac{n}{\log n}$ steps between $n$ and $2n$. We compare
+the total saving on doubling with the largest possible saving
+in a single step.
 
 Put optimal drawings of $p$ and $q$ unit strips side by side,
 $N=p+q$. Write their cut lengths as $pX(t)$ and $qY(t)$.
@@ -1104,7 +1106,8 @@ we get $\alpha(m)<\alpha(n)$ whenever $k\log k\ge C\log n$ for
 $C$ large enough. This includes small $n$ after increasing $C$,
 since $\alpha(m)\to0$ and $\alpha(n)>0$. For $n=1$ reversal suffices.
 
-KC3 remains open.
+These estimates leave open whether $\alpha(n+1)\le\alpha(n)$
+at every step, as KC3 asks.
 
 \par\needspace{7\baselineskip}
 
